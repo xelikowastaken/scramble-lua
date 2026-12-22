@@ -1,0 +1,16 @@
+<prefab version="1.5.4">
+	<group pos="0.0 -1.0 1.8">
+		<script pos="0.0 0.0 0.0" file="MOD/scripts/spawn.lua">
+			<instance pos="0.0 1.4 -1.8" file="MOD/helicopters/ah64/aircraft.xml"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="12.19 4.92 0.15" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="8.61 4.92 8.81" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-0.05 4.92 12.39" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-8.71 4.92 8.81" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-12.29 4.92 0.15" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-8.71 4.92 -8.51" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-0.05 4.92 -12.10" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="8.61 4.92 -8.51" size="1 1 1"/>
+		</script>
+	</group>
+</prefab>
+

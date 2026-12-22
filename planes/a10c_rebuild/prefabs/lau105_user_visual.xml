@@ -1,0 +1,8 @@
+<prefab version="1.5.4">
+	<group name="User-authored A-10 launcher visual preview">
+		<!-- Pure user-authored solid VOX. No hidden holder, no F-4 geometry,
+		     no attachment light and no missile logic in the approval stage. -->
+		<vox tags="a10_user_launcher unbreakable" pos="-0.875 -0.750 -0.600"
+			 file="MOD/attachments/aim9a10/a10_lau105.vox" scale="0.5"/>
+	</group>
+</prefab>

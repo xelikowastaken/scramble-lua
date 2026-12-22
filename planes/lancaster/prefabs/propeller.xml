@@ -1,0 +1,12 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/planes/lancaster/prefabs/propeller.xml" pos="-4.7 1.0 -0.4" rot="0.0 0.0 0.0">
+		<body pos="0.05 0.45 0.5" dynamic="true">
+			<vox tags="shaft" pos="-0.05 -0.45 -0.4" file="MOD/planes/lancaster/vox/plane.vox" object="propeller0">
+				<instance pos="0.05 0.45 0.15" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/blade.xml"/>
+				<instance pos="0.05 0.45 0.15" rot="0.0 0.0 120" file="MOD/planes/lancaster/prefabs/blade.xml"/>
+				<instance pos="0.05 0.45 0.15" rot="0.0 0.0 -120" file="MOD/planes/lancaster/prefabs/blade.xml"/>
+			</vox>
+		</body>
+	</group>
+</prefab>
+

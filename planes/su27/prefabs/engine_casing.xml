@@ -1,0 +1,129 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/planes/su27/prefabs/engine_casing.xml" pos="-1.5 0.2 7.1" rot="0.0 0.0 0.0">
+		<vox pos="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="engine_casing">
+			<group name="nozzle" pos="0.1 1.6 2.7">
+				<group pos="-0.05 -0.55 -0.4">
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 -90.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 90.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="-180.0 -180.0 0.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+				</group>
+				<group pos="-0.05 -0.55 -0.4" rot="0.0 0.0 22.0">
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 -90.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 90.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="-180.0 -180.0 0.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+				</group>
+				<group pos="-0.05 -0.55 -0.4" rot="0.0 0.0 68">
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 -90.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 90.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="-180.0 -180.0 0.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+				</group>
+				<group pos="-0.05 -0.55 -0.4" rot="0.0 0.0 45.0">
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 -90.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 90.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="-180.0 -180.0 0.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+					<group pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+						<group pos="0.0 0.75 0.1" rot="10.0 0.0 0.0">
+							<voxbox pos="-0.1 -0.1 0.0" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
+								<voxbox pos="0.2 0.1 0.3" rot="170.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
+							</voxbox>
+						</group>
+					</group>
+				</group>
+			</group>
+		</vox>
+	</group>
+</prefab>
+

@@ -1,0 +1,14 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/206/prefabs/seat.xml" pos="0.0 0.0 0.45" rot="0.0 0.0 0.0">
+		<voxbox pos="-0.25 0.0 -0.3" size="6 3 1" brush="MOD/helicopters/206/vox/heli.vox" object="cockpit0_brush">
+			<voxbox pos="0.0 0.2 0.1" size="5 1 4" brush="MOD/helicopters/206/vox/heli.vox" object="cockpit0_brush"/>
+		</voxbox>
+		<voxbox pos="-0.25 0.0 0.2" size="6 3 1" brush="MOD/helicopters/206/vox/heli.vox" object="cockpit0_brush"/>
+		<voxbox pos="-0.25 0.25 -0.3" size="6 1 6" brush="MOD/helicopters/206/vox/heli.vox" object="interior2_brush">
+			<group pos="0.1 0.1 0.3" rot="0.0 0.0 10.0">
+				<voxbox tags="cockpit seat" pos="0.0 -0.05 -0.3" rot="0.0 0.0 90.0" size="7 1 6" brush="MOD/helicopters/206/vox/heli.vox" object="interior2_brush"/>
+			</group>
+		</voxbox>
+	</group>
+</prefab>
+

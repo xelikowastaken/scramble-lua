@@ -1,0 +1,7 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/b500/b500_projectile.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<body tags="nocull" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0" dynamic="true">
+			<vox tags="nocull" pos="0.0 -0.15 0.0" file="MOD/attachments/bombs.vox" object="mc500"/>
+		</body>
+	</group>
+</prefab>

@@ -1,0 +1,10 @@
+<prefab version="1.5.4">
+	<group name="User-authored right A-10 launcher">
+		<!-- The right-side file is a true voxel mirror of the user-authored
+		     left launcher. Position, height and fore/aft station stay unchanged. -->
+		<vox tags="a10_user_launcher pylon=2 unbreakable" pos="-0.875 -0.750 -0.600"
+			 file="MOD/attachments/aim9a10/a10_lau105_right_mirrored.vox" scale="0.5">
+			<light tags="pylon=2 delay=0" pos="0.875 0.350 0.600" scale="0"/>
+		</vox>
+	</group>
+</prefab>

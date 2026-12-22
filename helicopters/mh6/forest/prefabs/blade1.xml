@@ -1,0 +1,5 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/mh6/forest/prefabs/blade1.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<vox tags="blade" pos="0.0 0.0 0.0" file="MOD/helicopters/mh6/forest/vox/heli.vox" object="blade_back"/>
+	</group>
+</prefab>

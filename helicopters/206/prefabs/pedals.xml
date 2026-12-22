@@ -1,0 +1,19 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/206/prefabs/pedals.xml" pos="-0.2 0.1 0.0" rot="0.0 0.0 0.0">
+		<voxbox pos="-0.2 -0.05 -0.05" size="3 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="cockpit0_brush">
+			<group pos="0.3 0.0 0.05">
+				<group pos="-0.05 0.05 -0.11" rot="0.0 0.0 -30.0">
+					<voxbox pos="-0.05 0.0 0.0" size="1 2 1" brush="MOD/helicopters/206/vox/heli.vox" object="cockpit0_brush">
+						<voxbox pos="0.0 0.15 0.1" rot="-90.0 0.0 0.0" size="1 2 1" brush="MOD/helicopters/206/vox/heli.vox" object="cockpit0_brush"/>
+					</voxbox>
+				</group>
+				<group pos="-0.05 0.05 0.01" rot="0.0 0.0 -30.0">
+					<voxbox pos="-0.05 0.0 0.0" size="1 2 1" brush="MOD/helicopters/206/vox/heli.vox" object="cockpit0_brush">
+						<voxbox pos="0.0 0.15 0.2" rot="-90.0 0.0 0.0" size="1 2 1" brush="MOD/helicopters/206/vox/heli.vox" object="cockpit0_brush"/>
+					</voxbox>
+				</group>
+			</group>
+		</voxbox>
+	</group>
+</prefab>
+

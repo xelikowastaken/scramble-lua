@@ -1,0 +1,13 @@
+<prefab version="1.5.4">
+	<group name="A-10 station 11 F-4 missile hold" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<vox tags="pylon=1 unbreakable" pos="0.0 0.0 0.0" file="MOD/planes/a10c_rebuild/vox/f4_pylon_source.vox" object="missile_hold2">
+			<!-- One continuous rectangular adapter. Its 0.30 m width exactly shares
+			     the native holder centreline, while the overlap at the top removes the
+			     visible seam that the previous stacked pieces produced. -->
+			<voxbox pos="0.35 -0.52 0.0" size="4 8 3" brush="MOD/planes/a10c_rebuild/vox/f4_pylon_source.vox" object="underside_colour"/>
+			<!-- Local +X becomes aircraft-forward -Z after the parent +90 yaw.
+			     The launcher, adapter and missile pair all use local Z=0.15. -->
+			<light tags="pylon=1 delay=0" pos="0.55 -0.47 0.15" scale="0"/>
+		</vox>
+	</group>
+</prefab>

@@ -1,0 +1,14 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/vikhr/vikhr_6_0.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<vox tags="ignore_paint nocull" pos="0.0 -0.8 0.05" file="MOD/attachments/casing.vox" object="upp_vikhr">
+			<joint pos="0.25 0.7 -0.05" rot="-90.0 0.0 0.0" type="hinge" size="0.2"/>
+			<joint pos="-0.25 0.7 -0.05" rot="-90.0 0.0 0.0" type="hinge" size="0.2"/>
+			<instance pos="0.0 0.35 0.2" rot="0.0 0.0 0.0" file="MOD/attachments/vikhr/vikhr_1.xml"/>
+			<instance pos="0.0 0.35 -0.3" rot="0.0 0.0 0.0" file="MOD/attachments/vikhr/vikhr_1.xml"/>
+			<instance pos="0.0 0.05 0.3" rot="0.0 0.0 0.0" file="MOD/attachments/vikhr/vikhr_1.xml"/>
+			<instance pos="0.0 0.05 0.1" rot="0.0 0.0 0.0" file="MOD/attachments/vikhr/vikhr_1.xml"/>
+			<instance pos="0.0 0.05 -0.2" rot="0.0 0.0 0.0" file="MOD/attachments/vikhr/vikhr_1.xml"/>
+			<instance pos="0.0 0.05 -0.4" rot="0.0 0.0 0.0" file="MOD/attachments/vikhr/vikhr_1.xml"/>
+		</vox>
+	</group>
+</prefab>

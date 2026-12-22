@@ -1,0 +1,14 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/uh60/prefabs/pylon1.xml" pos="-0.05 -0.15 -0.05" rot="0.0 0.0 0.0">
+		<voxbox pos="-0.05 0.25 -0.5" rot="-90.0 -90.0 0.0" size="3 3 3" brush="MOD/helicopters/uh60/vox/heli.vox" object="colour0">
+			<voxbox pos="0.0 0.0 -0.4" size="11 3 4" brush="MOD/helicopters/uh60/vox/heli.vox" object="pylon_colour">
+				<group pos="1.1 0.0 0.4" rot="0.0 20.0 0.0">
+					<voxbox pos="-0.9 0.0 -0.2" size="9 3 2" brush="MOD/helicopters/uh60/vox/heli.vox" object="colour0"/>
+				</group>
+				<voxbox pos="0.3 0.0 0.4" size="3 3 1" brush="MOD/helicopters/uh60/vox/heli.vox" object="colour0"/>
+				<light pos="0.55 0.15 0.1" rot="-90.0 180.0 " scale="0"/>
+			</voxbox>
+		</voxbox>
+	</group>
+</prefab>
+

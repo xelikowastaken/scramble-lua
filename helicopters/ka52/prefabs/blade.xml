@@ -1,0 +1,15 @@
+<prefab version="1.5.3">
+	<group name="instance=MOD/helicopters/ka52/prefabs/blade.xml" pos="0.0 0.05 0.0" rot="-180.0 -120.0 10.0">
+		<group pos="-0.15 -0.05 4.0">
+			<vox tags="blade" pos="0.0 0.0 0.4" texture="8 0.4" strength="10" file="MOD/helicopters/ka52/vox/propeller.vox" object="blade">
+				<voxbox pos="0.03999 0.0 2.65" rot="0 -30" texture="8 0.4" size="2 1 8" brush="MOD/helicopters/ka52/vox/propeller.vox" object="bladepaint">
+					<voxbox pos="0.2 0.001 0.0" rot="0" size="1 1 8" brush="MOD/helicopters/ka52/vox/propeller.vox" object="silver"/>
+					<voxbox pos="0.2 -0.001 0.0" rot="0" size="1 1 8" brush="MOD/helicopters/ka52/vox/propeller.vox" object="silver"/>
+				</voxbox>
+				<voxbox pos="-0.26 0.0 2.65" rot="0 -10" texture="8 0.4" size="3 1 8" brush="MOD/helicopters/ka52/vox/propeller.vox" object="bladepaint"/>
+			</vox>
+			<vox pos="0.1 -0.1 -3.3" texture="8 0.4" file="MOD/helicopters/ka52/vox/propeller.vox" object="blade1"/>
+		</group>
+	</group>
+</prefab>
+

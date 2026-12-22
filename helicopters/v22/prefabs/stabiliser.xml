@@ -1,0 +1,32 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/v22/prefabs/stabiliser.xml" pos="11.3 -1.4 -3.2" rot="0.0 0.0 0.0">
+		<vox tags="surface=vertical" pos="0.0 0.0 0.0" strength="100" file="MOD/helicopters/v22/vox/heli.vox" object="back_stab">
+			<group pos="-0.9 0.0 0.05">
+				<voxbox pos="-0.6 1.1 -0.1" rot="0.0 0.0 -17.9" size="3 35 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour">
+					<voxbox pos="0.0 3.473 0.0" rot="0" size="2 1 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour">
+						<voxbox pos="0.0 0.1 0.0" rot="0.0 0.0 -72.2" size="2 7 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour"/>
+					</voxbox>
+				</voxbox>
+				<voxbox pos="-0.6 1.1 0.0" rot="-180.0 0.0 32.5" size="3 14 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour">
+					<voxbox pos="0.0 1.4 0.0" rot="0.0 0.0 -50" size="1 1 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour">
+						<voxbox pos="-0.0 0.05 -0.0" size="1 1 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour"/>
+					</voxbox>
+				</voxbox>
+			</group>
+			<voxbox pos="0.7 -0.1 0.05" rot="0.0 180.0 82" size="2 7 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour">
+				<voxbox pos="0.0 0.607 0.0" rot="0" size="1 1 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour"/>
+				<voxbox pos="0.198 0.028 0.0" rot="-180.0 -180.0 -8" size="2 13 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour"/>
+			</voxbox>
+			<voxbox pos="1.2 0.0 -0.05" size="2 20 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour"/>
+		</vox>
+		<body pos="0.9 2.0 -0.1" dynamic="true">
+			<vox pos="-0.1 0.0 0.1" file="MOD/helicopters/v22/vox/heli.vox" object="back_rudder">
+				<joint tags="surface=rudder" pos="-0.5 2.3 0.0" rot="-90.0 0.0 0.0" type="hinge" size="0.15" limits="-20 20"/>
+				<voxbox pos="0.4 0.0 -0.05" size="2 25 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour">
+					<voxbox pos="0.0 2.4 0.0" rot="0.0 0.0 90.0" size="1 9 1 " brush="MOD/helicopters/v22/vox/heli.vox" object="colour"/>
+				</voxbox>
+			</vox>
+		</body>
+	</group>
+</prefab>
+

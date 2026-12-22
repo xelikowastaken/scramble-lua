@@ -1,0 +1,11 @@
+<prefab version="1.5.4">
+	<group name="A-10 left outboard LAU-105/DRA">
+		<!-- Only the user-authored 5 cm/voxel launcher remains. Its occupied
+		     bounds are 1.55 x 0.80 x 0.75 m; the weapon point is embedded in
+		     this real VOX shape, so no invisible launcher geometry is required. -->
+		<vox tags="pylon=1 unbreakable" pos="-0.875 -0.750 -0.600"
+			 file="MOD/attachments/aim9a10/a10_lau105.vox" scale="0.5">
+			<light tags="pylon=1 delay=0" pos="0.875 0.350 0.600" scale="0"/>
+		</vox>
+	</group>
+</prefab>

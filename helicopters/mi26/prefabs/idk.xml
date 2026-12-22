@@ -1,0 +1,9 @@
+<prefab version="1.5.4">
+	<group pos="-0.9 0.0 0.0">
+		<voxbox pos="5.95 -0.05 0.0" rot="0.0 180.0 0.0" size="120 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="under_brush">
+			<voxbox pos="0.0 0.0 0.1" rot="0.0 -180.0 20.0" size="2 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="under_brush"/>
+			<voxbox pos="12.0 0.0 -0.0" rot="0.0 0.0 20.0" size="2 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="under_brush"/>
+		</voxbox>
+	</group>
+</prefab>
+

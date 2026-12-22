@@ -1,0 +1,15 @@
+<prefab version="1.4.0">
+	<group name="instance=MOD/helicopters/uh60/prefabs/seat.xml" pos="1.55 0.2 -0.1" rot="0.0 0.0 0.0">
+		<vox pos="-0.1 -0.2 0.0" texture="8 0.5" file="MOD/helicopters/uh60/vox/cockpit.vox" object="s0"/>
+		<vox tags="seat" pos="-0.1 0.2 0.2" rot="5" texture="8 0.5" file="MOD/helicopters/uh60/vox/cockpit.vox" object="s1">
+			<vox pos="0.0 0.702 0.01" rot="-10" texture="8 0.5" file="MOD/helicopters/uh60/vox/cockpit.vox" object="s2">
+				<voxbox pos="-0.2 -0.017 0.0" size="4 1 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour"/>
+			</vox>
+		</vox>
+		<voxbox pos="-0.29 -0.2 0.3" size="1 13 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour"/>
+		<voxbox pos="-0.01 -0.2 0.3" size="1 13 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour"/>
+		<voxbox pos="0.1 0.103 -0.074" rot="-30" texture="8 0.5" size="1 1 3" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1"/>
+		<voxbox pos="-0.4 0.103 -0.074" rot="-30" texture="8 0.5" size="1 1 3" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1"/>
+	</group>
+</prefab>
+

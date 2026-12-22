@@ -1,0 +1,10 @@
+<prefab version="1.5.4">
+	<group name="User-authored left A-10 launcher">
+		<!-- This is the only launcher entity. The nested light resolves to
+		     group-local (0,-0.40,0), a verified solid block inside the VOX. -->
+		<vox tags="a10_user_launcher pylon=1 unbreakable" pos="-0.875 -0.750 -0.600"
+			 file="MOD/attachments/aim9a10/a10_lau105.vox" scale="0.5">
+			<light tags="pylon=1 delay=0" pos="0.875 0.350 0.600" scale="0"/>
+		</vox>
+	</group>
+</prefab>

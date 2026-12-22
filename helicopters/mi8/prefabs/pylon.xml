@@ -1,0 +1,26 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/mi8/prefabs/pylon.xml" pos="-0.1 -0.15 -0.25" rot="0.0 0.0 0.0">
+		<voxbox pos="0.5 0.1 -0.05" rot="0.0 -90.0 0.0" size="1 1 9" brush="MOD/helicopters/mi8/vox/heli.vox" object="pylon_brush">
+			<voxbox pos="0.0 0.1 0.0" size="1 2 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush">
+				<group pos="0.1 0.2 0.0" rot="-21.8 0.0 0.0">
+					<voxbox pos="-0.1 -0.1 0.0" size="1 1 2" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush">
+						<voxbox pos="0.0 0.0 0.169" size="1 1 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush"/>
+					</voxbox>
+				</group>
+				<group pos="0.0 0.2 0.9" rot="-21.8 -180.0 0.0">
+					<voxbox pos="-0.1 -0.1 0.0" size="1 1 2" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush">
+						<voxbox pos="0.0 0.0 0.169" size="1 1 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush"/>
+					</voxbox>
+				</group>
+			</voxbox>
+			<voxbox pos="0.0 0.3 0.25" size="1 1 4" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush"/>
+			<light pos="0.05 0.1 0.45" rot="0.0 90.0 0.0" scale="0"/>
+			<voxbox pos="0.0 0.1 0.8" size="1 2 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush"/>
+			<voxbox pos="0.0 0.1 0.2" size="1 2 5" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush">
+				<voxbox pos="0.0 0.1 -0.1" size="1 1 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush"/>
+				<voxbox pos="0.0 0.1 0.5" size="1 1 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="primary_brush"/>
+			</voxbox>
+		</voxbox>
+	</group>
+</prefab>
+

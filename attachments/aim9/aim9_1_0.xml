@@ -1,0 +1,8 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/aim9/aim9_1_0.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<vox tags="ignore_paint nocull" pos="-0.1 -0.2 0.0" file="MOD/attachments/casing.vox" object="lau129">
+			<joint pos="0.1 0.1 0.0" rot="0.0 90.0 0.0" type="hinge" size="0.3" rotstrength="1000"/>
+			<instance pos="0.1 -0.15 0.0" rot="0.0 0.0 0.0" file="MOD/attachments/aim9/aim9_1.xml"/>
+		</vox>
+	</group>
+</prefab>

@@ -1,0 +1,313 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/ka50/aircraft.xml" pos="-20.0 2.4 80.3" rot="0.0 0.0 0.0">
+		<group pos="0.0 2.6 0.3" prop1="texture = 16 0.9">
+			<script pos="1.3 -2.7 -0.5" file="MOD/scripts/ava.lua" param0="aircraft=helicopter" param1="name=ka50" param2="debug=false" param3="spawn_attachments=true">
+				<group name="lighting" pos="-1.35 2.1 5.65" rot="0.0 -90.0 0.0">
+					<body tags="light=navigation red" pos="-4.7 0.2 4.65" dynamic="true">
+						<vox pos="-0.1 0.0 0.05" file="MOD/misc/colours.vox" object="red_brush">
+							<joint pos="0.05 0.05 -0.1" size="0.2" rotstrength="100"/>
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 -0.05" color="1.0 0.0 0.0" scale="2"/>
+						</vox>
+					</body>
+					<body tags="light=navigation green" pos="-4.7 0.2 -4.55" dynamic="true">
+						<vox pos="-0.1 0.0 0.05" file="MOD/misc/colours.vox" object="green_brush">
+							<joint pos="0.05 0.05 0.0" size="0.2" rotstrength="100"/>
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 -0.05" color="0.0 1.0 0.09" scale="2"/>
+						</vox>
+					</body>
+					<body tags="light=strobe white" pos="4.9 0.1 0.1" dynamic="true">
+						<vox pos="-0.1 0.1 0.0" file="MOD/misc/colours.vox" object="white_brush">
+							<joint pos="0.0 0.05 -0.05" size="0.2" rotstrength="100"/>
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 -0.05" color="1.0 1.0 0.73" scale="0.5"/>
+						</vox>
+					</body>
+					<body tags="light=strobe red" pos="-2.7 1.5 0.1" dynamic="true">
+						<voxbox pos="-0.2 0.1 -0.2" size="3 1 3" brush="MOD/misc/colours.vox" object="red_brush">
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.15 0.05 0.15" scale="0.5"/>
+							<joint pos="0.15 0.0 0.15" size="0.2" rotstrength="100"/>
+						</voxbox>
+					</body>
+					<body name="landing" tags="light=landing white" pos="-6.7 -1.2 0.7" rot="0.0 90.0 0.0" dynamic="true">
+						<voxbox pos="-0.1 0.1 -0.1" size="2 1 2" brush="MOD/misc/colours.vox" object="white_brush">
+							<joint pos="0.1 0.0 0.0" rot="-180.0 90.0 0.0" type="hinge" size="0.2" limits="0 80"/>
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.1 0.0 0.1" rot="90.0 -180.0 0.0" type="cone" scale="40"/>
+							<voxbox pos="0.0 0.1 0.0" collide="false" size="2 1 2" brush="MOD/helicopters/ka50/desert/vox/heli.vox" object="under_brush"/>
+						</voxbox>
+					</body>
+				</group>
+				<vehicle pos="-1.4 2.5 0.4" rot="0.0 0.0 0.0" driven="false" sound="MOD/sounds/native-vehicle/quiet" spring="5">
+					<body pos="0.0 -1.1 0.55" rot="0.0 0.0 0.0" dynamic="true">
+						<vox pos="-0.05 -0.5 1.3" density="50" strength="10" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="heli">
+							<vox tags="interior=5060_5085_4695_5040_5065_4675_5040_5065_4705_5060_5075_4675_5060_5075_4705_5050_5065_4695_5060_5085_4705_5060_5075_4695" pos="0.5 1.2 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_0"/>
+							<vox tags="interior=4990_5155_4745_4950_5125_4735_4960_5165_4775_4960_5165_4735_4980_5125_4745_4960_5145_4755_4960_5125_4755_4950_5145_4735" pos="-0.25 1.75 -3.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_1"/>
+							<vox tags="interior=5000_5165_4745_5040_5175_4735_5020_5185_4745_5030_5165_4755_5000_5185_4745_5010_5175_4755_5040_5165_4745_5030_5185_4735" pos="0.2 2.05 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_2"/>
+							<vox tags="interior=5060_5085_4715_5060_5055_4745_5060_5085_4745_5040_5065_4725_5060_5075_4725_5050_5065_4715_5050_5055_4725_5060_5065_4735" pos="0.5 1.05 -4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_3"/>
+							<vox tags="interior=5030_5105_4755_5060_5125_4775_5010_5125_4735_5060_5095_4745_5060_5125_4745_5010_5095_4735_5040_5125_4755_5020_5115_4745" pos="0.35 1.4 -3.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_4"/>
+							<vox tags="interior=4980_5105_4745_4960_5125_4755_4990_5125_4735_4960_5095_4755_4990_5095_4735_4980_5125_4745_4970_5105_4755_4970_5115_4755" pos="-0.25 1.4 -3.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_5"/>
+							<vox tags="interior=5050_5115_4735_5060_5095_4745_5060_5125_4745_5060_5105_4735_5050_5125_4735_5060_5095_4735_5060_5105_4745_5060_5115_4745" pos="0.5 1.4 -3.9" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_6"/>
+							<vox tags="interior=5030_5125_4755_5040_5165_4735_5040_5165_4775_5060_5135_4775_5010_5155_4745_5060_5125_4745_5040_5145_4755_5050_5145_4735" pos="0.4 1.7 -3.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_7"/>
+							<vox tags="interior=4940_5075_4705_4940_5055_4675_4940_5055_4705_4940_5065_4695_4940_5055_4695_4940_5065_4675_4940_5065_4705_4940_5065_4685" pos="-0.45 1.05 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_8"/>
+							<vox tags="interior=4940_5085_4715_4940_5055_4745_4940_5055_4715_4940_5085_4745_4940_5075_4725_4940_5065_4735_4940_5055_4725_4940_5075_4715" pos="-0.45 1.05 -4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_9"/>
+							<vox tags="interior=4990_5165_4745_4960_5175_4735_4970_5175_4755_4990_5185_4745_4960_5165_4745_4970_5185_4735_4980_5165_4755_4990_5175_4755" pos="-0.15 2.1 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_10"/>
+							<vox tags="interior=5060_5085_4675_5040_5065_4645_5060_5085_4645_5040_5065_4675_5060_5075_4665_5050_5065_4655_5060_5085_4655_5060_5075_4675" pos="0.5 1.2 -4.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_11"/>
+							<vox tags="interior=5030_5085_4755_5060_5055_4745_5000_5075_4735_5060_5085_4745_5030_5055_4755_5050_5075_4755_5020_5075_4745_5050_5055_4755" pos="0.3 1.05 -3.9" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_12"/>
+							<vox tags="interior=4960_5105_4755_4950_5145_4775_4930_5095_4775_4950_5125_4735_4940_5095_4735_4940_5125_4765_4960_5125_4755_4940_5105_4755" pos="-0.45 1.4 -3.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_13"/>
+							<vox tags="interior=4980_5085_4745_4960_5055_4755_4960_5085_4755_4980_5055_4745_4990_5075_4735_4970_5075_4755_4980_5075_4745_4960_5065_4755" pos="-0.2 1.05 -3.9" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_14"/>
+							<vox tags="interior=4950_5125_4745_4960_5165_4745_4950_5145_4775_4940_5125_4775_4960_5145_4755_4940_5135_4765_4960_5125_4755_4950_5145_4745" pos="-0.4 1.75 -3.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_15"/>
+							<vox tags="interior=4940_5055_4695_4960_5045_4675_4960_5045_4705_4940_5055_4675_4950_5045_4695_4940_5055_4705_4950_5045_4685_4950_5045_4705" pos="-0.4 1 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_16"/>
+							<vox tags="interior=4960_5085_4755_4940_5055_4745_4940_5085_4745_4960_5055_4755_4950_5075_4755_4940_5075_4745_4960_5065_4755_4950_5085_4755" pos="-0.45 1.05 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_17"/>
+							<vox tags="interior=4940_5055_4715_4960_5015_4745_4940_5045_4745_4960_5045_4725_4940_5025_4735_4950_5015_4735_4940_5055_4735_4950_5045_4715" pos="-0.45 0.7 -4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_18"/>
+							<vox tags="interior=5060_5085_4635_5040_5065_4605_5040_5065_4635_5050_5085_4615_5060_5075_4625_5050_5065_4625_5050_5075_4605_5060_5075_4635" pos="0.5 1.2 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_19"/>
+							<vox tags="interior=5020_5055_4745_5000_5015_4745_5030_5025_4755_5010_5035_4735_5000_5035_4755_5020_5015_4745_5030_5045_4755_5020_5035_4755" pos="0.15 0.7 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_20"/>
+							<vox tags="interior=5030_5055_4755_5050_5015_4745_5060_5045_4745_5030_5025_4755_5050_5035_4755_5050_5055_4755_5030_5015_4745_5060_5025_4745" pos="0.45 0.7 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_21"/>
+							<vox tags="interior=4940_5055_4675_4960_5045_4645_4940_5055_4645_4960_5045_4675_4950_5045_4655_4940_5055_4665_4950_5045_4665_4940_5065_4675" pos="-0.4 1 -4.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_22"/>
+							<vox tags="interior=4980_5055_4745_4960_5015_4745_4990_5025_4755_4960_5045_4755_4970_5025_4755_4980_5015_4745_4990_5045_4745_4980_5035_4755" pos="-0.2 0.7 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_23"/>
+							<vox tags="interior=5060_5055_4735_5030_5015_4745_5060_5025_4745_5050_5035_4725_5050_5015_4735_5060_5045_4745_5050_5055_4725_5060_5035_4735" pos="0.45 0.7 -3.9" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_24"/>
+							<vox tags="interior=4950_5085_4615_4960_5045_4635_4950_5055_4605_4960_5045_4615_4950_5065_4615_4950_5045_4625_4950_5075_4605_4960_5045_4605" pos="-0.4 1 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_25"/>
+							<vox tags="interior=4960_5055_4755_4950_5015_4745_4940_5045_4745_4960_5035_4755_4940_5025_4745_4950_5025_4755_4950_5045_4755_4940_5035_4745" pos="-0.45 0.7 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_26"/>
+							<vox tags="interior=4980_5055_4745_4960_5015_4745_4960_5045_4715_4990_5025_4735_4980_5015_4745_4980_5035_4735_4990_5045_4745_4980_5045_4745" pos="-0.2 0.7 -4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_27"/>
+							<vox tags="interior=4960_5065_4595_4990_5105_4605_4990_5055_4595_4960_5095_4595_4980_5085_4595_4950_5075_4605_4950_5055_4605_4990_5075_4595" pos="-0.2 1.05 -5.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_28"/>
+							<vox tags="interior=4960_5045_4605_4990_5055_4595_4980_5035_4595_4970_5055_4595_4950_5055_4605_4970_5045_4595_4990_5045_4595_4960_5055_4595" pos="-0.2 0.8 -5.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_29"/>
+							<vox tags="interior=5010_5085_4595_5040_5055_4605_5000_5055_4595_5040_5095_4595_5000_5105_4605_5030_5075_4595_5050_5075_4605_5020_5055_4595" pos="0.25 1.05 -5.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_30"/>
+							<vox tags="interior=5000_5055_4595_5040_5035_4605_5030_5055_4595_5020_5035_4595_5000_5035_4595_5040_5055_4605_5010_5045_4595_5030_5045_4595" pos="0.2 0.8 -5.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/helicopters/ka50/vox/interior.vox" object="interior_31"/>
+							<group name="details" pos="0.0 0.0 0.0">
+								<vox pos="-0.6 0.6 -7.7" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="warn_front_l"/>
+								<vox pos="-0.5 1.4 6.3" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="warn_rear_l"/>
+								<vox pos="-1.2 1.8 -3.2" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="inlet_l"/>
+								<vox pos="-4.4 1.0 -1.5" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="tip_l"/>
+								<vox pos="-1.5 0.6 4.7" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="stab_l"/>
+								<vox pos="0.6 0.6 -7.7" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="warn_front_r"/>
+								<vox pos="0.5 1.4 6.3" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="warn_rear_r"/>
+								<vox pos="1.2 1.8 -3.2" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="inlet_r"/>
+								<vox pos="4.5 1.0 -1.5" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="tip_r"/>
+								<vox pos="1.5 0.6 4.7" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="stab_r"/>
+								<vox pos="0.0 2.6 -1.9" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="mast_deck"/>
+								<vox pos="0.1 0.7 -3.9" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="sill_fill"/>
+								<vox pos="0.0 1.4 -4.1" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="canopy"/>
+								<vox pos="0.0 1.4 -5.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="frame"/>
+								<vox pos="0.0 0.0 -7.9" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="nose_window"/>
+								<vox pos="0.0 0.7 -9.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="pitot"/>
+								<vox pos="0.0 -0.3 -0.2" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="antennas"/>
+								<vox pos="0.0 2.7 0.7" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="beacon_base"/>
+								<vox pos="0.0 3.2 7.7" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="tail_vanes"/>
+								<vox pos="-0.6 0.3 -3.3" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="light_plate"/>
+								<vox pos="0.7 0.0 -2.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="belly_step"/>
+							</group>
+							<group name="cockpit" pos="0.0 0.0 0.0">
+								<vox tags="cockpit" pos="0.0 0.7 -5.5" strength="5" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="dash"/>
+								<vox tags="cockpit" pos="0.0 1.5 -5.3" strength="5" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="hud"/>
+								<vox tags="cockpit" pos="-0.4 0.7 -4.6" strength="5" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="console_l"/>
+								<vox tags="cockpit" pos="0.5 0.7 -4.6" strength="5" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="console_r"/>
+								<vox tags="cockpit" pos="0.0 2.2 -4.6" strength="5" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="overhead"/>
+								<vox tags="cockpit seat" pos="0.0 0.7 -4.3" strength="5" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="seat"/>
+								<body pos="0.05 0.7 -5.05" dynamic="true">
+									<vox tags="cockpit" pos="-0.05 0.0 0.05" strength="5" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="stick">
+										<joint tags="cockpit=stick" pos="0.05 0.0 -0.05"/>
+									</vox>
+								</body>
+								<body tags="openable open=1.5 close=1.5 enter" pos="-0.45 1.2 -4.7" rot="0.0 0.0 0.0" dynamic="true">
+									<vox pos="-0.05 -0.2 0.0" density="50" strength="10" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="door">
+										<group pos="0.1 0.7 -0.5" rot="90.0 -90.0 0.0">
+											<joint pos="0.05 0.0 -0.55" rot="-5 0.0 0.0" type="hinge" limits="0 90"/>
+										</group>
+									</vox>
+									<vox density="50" strength="10" pos="-0.05 0.2 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="door_rim"/>
+								</body>
+							</group>
+							<group name="wheels" pos="0.0 0.0 0.0">
+								<body name="2" tags="landing=2" pos="-1.8 -0.8 -0.5" dynamic="true">
+									<vox tags="landinggear wheel" pos="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="wheel_l"/>
+									<vox tags="landinggear" pos="0.9 0.3 -0.3" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="gear_l"/>
+								</body>
+								<body name="2" tags="landing=2" pos="1.9 -0.8 -0.5" dynamic="true">
+									<vox tags="landinggear wheel" pos="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="wheel_r"/>
+									<vox tags="landinggear" pos="-0.9 0.3 -0.3" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="gear_r"/>
+								</body>
+								<joint pos="0.37 1.169 -1.22" rot="70.0 180.0 70.0" type="hinge" size="0.3" limits="0 60"/>
+								<joint pos="-0.271 1.169 -1.22" rot="-110.0 180.0 -70.0" type="hinge" size="0.3" limits="0 60"/>
+								<body name="land" tags="landing open=0.4 close=0.3" pos="0.05 -0.8 -5.85" dynamic="true">
+									<vox tags="landinggear wheel" pos="-0.05 0.0 0.05" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="nose_wheels"/>
+									<vox tags="landinggear" pos="-0.05 0.2 -0.05" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="nose_leg">
+										<joint pos="0.05 1.0 -0.15" rot="0.0 -90.0 90.0" type="hinge" size="0.2" limits="0 70"/>
+									</vox>
+								</body>
+							</group>
+							<group name="propellers" pos="0.0 0.0 0.0">
+								<body name="bottom" pos="0.05 2.8 -1.95" dynamic="true">
+									<vox tags="shaft=1" pos="-0.05 0.0 0.45" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="rotor_low">
+										<location tags="rotor_pivot=1" pos="0.05 0.0 -0.45" rot="90.0 0.0 0.0"/>
+										<joint tags="propeller=1 speed=30 axis=Y" pos="0.05 0.0 -0.45" rot="90.0 0.0 0.0" type="hinge" size="0.2"/>
+									</vox>
+									<vox tags="blade" density="0.09139" strength="10" pos="-0.25 0.5 4.95" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="blade_low_a"/>
+									<vox tags="blade" density="0.1032" strength="10" pos="4.35 0.5 -2.35" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="blade_low_b"/>
+									<vox tags="blade" density="0.10542" strength="10" pos="-4.15 0.5 -2.55" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="blade_low_c"/>
+								</body>
+								<body name="top" pos="0.05 4.6 -1.95" dynamic="true">
+									<vox tags="shaft=2" density="0.5" pos="-0.05 0.0 -0.35" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="rotor_high">
+										<location tags="rotor_pivot=2" pos="0.05 0.0 0.35" rot="-90.0 0.0 0.0"/>
+										<joint tags="propeller=2 speed=60 axis=Y" pos="0.05 0.0 0.35" rot="-90.0 0.0 0.0" type="hinge" size="0.2"/>
+									</vox>
+									<vox tags="blade" density="0.09728" strength="10" pos="-0.15 0.6 -4.95" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="blade_high_a"/>
+									<vox tags="blade" density="0.10249" strength="10" pos="-4.15 0.6 2.65" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="blade_high_b"/>
+									<vox tags="blade" density="0.10028" strength="10" pos="4.35 0.6 2.35" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="blade_high_c"/>
+								</body>
+							</group>
+							<group name="flaps" pos="0.0 -0.0 -0.0">
+								<body pos="0.0 1.5 8.3" dynamic="true">
+									<vox pos="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="flap0">
+										<joint tags="surface=rudder" pos="0.05 1.2 -0.5" rot="-90.0 -90.0 0.0" type="hinge" size="0.15" limits="-25 25"/>
+									</vox>
+									<vox pos="0.0 1.0 0.7" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="rudder_tab"/>
+								</body>
+							</group>
+							<group name="exhaust" pos="0.0 0.0 0.0">
+								<vox pos="-1.4 1.6 -0.2" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="exhaust_l"/>
+								<light tags="exhaust=1" pos="-1.32 2.0 -0.19" rot="0.0 -70.0 0.0" scale="0"/>
+								<vox pos="1.4 1.6 -0.2" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="exhaust_r"/>
+								<light tags="exhaust=2" pos="1.42 2.0 -0.19" rot="0.0 70.0 180.0" scale="0"/>
+							</group>
+							<group name="weapons" pos="0.0 -0.0 -0.0">
+								<group name="pylon2" pos="2.5 0.8 -1.6" rot="0.0 0.0 0.0" prop1="tags = pylon=2">
+									<instance pos="0.1 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/prefabs/hold.xml"/>
+								</group>
+								<group name="pylon1" pos="3.5 0.8 -1.6" rot="0.0 0.0 0.0" prop1="tags = pylon=1">
+									<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/prefabs/hold.xml"/>
+								</group>
+								<group name="gun" pos="0.0 0.0 0.0" prop1="tags = cannon=1">
+									<vox pos="0.6 0.3 -1.8" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="cannon0"/>
+									<vox pos="1.0 0.4 -2.2" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="gun">
+										<light tags="cannon=1 ejection" pos="0.15 -0.05 0.38" scale="0"/>
+									</vox>
+									<vox pos="1.1 0.5 -4.2" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="gun_barrel">
+										<light pos="0.05 0.15 -1.15" scale="0"/>
+									</vox>
+								</group>
+								<group name="pylon3" pos="-2.4 0.8 -1.6" rot="0.0 0.0 0.0" prop1="tags = pylon=3">
+									<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/prefabs/hold.xml"/>
+								</group>
+								<group name="pylon4" pos="-3.4 0.8 -1.6" rot="0.0 0.0 0.0" prop1="tags = pylon=4">
+									<instance pos="0.1 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/prefabs/hold.xml"/>
+								</group>
+							</group>
+							<group name="player" pos="0.0 -0.0 -0.0">
+								<location name="exit" tags="exit" pos="-1.8 0.0 -5.0"/>
+								<location name="player" tags="player" pos="0.05 1.95 -4.55"/>
+							</group>
+							<group name="vitals" pos="0.0 -0.0 0.8">
+								<vox tags="engine=1" pos="-1.2 1.65 -2.6" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="enginel">
+									<voxbox pos="-0.05 0.25 0.9" size="2 2 11" brush="MOD/helicopters/ka50/desert/vox/heli.vox" object="engine0_brush"/>
+								</vox>
+								<vox tags="engine=2" pos="1.2 1.65 -2.6" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="enginer">
+									<voxbox pos="-0.05 0.25 0.9" size="2 2 11" brush="MOD/helicopters/ka50/desert/vox/heli.vox" object="engine0_brush"/>
+								</vox>
+							</group>
+							<group name="ground" pos="0.0 -0.15 0.5">
+								<group pos="0.0 -0.38 -0.6">
+									<wheel pos="-1.7 0.05 0.0" rot="0.0 0.0 0.0">
+										<voxbox tags="ground invisible" pos="-0.5 -0.05 -0.05" size="9 1 1" color="1.0 0.0 0.0"/>
+									</wheel>
+									<wheel pos="1.9 0.05 0.0" rot="0.0 0.0 0.0">
+										<voxbox tags="ground invisible" pos="-0.5 -0.05 -0.05" size="9 1 1" color="1.0 0.0 0.0"/>
+									</wheel>
+								</group>
+								<group pos="0.1 -0.4 -5.2">
+									<wheel pos="0.0 0.05 1.2" rot="0.0 0.0 0.0">
+										<voxbox tags="ground invisible" pos="-0.5 -0.05 -0.05" size="9 1 1" color="1.0 0.0 0.0"/>
+									</wheel>
+									<wheel pos="0.0 0.06 -1.2" rot="0.0 0.0 0.0">
+										<voxbox tags="ground invisible" pos="-0.5 -0.05 -0.05" size="9 1 1" color="1.0 0.0 0.0"/>
+									</wheel>
+								</group>
+							</group>
+							<group name="fuel" pos="0.0 -0.0 0.5" prop1="color = 0.13 0.15 0.03">
+								<vox tags="fuel=3" pos="0.0 0.6 2.3" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="fuel3"/>
+								<vox tags="fuel=2" pos="0.0 0.3 0.8" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="fuel2"/>
+							</group>
+							<group name="panels" pos="0.0 0.4 0.8" rot="0.0 0.0 0.0">
+								<body tags="panel" pos="0.8 1.2 1.6" dynamic="true">
+									<vox pos="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel2">
+										<joint pos="-0.4 0.85 -0.2" rot="0 0.0 0.0" type="hinge" limits="0 90"/>
+									</vox>
+								</body>
+								<body tags="panel" pos="-0.7 1.2 1.6" dynamic="true">
+									<vox pos="-0.1 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel3">
+										<joint pos="0.5 0.85 -0.2" rot="0.0 180.0 0.0" type="hinge" limits="0 90"/>
+									</vox>
+								</body>
+								<body tags="panel" pos="-0.7 0.0 2.0" dynamic="true">
+									<vox pos="-0.1 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel5">
+										<joint pos="0.3 0.12 -0.2" rot="0.0 360.0 90.0" type="hinge" limits="0 110"/>
+									</vox>
+								</body>
+								<body tags="panel" pos="0.8 0.0 2.0" dynamic="true">
+									<vox pos="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel6">
+										<joint pos="-0.2 0.12 -0.2" rot="0.0 180.0 90.0" type="hinge" limits="0 110"/>
+									</vox>
+								</body>
+								<body tags="panel" pos="-1.0 0.0 0.3" dynamic="true">
+									<vox pos="0.0 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel4">
+										<joint pos="-0.15 1.12 0.0" rot="0.0 -180.0 -90.0" type="hinge" limits="0 110"/>
+									</vox>
+								</body>
+								<body tags="panel" pos="1.1 0.0 0.3" dynamic="true">
+									<vox pos="-0.1 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel7">
+										<joint pos="0.25 1.12 0.0" rot="0.0 0.0 -90.0" type="hinge" limits="0 110"/>
+									</vox>
+								</body>
+								<body tags="panel" pos="-1.1 1.2 -2.3" dynamic="true">
+									<vox pos="0.0 0.1 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel0">
+										<joint pos="-0.45 0.0 0.0" rot="0.0 0.0 0.0" type="hinge" limits="0 090"/>
+									</vox>
+								</body>
+								<body tags="panel" pos="1.2 1.2 -2.3" dynamic="true">
+									<vox pos="-0.1 0.1 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel1">
+										<joint pos="0.55 0.0 0.0" rot="0.0 -180.0 0.0" type="hinge" limits="0 090"/>
+									</vox>
+								</body>
+								<group name="gear" pos="0.1 -0.3 -1.1">
+									<body name="1" tags="landing=1" pos="1.0 -0.0 0.2" rot="0.0 0.0 0.0" dynamic="true">
+										<vox pos="-0.1 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel8">
+											<joint pos="0.4 1.0 -0.3" rot="0.0 0.0 -90.0" type="hinge" size="0.2" limits="0 80"/>
+										</vox>
+									</body>
+									<body name="1" tags="landing=1" pos="-1.2 -0.0 0.2" rot="0.0 0.0 0.0" dynamic="true">
+										<vox pos="0.1 0.0 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel10">
+											<joint pos="-0.3 1.0 0.1" rot="0.0 -180.0 -90.0" type="hinge" size="0.2" limits="0 80"/>
+										</vox>
+									</body>
+									<body name="3" tags="landing=3" pos="-1.6 0.8 -0.5" rot="0.0 0.0 -90.0" dynamic="true">
+										<group pos="-0.2 0.2 0.0" rot="0.0 0.0 0.0">
+											<vox pos="0.1 -0.6 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel11">
+												<joint pos="-0.1 0.6 0.1" rot="0.0 360.0 -90.0" type="hinge" size="0.15" limits="0 80"/>
+											</vox>
+										</group>
+									</body>
+									<body name="3" tags="landing=3" pos="1.5 0.7 -0.5" dynamic="true">
+										<group pos="-0.2 0.3 0.0" rot="0.0 0.0 90.0">
+											<vox pos="-0.1 -0.6 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel9">
+												<joint pos="0.1 0.6 0.1" rot="0.0 180.0 -90.0" type="hinge" size="0.15" limits="0 80"/>
+											</vox>
+										</group>
+									</body>
+								</group>
+								<group pos="0.6 0.1 -7.5">
+									<body tags="panel trigger" pos="0.1 -0.1 0.0" dynamic="true">
+										<vox pos="-0.1 0.1 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel12">
+											<joint pos="-0.1 0.7 0.0" rot="-90.0 -90.0 -80.0" type="hinge" limits="0 130"/>
+										</vox>
+									</body>
+									<body tags="panel" pos="-1.0 -0.1 0.0" dynamic="true">
+										<vox pos="-0.1 0.1 0.0" file="MOD/helicopters/ka50/desert/vox/heli.vox" object="panel13">
+											<joint pos="0.1 0.7 0.0" rot="90.0 -90.0 -80.0" type="hinge" limits="0 130"/>
+										</vox>
+									</body>
+								</group>
+							</group>
+						</vox>
+					</body>
+				</vehicle>
+			</script>
+		</group>
+	</group>
+</prefab>
+

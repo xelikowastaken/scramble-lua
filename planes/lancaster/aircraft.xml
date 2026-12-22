@@ -1,0 +1,948 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/planes/lancaster/aircraft.xml" pos="-20.0 2.45 73.45" rot="0.0 0.0 0.0">
+		<group pos="0.2 -2.8 3.3" rot="0.0 -90.0 0.0" prop0="texture = 16 0.9">
+			<script pos="-0.2 2.0 -0.1" rot="0 0 -7.8" file="MOD/scripts/ava.lua" param0="debug=false" param1="landing_order_index=1, 2" param2="stop_time=7" param3="engine_startup_sequence=2, 1, 3, 4" param4="landing_order_bool=1, 1" param5="name=lancaster" param6="aircraft_type=plane" param7="aircraft=plane" param8="folder=lancaster" param9="aircraft_template=bomber" param10="startup_time=7" param11="startup_engine_sequence=2, 1, 4, 3">
+				<vehicle pos="0.0 0.0 0.2" rot="0.0 90.0 0.0" sound="MOD/sounds/native-vehicle/quiet">
+					<body pos="0.1 4.0 -4.6" dynamic="true">
+						<rig name="driver" tags="driver sort=0" pos="-0.39 0.25 -5.4" rot="0.0 -90.0 0.0">
+							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
+							<location name="ik_head" tags="ik_head" pos="-0.05 1.15 0.0" rot="0.0 180.0 0.0"/>
+						</rig>
+						<rig name="passenger" tags="sort=1" pos="-0.45 -0.8 10.7" rot="0.0 -180.0 0.0">
+							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
+							<location name="ik_head" tags="ik_head" pos="-0.05 1.15 0.0" rot="0.0 180.0 0.0"/>
+						</rig>
+						<rig name="passenger" tags="sort=2" pos="0.45 -0.8 10.7" rot="0.0 0.0 0.0">
+							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
+							<location name="ik_head" tags="ik_head" pos="-0.05 1.15 0.0" rot="0.0 180.0 0.0"/>
+						</rig>
+						<rig name="passenger" tags="sort=3" pos="-0.45 -0.8 11.4" rot="0.0 -180.0 0.0">
+							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
+							<location name="ik_head" tags="ik_head" pos="-0.05 1.15 0.0" rot="0.0 180.0 0.0"/>
+						</rig>
+						<rig name="passenger" tags="sort=4" pos="0.55 -0.8 11.4" rot="0.0 0.0 0.0">
+							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
+							<location name="ik_head" tags="ik_head" pos="-0.05 1.15 0.0" rot="0.0 180.0 0.0"/>
+						</rig>
+						<vox pos="-0.05 -1.4 5.65" rot="0.0 0.0 0.0" density="30" strength="10" file="MOD/planes/lancaster/vox/plane.vox" object="sec1">
+							<group name="section" pos="0.0 0.0 -13.9">
+								<vox pos="0.0 0.0 0.0" density="50" strength="100" file="MOD/planes/lancaster/vox/plane.vox" object="sec2">
+									<vox pos="0.0 2.65 0.6" file="MOD/planes/lancaster/vox/plane.vox" object="front"/>
+									<group pos="0.0 0.6 -0.95" rot="-45 0.0 0.0">
+										<vox pos="0.0 -0.31 -0.005" file="MOD/planes/lancaster/vox/plane.vox" object="frontglass"/>
+									</group>
+								</vox>
+							</group>
+							<group name="wings" pos="0.0 1.1 -4.5" prop1="material=6 0.5">
+								<group name="main" pos="0.0 -3.6 -1.7">
+									<vox tags="surface=left" pos="-3.6 3.5 1.8" density="30" strength="10" file="MOD/planes/lancaster/vox/plane.vox" object="left0">
+										<vox pos="-1.0 -1.0 -0.3" file="MOD/planes/lancaster/vox/plane.vox" object="hold1">
+											<group pos="0.0 -0.1 -4.2">
+												<instance pos="0.0 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/engine_cover.xml"/>
+											</group>
+											<vox tags="engine=3" pos="0.0 0.1 -4.4" file="MOD/planes/lancaster/vox/plane.vox" object="engine">
+												<joint tags="propeller=3 engine=3" pos="0.05 1.25 -1.25" type="hinge" size="0.2"/>
+												<group pos="0.1 0.9 0.1" prop0="tags = exhaust=3">
+													<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/engine_deco.xml"/>
+												</group>
+											</vox>
+										</vox>
+										<vox pos="-6.6 -0.6 -0.8" file="MOD/planes/lancaster/vox/plane.vox" object="hold0">
+											<instance pos="0.0 -0.1 -3.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/engine_cover.xml"/>
+											<vox tags="engine=4" pos="0.0 0.1 -3.2" file="MOD/planes/lancaster/vox/plane.vox" object="engine">
+												<joint tags="propeller=4 engine=4" pos="0.05 1.25 -1.2" type="hinge" size="0.2"/>
+												<group pos="0.1 0.9 0.1" prop0="tags = exhaust=4">
+													<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/engine_deco.xml"/>
+												</group>
+											</vox>
+										</vox>
+										<group pos="-2.2 0.0 -1.0" rot="0 0 -4">
+											<vox tags="surface=left" pos="-7.2 0.0 0.9" strength="10" file="MOD/planes/lancaster/vox/plane.vox" object="left1">
+												<body name="aileron" pos="-1.1 0.5 2.0" dynamic="true">
+													<vox pos="0.1 -0.1 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="left_aileron">
+														<joint tags="surface=aileron" pos="-0.05 0.3 -0.4" rot="0.0 -90.0 0.0" type="hinge" size="0.2" limits="-15 15"/>
+													</vox>
+												</body>
+												<body name="flap" pos="4.6 -0.1 2.49999" dynamic="true">
+													<vox pos="0.0 0.2 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="flap0">
+														<joint tags="surface=flap" pos="0.15 0.1 -0.4" rot="-178 -90.0 0.0" type="hinge" size="0.1" limits="0 55"/>
+													</vox>
+												</body>
+												<group name="fuel" pos="2.9 0.15 -0.39999" prop0="tags = fuel" prop1="color = 0.13 0.15 0.03">
+													<vox pos="2.6 0.05 0.09999" file="MOD/planes/lancaster/vox/plane.vox" object="fuel2"/>
+													<vox pos="-2.95 0.45 0.1" file="MOD/planes/lancaster/vox/plane.vox" object="fuel3"/>
+												</group>
+												<light tags="stream" pos="-7.1 1.0 0.6" rot="0.0 90.0 0.0" scale="0"/>
+											</vox>
+										</group>
+									</vox>
+									<vox tags="surface=right" pos="3.6 3.5 1.8" density="30" strength="10" file="MOD/planes/lancaster/vox/plane.vox" object="right0">
+										<vox pos="1.0 -1.0 -0.3" file="MOD/planes/lancaster/vox/plane.vox" object="hold1">
+											<instance pos="0.0 -0.1 -4.2" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/engine_cover.xml"/>
+											<vox tags="engine=2" pos="0.0 0.1 -4.4" file="MOD/planes/lancaster/vox/plane.vox" object="engine">
+												<joint tags="propeller=2 engine=2" pos="0.05 1.25 -1.2" type="hinge" size="0.2"/>
+												<group pos="0.1 0.9 0.1" prop0="tags = exhaust=2">
+													<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/engine_deco.xml"/>
+												</group>
+											</vox>
+										</vox>
+										<vox pos="6.6 -0.6 -0.8" file="MOD/planes/lancaster/vox/plane.vox" object="hold0">
+											<group pos="0.0 -0.1 -3.0" prop0="tags = exhaust=1">
+												<instance pos="0.0 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/engine_cover.xml"/>
+											</group>
+											<vox tags="engine=1" pos="0.0 0.1 -3.2" file="MOD/planes/lancaster/vox/plane.vox" object="engine">
+												<joint tags="propeller=1 engine=1" pos="0.05 1.25 -1.2" type="hinge" size="0.2"/>
+												<group pos="0.1 0.9 0.1" prop0="tags = exhaust=1">
+													<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/engine_deco.xml"/>
+												</group>
+											</vox>
+										</vox>
+										<group pos="2.3 0.0 -0.85" rot="0 0 4">
+											<vox tags="surface=right" pos="7.2 0.0 0.75" strength="10" file="MOD/planes/lancaster/vox/plane.vox" object="right1">
+												<body name="aileron" pos="0.8 0.5 1.99999" dynamic="true">
+													<vox pos="0.1 -0.1 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="right_aileron">
+														<joint tags="surface=aileron invert" pos="0.15 0.3 -0.4" rot="0.0 -90.0 0.0" type="hinge" size="0.2" limits="-15 15"/>
+													</vox>
+												</body>
+												<body name="flap" pos="-4.6 -0.1 2.49999" dynamic="true">
+													<vox pos="0.0 0.2 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="flap1">
+														<joint tags="surface=flap" pos="-0.15 0.1 -0.4" rot="178 -90.0 0.0" type="hinge" size="0.1" limits="0 55"/>
+													</vox>
+												</body>
+												<group name="fuel" pos="2.9 0.15 -0.39999" prop0="tags = fuel" prop1="color = 0.13 0.15 0.03">
+													<vox pos="-8.5 0.05 0.1" file="MOD/planes/lancaster/vox/plane.vox" object="fuel4"/>
+													<vox pos="-2.95 0.45 0.1" file="MOD/planes/lancaster/vox/plane.vox" object="fuel5"/>
+												</group>
+												<light tags="stream" pos="7.1 1.0 0.60001" rot="0.0 90.0 0.0" scale="0"/>
+											</vox>
+										</group>
+									</vox>
+								</group>
+								<group name="back" pos="0.0 0.3 13.4">
+									<vox tags="surface=horizontal" pos="3.7 0.0 -0.0" density="50" strength="50" file="MOD/planes/lancaster/vox/plane.vox" object="back_wing0"/>
+									<vox tags="surface=vertical" pos="-6.4 -1.1 -0.2" density="50" strength="50" file="MOD/planes/lancaster/vox/plane.vox" object="wing0"/>
+									<vox tags="surface=vertical" pos="6.4 -1.1 -0.2" density="50" strength="50" file="MOD/planes/lancaster/vox/plane.vox" object="wing0"/>
+									<vox tags="surface=horizontal" pos="-3.6 -0.0 0.0" density="50" strength="50" file="MOD/planes/lancaster/vox/plane.vox" object="back_wing1"/>
+								</group>
+							</group>
+							<group name="landing" pos="4.7 -2.7 -5.9" prop0="tags = landinggear">
+								<body tags="landing=1" pos="0.1 0.0 -1.2" dynamic="true">
+									<vox pos="-0.2 0.9 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing">
+										<joint pos="0.55 2.6 0.0" rot="0.0 -90.0 -90.0" type="hinge" size="0.3" limits="0 95"/>
+										<group pos="0.1 1.2 0.0">
+											<group pos="-0.4 0.0 0.0" rot="0.0 0.0 -41.0">
+												<voxbox pos="-0.1 0.0 -0.1" size="1 12 2" brush="MOD/planes/lancaster/vox/plane.vox" object="landing_colour"/>
+											</group>
+											<group pos="0.3 0.0 0.0" rot="0.0 180.0 -41.0">
+												<voxbox pos="-0.1 0.0 -0.1" size="1 12 2" brush="MOD/planes/lancaster/vox/plane.vox" object="landing_colour"/>
+											</group>
+										</group>
+									</vox>
+									<vox tags="wheel" pos="-0.2 0.15 0.05" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="wheel"/>
+								</body>
+								<body tags="landing=1" pos="-9.1 0.0 -1.3" dynamic="true">
+									<vox pos="-0.2 0.9 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing">
+										<vox tags="wheel" pos="0.0 -0.75 0.05" file="MOD/planes/lancaster/vox/plane.vox" object="wheel"/>
+										<joint pos="0.55 2.6 0.0" rot="0.0 -90.0 -90.0" type="hinge" size="0.3" limits="0 95"/>
+										<group pos="0.1 1.2 0.0">
+											<group pos="-0.4 0.0 0.0" rot="0.0 0.0 -41.0">
+												<voxbox pos="-0.1 0.0 -0.1" size="1 12 2" brush="MOD/planes/lancaster/vox/plane.vox" object="landing_colour"/>
+											</group>
+											<group pos="0.3 0.0 0.0" rot="0.0 180.0 -41.0">
+												<voxbox pos="-0.1 0.0 -0.1" size="1 12 2" brush="MOD/planes/lancaster/vox/plane.vox" object="landing_colour"/>
+											</group>
+										</group>
+									</vox>
+								</body>
+								<group pos="-4.65 2.3 14.59999">
+									<group pos="0.1 0.4 -0.2">
+										<group pos="-0.1 0.05 0.25" rot="-50.0 0.0 0.0">
+											<vox pos="0.155 -0.05 0.05" file="MOD/planes/lancaster/vox/plane.vox" object="landing0"/>
+											<vox pos="-0.045 -0.05 -0.05" rot="0.0 -180.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing0"/>
+										</group>
+										<vox pos="-0.1 0.5 -0.25" file="MOD/planes/lancaster/vox/plane.vox" object="landing1"/>
+									</group>
+									<vox tags="wheel" pos="0.05 0.0 0.1" file="MOD/planes/lancaster/vox/plane.vox" object="wheel0"/>
+								</group>
+							</group>
+							<group name="player" pos="0.0 -0.3 -0.0">
+								<location name="exit" tags="exit" pos="0.5 2.3 -11.1"/>
+							</group>
+							<group name="ground" pos="0.0 -0.2 0.0" prop0="tags = ground" prop1="color = 1 0 0">
+								<group pos="0.1 -1.8 -6.8">
+									<group pos="-0.1 0.25 -0.30001">
+										<wheel pos="-4.6 -0.0 0.0">
+											<voxbox tags="invisible" pos="-0.7 -0.05 -0.05" size="15 1 1"/>
+										</wheel>
+										<wheel pos="4.7 -0.0 0.0">
+											<voxbox tags="invisible" pos="-0.7 -0.05 -0.05" size="15 1 1"/>
+										</wheel>
+										<wheel pos="2.1 0.0 0.0">
+											<voxbox tags="invisible" pos="-0.7 -0.05 -0.05" size="15 1 1"/>
+										</wheel>
+										<wheel pos="-2.0 0.0 0.0">
+											<voxbox tags="invisible" pos="-0.7 -0.05 -0.05" size="15 1 1"/>
+										</wheel>
+									</group>
+								</group>
+								<wheel pos="0.0 0.2 8.75">
+									<voxbox tags="invisible" pos="-0.3 -0.15 -0.05" size="7 1 1"/>
+								</wheel>
+							</group>
+							<group name="landing" pos="0.0 -0.4 8.7">
+								<group pos="4.7 0.1 -14.1" rot="0.0 0.0 0.0">
+									<body tags="landing=2" pos="-0.8 1.0 0.0" rot="0.0 0.0 -50.0" dynamic="true">
+										<vox pos="0.3 -0.8 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing_cover2">
+											<joint pos="-0.3 0.8 0.0" rot="0.0 0.0 90.0" type="hinge" size="0.15" limits="0 50"/>
+											<vox pos="0.35 -0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing_cover1"/>
+										</vox>
+									</body>
+									<body tags="landing=2" pos="0.7 1.0 0.0" rot="0.0 0.0 50.0" dynamic="true">
+										<vox pos="-0.4 -0.8 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing_cover0">
+											<joint pos="0.4 0.8 0.0" rot="0.0 180.0 -90.0" type="hinge" size="0.15" limits="0 50"/>
+											<vox pos="-0.35 -0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing_cover1"/>
+										</vox>
+									</body>
+								</group>
+								<group pos="-4.5 0.1 -14.1" rot="0.0 0.0 0.0">
+									<body tags="landing=2" pos="-0.8 1.0 0.0" rot="0.0 0.0 -50.0" dynamic="true">
+										<vox pos="0.3 -0.8 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing_cover2">
+											<joint pos="-0.3 0.8 0.0" rot="0.0 0.0 90.0" type="hinge" size="0.15" limits="0 50"/>
+											<vox pos="0.35 -0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing_cover1"/>
+										</vox>
+									</body>
+									<body tags="landing=2" pos="0.7 1.0 0.0" rot="0.0 0.0 50.0" dynamic="true">
+										<vox pos="-0.4 -0.8 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing_cover0">
+											<joint pos="0.4 0.8 0.0" rot="0.0 180.0 -90.0" type="hinge" size="0.15" limits="0 50"/>
+											<vox pos="-0.35 -0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="landing_cover1"/>
+										</vox>
+									</body>
+								</group>
+							</group>
+							<group name="bomb_bay" pos="0.0 -0.1 -5.7">
+								<body tags="projectile_door=b500" pos="0.7 0.0 0.0" dynamic="true">
+									<vox pos="-0.1 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="bomb0">
+										<vox pos="-0.55 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="bomb1"/>
+										<joint pos="0.6 0.8 -2.1" rot="0.0 360.0 -90.0" type="hinge" limits="0 90"/>
+									</vox>
+								</body>
+								<body tags="projectile_door=b500" pos="-0.6 0.0 0.0" dynamic="true">
+									<vox pos="0.0 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="bomb2">
+										<joint pos="-0.5 0.8 -2.1" rot="0.0 180.0 -90.0" type="hinge" limits="0 90"/>
+										<vox pos="0.55 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="bomb1"/>
+									</vox>
+								</body>
+							</group>
+							<group name="flaps" pos="0.0 0.0 0.0">
+								<body name="rudder" pos="-6.4 1.2 9.7" dynamic="true">
+									<vox tags="surface=vertical" pos="0.0 -0.9 0.1" file="MOD/planes/lancaster/vox/plane.vox" object="rudder">
+										<joint tags="surface=rudder" pos="0.05 0.7 -0.8" rot="-90.0 -90.0 0.0" type="hinge" limits="-5 5"/>
+									</vox>
+								</body>
+								<body name="elevator" pos="-3.6 1.5 10.3" dynamic="true">
+									<vox pos="0.1 -0.1 -0.0" file="MOD/planes/lancaster/vox/plane.vox" object="elevator1">
+										<joint tags="surface=elevator" pos="-0.05 0.25 -0.9" rot="0.0 -90.0 0.0" type="hinge" size="0.2" limits="-15 15"/>
+									</vox>
+								</body>
+								<body name="elevator" pos="3.7 1.5 10.3" dynamic="true">
+									<vox pos="-0.1 -0.1 -0.0" file="MOD/planes/lancaster/vox/plane.vox" object="elevator2">
+										<joint tags="surface=elevator" pos="0.15 0.25 -0.9" rot="0.0 -90.0 0.0" type="hinge" size="0.2" limits="-15 15"/>
+									</vox>
+								</body>
+								<body name="rudder" pos="6.4 1.2 9.7" dynamic="true">
+									<vox tags="surface=vertical" pos="0.0 -0.9 0.1" file="MOD/planes/lancaster/vox/plane.vox" object="rudder">
+										<joint tags="surface=rudder" pos="0.05 0.7 -0.8" rot="-90.0 -90.0 0.0" type="hinge" limits="-5 5"/>
+									</vox>
+								</body>
+							</group>
+							<group name="propellers" pos="0.1 -0.1 -10.4">
+								<instance pos="-10.3 1.4 0.3" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/propeller.xml"/>
+								<instance pos="-4.7 1.0 -0.4" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/propeller.xml"/>
+								<instance pos="4.5 1.0 -0.4" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/propeller.xml"/>
+								<instance pos="10.1 1.4 0.3" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/propeller.xml"/>
+							</group>
+							<group name="flaps">
+								<body name="flap2" pos="3.6 1.1 -1.6" dynamic="true">
+									<vox pos="0.0 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="brake2">
+										<joint tags="surface=flap" pos="1.05 0.0 -0.4" rot="-180 -90 0.0" type="hinge" size="0.2" limits="0 55"/>
+										<vox pos="1.0 -0.8 -0.3" collide="false" file="MOD/planes/lancaster/vox/plane.vox" object="hold2"/>
+										<voxbox pos="-2.2 0.0 -0.3" rot="0.0 26.5 0.0" collide="false" size="1 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour">
+											<voxbox pos="0.0 0.0 0.571" collide="false" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour"/>
+										</voxbox>
+									</vox>
+								</body>
+								<body name="flap3" pos="-3.6 0.3 -1.8" dynamic="true">
+									<vox pos="0.0 0.8 0.2" file="MOD/planes/lancaster/vox/plane.vox" object="brake3">
+										<joint tags="surface=flap" pos="-0.95 0.0 -0.4" rot="180.0 -90.0 0.0" type="hinge" size="0.2" limits="0 55"/>
+										<vox pos="-1.0 -0.8 -0.3" collide="false" file="MOD/planes/lancaster/vox/plane.vox" object="hold2"/>
+										<voxbox pos="2.3 0.1 -0.3" rot="-180.0 153.5 0.0" collide="false" size="1 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour">
+											<voxbox pos="0.0 0.0 0.571" collide="false" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour"/>
+										</voxbox>
+									</vox>
+								</body>
+							</group>
+							<group name="doors">
+								<body tags="openable open=2 close=2" pos="1.1 0.9 6.2" dynamic="true">
+									<vox tags="interact" pos="-0.1 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="door0">
+										<joint pos="0.2 0.7 -0.5" rot="-90.0 -90.0 0.0" type="hinge" size="0.2" limits="0 150"/>
+									</vox>
+								</body>
+							</group>
+							<group name="turrets">
+								<body pos="0.0 3.4 2.8" rot="0.0 0" dynamic="true">
+									<vox pos="-0.0 -1.3 -0.0" file="MOD/planes/lancaster/vox/plane.vox" object="mid_turret">
+										<joint tags="vertical" pos="0.05 1.1 -0.05" rot="-90.0 0.0 0.0" type="hinge" size="0.1"/>
+										<group pos="0.1 1.25 0.087" rot="00.0 0.0">
+											<body tags="turret=2" pos="-0.15 0.15 0.0" dynamic="true">
+												<vox pos="0.05 -0.15 0.1" file="MOD/planes/lancaster/vox/plane.vox" object="mid_turret_gun">
+													<joint tags="horizontal" pos="0.0 0.05 -0.2" rot="0.0 -90.0 0.0" type="hinge" size="0.2" limits="0 40"/>
+													<group pos="0.0 0.1 1.2"/>
+													<vox pos="-0.15 0.1 0.6" file="MOD/planes/lancaster/vox/plane.vox" object="mid_turret_gun0">
+														<light tags="barrel=2" pos="0.05 0.05 0.6" rot="0.0 -180.0 0.0" scale="0"/>
+													</vox>
+													<vox pos="0.15 0.1 0.6" file="MOD/planes/lancaster/vox/plane.vox" object="mid_turret_gun0">
+														<light tags="barrel=2" pos="0.05 0.05 0.6" rot="0.0 -180.0 0.0" scale="0"/>
+													</vox>
+													<light tags="camera" pos="0.05 0.3 0.15001" rot="0.0 -180.0 0.0" scale="0"/>
+												</vox>
+											</body>
+										</group>
+										<voxbox pos="-0.2 0.05 -0.1" rot="0" size="5 1 4" brush="MOD/planes/lancaster/vox/plane.vox" object="colour_bed"/>
+										<voxbox pos="-0.15 0.35 -0.15" rot="-90.0 0.0 0.0" size="4 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="colour_bed"/>
+									</vox>
+								</body>
+								<body pos="0.0 1.7 11.9" rot="0.0 90.0 0.0" dynamic="true">
+									<vox pos="0.0 -0.2 0.0" rot="0.0 -90.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="back_turret">
+										<joint tags="vertical" pos="0.05 -0.2 -0.05" rot="-90.0 -90.0 0.0" type="hinge" size="0.3" limits="-50 50"/>
+										<body tags="turret=3" pos="0.1 0.5 0.6" dynamic="true">
+											<group pos="-0.1 0.0 -0.5" rot=" 0.0 0.0">
+												<voxbox pos="-0.35 0.1 -0.0" size="1 1 14" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour">
+													<voxbox pos="0.15 -0.1 0.3" rot="0.0 -180.0 0.0" size="2 3 6" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour"/>
+													<light tags="barrel=3" pos="0.05 0.05 1.5" rot="0.0 -180.0 0.0" scale="0"/>
+												</voxbox>
+												<voxbox pos="0.35 0.1 -0.0" size="1 1 14" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour">
+													<voxbox pos="0.15 -0.1 0.3" rot="0.0 -180.0 0.0" size="2 3 6" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour"/>
+													<light tags="barrel=3" pos="0.05 0.05 1.5" rot="0.0 -180.0 0.0" scale="0"/>
+												</voxbox>
+												<voxbox pos="0.35 -0.0 -0.0" rot="0.0 -90.0 0.0" size="2 2 6" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour">
+													<light tags="camera" pos="-0.05 0.6 0.3" rot="0.0 -90.0 0.0" scale="0"/>
+												</voxbox>
+												<joint tags="horizontal" pos="0.05 -0.05 0.1" rot="0.0 -90.0 20.0" type="hinge" size="0.15" limits="-20 30"/>
+											</group>
+										</body>
+									</vox>
+								</body>
+								<body tags="turret=1" pos="0.0 2.0 -14.2" rot="0.0 -180.0 0.0" dynamic="true">
+									<group pos="-0.05 0.0 -0.4" rot="0 0.0 0.0">
+										<voxbox pos="0.25 0.0 -0.1" rot="0.0 -90.0 0.0" size="2 2 6" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour">
+											<joint tags="horizontal" pos="0.05 0.0 0.2" rot="0.0 0.0 40.0" type="hinge" size="0.2" limits="-45 10"/>
+											<group pos="0.8 -0.0 0.2" rot="0.0 90.0 0.0">
+												<voxbox pos="0.25 0.1 -0.7" size="1 1 14" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour">
+													<voxbox pos="0.15 -0.1 0.3" rot="0.0 -180.0 0.0" size="2 3 6" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour"/>
+													<light tags="barrel" pos="0.05 0.05 1.5" rot="0.0 -180.0 0.0" scale="0"/>
+												</voxbox>
+												<voxbox pos="-0.45 0.1 -0.7" size="1 1 14" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour">
+													<voxbox pos="0.15 -0.1 0.3" rot="0.0 -180.0 0.0" size="2 3 6" brush="MOD/planes/lancaster/vox/plane.vox" object="gun_colour"/>
+													<light tags="barrel" pos="0.05 0.05 1.5" rot="0.0 -180.0 0.0" scale="0"/>
+												</voxbox>
+											</group>
+											<light tags="camera" pos="-0.05 0.35 0.25" rot="0.0 -90.0 0.0" scale="0"/>
+										</voxbox>
+									</group>
+								</body>
+							</group>
+							<group name="bombs" pos="0.1 -1.6 -5.7">
+								<voxbox pos="-1.1 2.49 -6.6" size="21 1 131" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+								<group pos="0.5 2.1 -5.2">
+									<group name="3" pos="0.0 0.0 -0.1" prop0="tags = pylon=3">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="2" pos="-0.6 0.0 -0.1" prop0="tags = pylon=2">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="1" pos="-1.1 0.0 -0.1" prop0="tags = pylon=1">
+										<instance pos="-0.1 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="6" pos="0.0 0.0 2.5" prop0="tags = pylon=6">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="5" pos="-0.6 0.0 2.5" prop0="tags = pylon=5">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="4" pos="-1.1 0.0 2.5" prop0="tags = pylon=4">
+										<instance pos="-0.1 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="9" pos="0.0 0.0 5.1" prop0="tags = pylon=9">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="8" pos="-0.6 0.0 5.1" prop0="tags = pylon=8">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="7" pos="-1.1 0.0 5.1" prop0="tags = pylon=7">
+										<instance pos="-0.1 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="12" pos="0.0 0.0 7.7" prop0="tags = pylon=12">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="11" pos="-0.6 0.0 7.7" prop0="tags = pylon=11">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="10" pos="-1.1 0.0 7.7" prop0="tags = pylon=10">
+										<instance pos="-0.1 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="15" pos="0.0 0.0 10.3" prop0="tags = pylon=15">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="14" pos="-0.6 0.0 10.3" prop0="tags = pylon=14">
+										<instance pos="0.0 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+									<group name="13" pos="-1.1 0.0 10.3" prop0="tags = pylon=13">
+										<instance pos="-0.1 0.0 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/bomb_pylon.xml"/>
+									</group>
+								</group>
+							</group>
+							<group name="interior">
+								<group pos="-0.1 1.0 -3.0">
+									<voxbox pos="-0.1 -0.0 -0.2" size="1 19 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									<voxbox pos="-0.1 0.0 0.2" size="1 19 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									<group pos="-0.5 0.5 1.4">
+										<voxbox pos="-0.3 0.1 -1.4" rot="0.0 0.0 0.0" size="6 1 25" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="-0.3 0.6 -1.2" rot="0.0 0.0 0.0" size="6 1 23" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="0.2 -0.5 1.0" size="1 19 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="0.2 -0.5 -0.1" size="1 19 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="0.2 -0.5 -1.4" size="1 19 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="-0.3 -0.3 -0.1" rot="0.0 0.0 0.0" size="6 1 12" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									</group>
+									<voxbox pos="-0.1 0.0 -3.1" size="1 19 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+								</group>
+								<vox pos="-0.65 1.0 0.3" file="MOD/planes/lancaster/vox/plane.vox" object="interior1"/>
+								<vox pos="0.75 1.0 0.3" file="MOD/planes/lancaster/vox/plane.vox" object="interior1"/>
+								<vox pos="0.0 0.5 2.9" file="MOD/planes/lancaster/vox/plane.vox" object="interior2">
+									<vox pos="0.0 0.45 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="interior4"/>
+								</vox>
+								<group name="floor" pos="0.0 0.7 5.1">
+									<location tags="cabin_exit" pos="0.05 1.45 -0.7"/>
+									<location tags="cabin_exit" pos="0.05 1.65 1.1"/>
+									<location tags="cabin_exit" pos="0.05 1.85 2.2"/>
+									<group pos="0.0 0.0 -1.3" rot="-4">
+										<voxbox pos="-0.2 -0.1 0.0" size="5 1 40" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+											<voxbox pos="0.4 0.0 1.9" size="3 1 10" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+											<voxbox pos="-0.2 0.0 1.9" size="3 1 10" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										</voxbox>
+									</group>
+									<voxbox pos="0.3 1.0 3.9" rot="-188.5 -180.0 0.0" size="5 1 22" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="-0.2 0.91 3.31" rot="0" size="5 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+								</group>
+								<vox pos="0.05 0.65 8.15" file="MOD/planes/lancaster/vox/plane.vox" object="interior3"/>
+								<voxbox pos="-0.2 0.8 3.3" size="5 1 5" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+								<voxbox pos="-0.2 0.509 0.9" rot="-5 0.0 0.0" size="5 1 16" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+								<group name="ammo_railing">
+									<group name="rail" pos="0.75 1.6 0.8">
+										<group pos="0.025 0.0 0.0">
+											<group pos="0.0 0.0 0.0">
+												<voxbox pos="0.0 0.0 -0.1" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+												<voxbox pos="-0.2 0.0 -0.1" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+											</group>
+											<voxbox pos="-0.2 0.1 -0.1" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+										</group>
+										<group pos="-0.1 0.2 0.0" rot="4 0.0 0.0">
+											<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+											<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+											<group pos="0.0 0.0 0.3" rot="4 0.0 0.0">
+												<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+												<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+												<group pos="0.0 0.0 0.3" rot="10 0.0 0.0">
+													<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+													<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+													<group pos="0.0 0.0 0.3" rot="10.0 0.0 0.0">
+														<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+														<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+														<group pos="0.0 0.0 0.3" rot="1 0.0 0.0">
+															<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+															<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+															<group pos="0.0 -0.09848 0.28264" rot="-10.0 0.0 0.0">
+																<voxbox pos="0.05 0.0 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																<voxbox pos="0.2 0.0 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																<group pos="0.0 0.00152 0.28264" rot="-10.0 0.0 0.0">
+																	<voxbox pos="0.05 0.0 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																	<voxbox pos="0.2 0.0 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																	<group pos="0.0 0.002 0.283" rot="-2.5 0.0 0.0">
+																		<voxbox pos="0.05 0.0 0.0" rot="0.0 -90.0 0.0" size="30 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																		<voxbox pos="0.2 0.0 0.0" rot="0.0 -90.0 0.0" size="30 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																		<group pos="0.0 0.002 2.983" rot="-10.0 -3 0.0">
+																			<voxbox pos="0.05 0.0 0.0" rot="0.0 -90.0 0.0" size="21 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3">
+																				<voxbox pos="2.1 0.0 0.0" rot="0 2 3" size="21 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																			</voxbox>
+																			<voxbox pos="0.2 0.0 0.0" rot="0.0 -90.0 0.0" size="21 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3">
+																				<voxbox pos="2.1 0.0 0.0" rot="0 2 3" size="21 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																			</voxbox>
+																		</group>
+																	</group>
+																</group>
+															</group>
+														</group>
+													</group>
+												</group>
+											</group>
+										</group>
+									</group>
+									<group name="rail" pos="-0.6 1.6 0.8">
+										<group pos="0.025 0.0 0.0">
+											<group pos="0.0 0.0 0.0">
+												<voxbox pos="0.0 0.0 -0.1" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+												<voxbox pos="-0.2 0.0 -0.1" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+											</group>
+											<voxbox pos="-0.2 0.1 -0.1" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+										</group>
+										<group pos="-0.1 0.2 0.0" rot="4 0.0 0.0">
+											<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+											<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+											<group pos="0.0 0.0 0.3" rot="4 0.0 0.0">
+												<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+												<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+												<group pos="0.0 0.0 0.3" rot="10 0.0 0.0">
+													<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+													<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+													<group pos="0.0 0.0 0.3" rot="10.0 0.0 0.0">
+														<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+														<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+														<group pos="0.0 0.0 0.3" rot="1 0.0 0.0">
+															<voxbox pos="0.05 -0.1 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+															<voxbox pos="0.2 -0.1 -0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+															<group pos="0.0 -0.09848 0.28264" rot="-10.0 0.0 0.0">
+																<voxbox pos="0.05 0.0 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																<voxbox pos="0.2 0.0 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																<group pos="0.0 0.00152 0.28264" rot="-10.0 0.0 0.0">
+																	<voxbox pos="0.05 0.0 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																	<voxbox pos="0.2 0.0 0.0" rot="0.0 -90.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																	<group pos="0.0 0.002 0.283" rot="-2.5 0.0 0.0">
+																		<voxbox pos="0.05 0.0 0.0" rot="0.0 -90.0 0.0" size="30 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																		<voxbox pos="0.2 0.0 0.0" rot="0.0 -90.0 0.0" size="30 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																		<group pos="0.0 0.002 2.983" rot="-10.0 3 0.0">
+																			<voxbox pos="0.05 0.0 0.0" rot="0.0 -90.0 0.0" size="21 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3">
+																				<voxbox pos="2.1 0.0 0.0" rot="0 2 3" size="21 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																			</voxbox>
+																			<voxbox pos="0.2 0.0 0.0" rot="0.0 -90.0 0.0" size="21 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3">
+																				<voxbox pos="2.1 0.0 0.0" rot="0 2 3" size="21 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour3"/>
+																			</voxbox>
+																		</group>
+																	</group>
+																</group>
+															</group>
+														</group>
+													</group>
+												</group>
+											</group>
+										</group>
+									</group>
+								</group>
+								<group pos="0.8 2.2 0.6" rot="12">
+									<group pos="-0.2 0.0 0.0" prop0="color = 0.99 0.73 0.01">
+										<voxbox pos="-0.1 -0.1 -0.5" size="6 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1"/>
+										<voxbox pos="-0.1 -0.1 2.0" rot="0.0 0.0 0.0" size="6 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1"/>
+										<voxbox pos="-0.1 -0.1 3.9" rot="0.0 0.0 0.0" size="6 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1" color="0.99 0.73 0.01"/>
+										<voxbox pos="0.0 -0.1 -0.5" rot="0.0 -90.0 0.0" size="44 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1" color="0.99 0.73 0.01"/>
+									</group>
+									<group pos="-1.3 -0.1 0.0" rot="180.0 180.0 0.0" prop0="color = 0.99 0.73 0.01">
+										<voxbox pos="-0.1 -0.1 -0.1" size="6 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1"/>
+										<voxbox pos="-0.1 -0.1 2.0" rot="0.0 0.0 0.0" size="6 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1"/>
+										<voxbox pos="-0.1 -0.1 3.9" rot="0.0 0.0 0.0" size="6 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1"/>
+										<voxbox pos="0.0 -0.1 0.0" rot="0.0 -90.0 0.0" size="39 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1"/>
+									</group>
+								</group>
+								<group name="bed" pos="-0.1 1.0 -3.9">
+									<group pos="0.0 0.0 -0.7">
+										<voxbox pos="-0.1 0.0 0.6" size="1 6 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="-0.1 0.0 -0.1" size="1 6 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="-0.1 -0.0 -0.8" size="1 6 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="-0.1 0.5 0.6" rot="-90.0 0.0 0.0" size="1 13 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="-0.1 0.2 0.6" rot="-90.0 0.0 0.0" size="1 13 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="-0.7 0.2 0.6" rot="-90.0 0.0 0.0" size="1 13 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									</group>
+									<group pos="-0.6 0.0 -0.7">
+										<voxbox pos="-0.1 0.0 0.6" size="1 6 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2">
+											<voxbox pos="0.1 0.6 0.0" rot="0.0 0.0 -90.0" size="1 5 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										</voxbox>
+										<voxbox pos="-0.1 0.0 -0.1" size="1 6 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2">
+											<voxbox pos="0.1 0.6 0.0" rot="0.0 0.0 -90.0" size="1 5 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										</voxbox>
+										<voxbox pos="-0.1 -0.0 -0.8" size="1 6 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2">
+											<voxbox pos="0.1 0.6 0.0" rot="0.0 0.0 -90.0" size="1 5 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+											<voxbox pos="0.1 0.3 0.0" rot="0.0 0.0 -90.0" size="1 5 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+											<voxbox pos="0.1 0.3 1.4" rot="0.0 0.0 -90.0" size="1 5 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										</voxbox>
+										<voxbox pos="-0.1 0.5 0.6" rot="-90.0 0.0 0.0" size="1 13 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									</group>
+									<voxbox pos="-0.7 0.6 0.0" rot="0.0 -180.0 90.0" size="1 7 15" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit2">
+										<voxbox pos="0.0 0.05 0.075" rot="0.0 120.0 0.0" size="1 6 9" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit2">
+											<voxbox pos="-0.05 0.05 0.725" rot="0" size="1 5 3" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit2"/>
+											<voxbox pos="0.05 0.05 0.025" rot="0" size="1 5 10" brush="MOD/planes/lancaster/vox/plane.vox" object="colour_bed"/>
+										</voxbox>
+									</voxbox>
+								</group>
+								<group name="navigator">
+									<group pos="-0.8 1.0 -7.5">
+										<voxbox pos="0.1 0.0 0.3" rot="0.0 -180.0 0.0" size="2 8 20" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="1.7 0.0 0.3" rot="0.0 -180.0 0.0" size="2 9 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+											<voxbox pos="0.2 0.9 0.6" rot="0.0 -180.0 -60.0" size="2 4 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										</voxbox>
+									</group>
+									<group pos="0.1 1.0 -8.4">
+										<voxbox pos="0.0 0.0 0.2" rot="0.0 -180.0 0.0" size="1 20 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="0.0 -0.0 -0.2" rot="0.0 -180.0 0.0" size="1 20 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<group pos="-0.6 -0.0 -0.3">
+											<voxbox pos="0.45 0.9 0.1" rot="0.0 -180.0 0.0" size="1 10 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+											<vox pos="0.0 0.8 0.1" file="MOD/planes/lancaster/vox/plane.vox" object="interior5"/>
+										</group>
+									</group>
+									<group pos="-0.4 1.8 -8.3">
+										<voxbox pos="0.4 0.0 0.4" rot="0.0 -180.0 0.0" size="9 1 8" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<group pos="0.1 0.1 -0.2">
+											<voxbox pos="0.25 0.0 0.2" rot="0.0 -180.0 0.0" size="5 2 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+												<voxbox pos="0.0 0.15 0.0" size="5 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+											</voxbox>
+											<voxbox pos="0.25 0.3 0.2" rot="0.0 -180.0 0.0" size="5 5 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										</group>
+										<group pos="-0.3 0.1 0.1" rot="-10">
+											<voxbox pos="0.1 -0.0 0.0" rot="0.0 -180.0 0.0" size="3 2 4" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										</group>
+									</group>
+									<voxbox pos="-0.1 1.4 -7.2" rot="0.0 -180.0 0.0" size="6 1 4" brush="MOD/planes/lancaster/vox/plane.vox" object="colour_bed"/>
+								</group>
+								<group pos="0.0 0.0 -0.1">
+									<voxbox pos="0.0 1.8 -8.6" rot="0.0 -180.0 0.0" size="9 1 14" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="-0.15 2.1 -8.6" rot="0.0 -180.0 0.0" size="5 3 2" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+								</group>
+								<group name="pilot-seat" pos="-0.35 1.6 -11.0" prop0="tags = cockpit">
+									<voxbox pos="-0.2 0.0 0.2" rot="0.0 -180.0 0.0" size="1 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.1 0.1 0.6" rot="0.0 -180.0 0.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+									<voxbox pos="0.3 0.0 0.2" rot="0.0 -180.0 0.0" size="1 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.1 0.1 0.6" rot="0.0 -180.0 0.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+									<voxbox pos="0.3 0.2 0.2" rot="0.0 -180.0 0.0" size="6 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox tags="seat" pos="0.31 0.25 0.2" rot="0.0 -180.0 0.0" size="6 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit2">
+										<voxbox pos="0.05 0.1 0.1" rot="-100.0 0.0 0.0" size="5 1 8" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit2">
+											<voxbox pos="0.0 0.1 -0.1" rot="0" size="5 1 13" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+												<voxbox pos="0.05 0.0 1.25" rot="0" size="4 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+											</voxbox>
+										</voxbox>
+										<location name="player" tags="player" pos="0.3 1.1 0.2" rot="0.0 -180.0 0.0"/>
+									</voxbox>
+								</group>
+								<voxbox pos="0.2 1.25 -6.7" size="6 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+									<voxbox pos="0.1 0.0 0.5" rot="180.0 180.0 0.0" size="1 3 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="0.6 0.0 0.5" rot="180.0 180.0 0.0" size="1 3 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+								</voxbox>
+								<voxbox pos="0.2 1.0 -7.5" size="6 5 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+								<group name="cockpit" pos="0.1 1.1 -12.0" prop0="tags = cockpit">
+									<group pos="-0.05 1.5 0.1" rot="-20.0 0.0 0.0">
+										<voxbox pos="0.1 0.0 0.2" rot="0.0 -180.0 0.0" size="2 1 4" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+											<voxbox pos="0.2 0.0 -0.0" rot="0.0 0.0 20.0" size="2 1 4" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+												<voxbox pos="0.2 0.1 0.4" rot="180.0 0.0 -20.0" size="2 1 4" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+													<voxbox pos="0.2 0.0 0.1" rot="0.0 0.0 30.0" size="2 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+														<voxbox pos="0.2 0.0 0.0" rot="0.0 0.0 30.0" size="5 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+													</voxbox>
+												</voxbox>
+											</voxbox>
+											<voxbox pos="0.0 0.0 0.4" rot="0.0 180.0 20.0" size="2 1 4" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+												<voxbox pos="0.2 0.1 0.4" rot="180.0 0.0 -20.0" size="2 1 4" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+													<voxbox pos="0.2 -0.0 0.0" rot="0.0 0.0 30.0" size="2 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+														<voxbox pos="0.2 0.0 0.0" rot="0.0 0.0 30.0" size="5 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+													</voxbox>
+												</voxbox>
+											</voxbox>
+										</voxbox>
+										<group pos="0.0 -0.4 -0.085">
+											<voxbox pos="-0.8 0.0 -0.1" size="16 2 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+												<voxbox pos="-0.05 0.1 -0.4" rot="90.0 0.0 0.0" size="10 4 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+												<group pos="1.3 0.0 0.0" rot="10.8">
+													<voxbox pos="0.25 0.1 0.0" rot="90.0 -180.0 0.0" size="6 4 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+												</group>
+											</voxbox>
+											<voxbox pos="-0.661 0.2 -0.1" size="13 2 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+												<voxbox pos="1.239 -0.0 -0.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+											</voxbox>
+											<voxbox pos="-0.5 0.4 -0.1" size="10 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+												<voxbox pos="-0.05 0.0 0.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+												<voxbox pos="0.95 0.0 0.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+											</voxbox>
+										</group>
+										<voxbox pos="-0.1 0.05 0.1" rot="-80.0 0.0 0.0" size="2 1 2" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</group>
+									<group name="dynamic" pos="-0.4 0.5 0.45" rot="-10.0 0.0 0.0">
+										<group name="column" pos="-0.025 -0.0 -0.0">
+											<body tags="cockpit=column" pos="0.0 0.0 0.0" dynamic="true">
+												<voxbox pos="-0.1 0.0 -0.1" rot="0" size="2 8 2" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1"/>
+											</body>
+											<joint tags="cockpit=column" pos="-0.025 0.025 -0.025" rot="0.0 -270.0 90.0" type="hinge" size="0.115" limits="-15 15"/>
+										</group>
+										<group name="yoke" pos="0.025 0.7 0.2">
+											<body tags="cockpit=yoke" pos="-0.1 -0.1 -0.1" dynamic="true">
+												<voxbox pos="0.05 0.0 0.0" rot="0.0 0.0 80.0" size="1 2 1" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1">
+													<voxbox pos="0.0 0.2 0.0" rot="0.0 0.0 -50.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1">
+														<voxbox pos="0.0 0.1 0.0" rot="0.0 0.0 -20.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1">
+															<voxbox pos="0.0 0.1 0.0" rot="0.0 0.0 -20.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1"/>
+														</voxbox>
+													</voxbox>
+												</voxbox>
+												<voxbox pos="0.05 0.0 0.1" rot="0.0 -180.0 80.0" size="1 2 1" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1">
+													<voxbox pos="0.0 0.2 0.0" rot="0.0 0.0 -50.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1">
+														<voxbox pos="0.0 0.1 0.0" rot="0.0 0.0 -20.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1">
+															<voxbox pos="0.0 0.1 0.0" rot="0.0 0.0 -20.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1"/>
+														</voxbox>
+													</voxbox>
+												</voxbox>
+												<voxbox pos="0.1 0.02 0.1" rot="0.0 -180.0 0.0" size="1 2 1" brush="MOD/planes/lancaster/vox/plane.vox" object="cockpit1"/>
+												<joint tags="cockpit=yoke" pos="0.05 0.15 -0.025" rot="0.0 -180.0 90.0" type="hinge" size="0.115" limits="-45 45"/>
+											</body>
+										</group>
+									</group>
+									<group pos="0.0 0.1 0.0">
+										<voxbox pos="-0.2 0.0 -0.3" rot="0" size="3 8 4" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="-0.2 -0.1 0.0" rot="0" size="3 8 2" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</group>
+								</group>
+								<group name="detail" pos="0.0 2.7 -10.8">
+									<voxbox pos="0.1 0.0 -1.4" rot="-45 -180.0 0.0" size="1 5 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2">
+										<voxbox pos="0.0 0.46 0.0" rot="0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									</voxbox>
+									<voxbox pos="-0.5 -0.07071 -1.17071" rot="-45 -180.0 0.0" size="1 5 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2">
+										<voxbox pos="0.0 0.46 0.0" rot="0" size="1 2 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									</voxbox>
+									<voxbox pos="0.7 -0.07071 -1.17071" rot="-45 -180.0 0.0" size="1 5 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2">
+										<voxbox pos="0.0 0.46 0.0" rot="0" size="1 2 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									</voxbox>
+								</group>
+								<group name="panels" pos="0.0 -0.1 0.1">
+									<voxbox pos="0.85 1.5 -10.5" rot="0" size="2 8 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<group pos="-0.7 2.2 -9.2">
+										<voxbox pos="0.022 -0.06 -0.175" rot="0.0 -180.0 20.0" size="2 6 5" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="0.15 0.0 0.15" rot="0.0 180.0 0.0" size="2 3 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="0.25 0.4 0.15" rot="0.0 -180.0 40.0" size="2 3 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="0.314 0.477 -0.25" rot="0.0 -180.0 40.0" size="2 2 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="0.314 0.477 -0.45" rot="0.0 -180.0 40.0" size="2 2 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</group>
+									<voxbox pos="0.85 1.5 -8.7" rot="0 0 6" size="2 10 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="0.85 1.8 -9.7" rot="0" size="2 4 7" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="0.77 2.4 -9.7" rot="0.0 0.0 40.0" size="2 4 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="0.85 1.4 -11.8" rot="0" size="2 2 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="0.85 1.8 -11.85" rot="0" size="2 4 7" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="0.85 1.5 -10.65" rot="-90.0 0.0 0.0" size="2 4 7" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+								</group>
+								<vox pos="-0.5 1.9 -6.5" file="MOD/planes/lancaster/vox/plane.vox" object="oil">
+									<voxbox pos="-0.1 0.55 -0.2" size="3 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="0.0 0.35 0.1" size="1 1 2" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.0 0.1 0.15" rot="90.0 0.0 0.0" size="1 1 14" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+									<voxbox pos="0.0 0.1 -0.05" rot="90.0 0.0 0.0" size="1 1 10" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+								</vox>
+								<group name="airbottles" pos="0.5 1.3 -6.55">
+									<instance pos="-0.2 0.1 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/airtank.xml"/>
+									<instance pos="0.15 0.1 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/airtank.xml"/>
+									<group pos="0.4 -0.3 1.4">
+										<instance pos="-0.1 0.5 -0.2" rot="90.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/airtank.xml"/>
+										<instance pos="-0.1 0.15 -0.2" rot="90.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/airtank.xml"/>
+										<instance pos="-0.1 0.85 -0.2" rot="90.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/airtank.xml"/>
+										<instance pos="-0.1 1.2 -0.2" rot="90.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/airtank.xml"/>
+									</group>
+									<instance pos="-1.0 -0.15 2.05" rot="90.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/airtank.xml"/>
+									<instance pos="-1.0 -0.15 1.45" rot="90.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/airtank.xml"/>
+								</group>
+								<group name="shelf" pos="-0.5 1.7 -1.1">
+									<voxbox pos="-0.25 0.0 -0.3" size="4 2 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.0 0.15 0.0" size="4 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+									<voxbox pos="-0.25 -0.0 -1.0" size="4 2 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.0 0.15 0.0" size="4 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+									<voxbox pos="-0.25 -0.0 -1.4" size="4 2 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.0 0.15 0.0" size="4 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+									<voxbox pos="-0.25 0.5 -0.4" size="4 2 5" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.0 0.15 0.0" size="4 1 5" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+									<voxbox pos="-0.25 0.5 -1.6" size="4 2 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.0 0.15 0.0" size="4 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+									<voxbox pos="-0.25 0.5 -0.95" size="4 2 2" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.0 0.15 0.0" size="4 1 2" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+									<voxbox pos="-0.25 -0.4 -0.2" size="4 2 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+										<voxbox pos="0.0 0.15 0.0" size="4 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</voxbox>
+								</group>
+								<group name="airintake" pos="0.9 1.7 -2.4">
+									<voxbox pos="-0.3 0.0 0.0" rot="0.0 0.0 0.0" size="5 1 9" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									<voxbox pos="-0.3 0.5 0.0" rot="0.0 0.0 0.0" size="5 1 9" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									<voxbox pos="-0.3 0.5 0.0" rot="0.0 0.0 -90.0" size="5 1 9" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									<voxbox pos="-0.3 0.05 0.0" rot="0.0 -210.0 90.0" size="5 1 8" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2">
+										<voxbox pos="0.5 0.0 0.0" rot="0.0 0.0 90.0" size="2 1 7" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="0.1 0.0 0.0" rot="0.0 0.0 90.0" size="2 1 7" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									</voxbox>
+									<group pos="-0.1 0.45 0.9" rot="-1">
+										<voxbox pos="-0.1 0.0 0.0" rot="0.0 0.0 -90.0" size="3 2 40" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+											<group pos="0.25 0.25 4.0" rot="1.0 -2 0.0">
+												<voxbox pos="-0.2 0.0 -0.0" rot="0.0 0.0 -90.0" size="3 2 40" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+												<voxbox pos="0.05 -0.05 -0.0" rot="180.0 180.0 0.0" size="3 2 40" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+													<group pos="0.25 -0.05 4.0" rot="-3 -2.0 0.3">
+														<voxbox pos="-0.2 0.29995 -0.00524" rot="0.0 0.0 -90.0" size="3 2 17" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+															<group pos="0.25 0.2 1.75" rot="91.0 0.0 0">
+																<voxbox pos="-0.2 0.0 0.0" rot="0.0 0.0 -90.0" size="3 2 10" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+																<voxbox pos="0.05 -0.05 0.0" rot="180.0 180.0 0.0" size="3 2 10" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+																	<group pos="0.25 0.2 1.05" rot="91.0 0.0 0">
+																		<voxbox pos="-0.2 0.0 0.0" rot="0.0 0.0 -90.0" size="3 2 5" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+																		<voxbox pos="0.05 -0.05 0.0" rot="180.0 180.0 0.0" size="3 2 5" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+																	</group>
+																</voxbox>
+															</group>
+														</voxbox>
+														<voxbox pos="0.05 0.24995 -0.00524" rot="180.0 180.0 0.0" size="3 2 17" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+													</group>
+												</voxbox>
+											</group>
+										</voxbox>
+										<voxbox pos="0.15 -0.05 0.0" rot="180.0 180.0 0.0" size="3 2 40" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									</group>
+									<voxbox pos="-0.3 0.55 0.9" rot="0.0 -310.0 -90.0" size="5 1 6" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2">
+										<voxbox pos="0.5 0.0 0.0" rot="0.0 0.0 90.0" size="2 1 5" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+										<voxbox pos="0.1 0.0 0.0" rot="0.0 0.0 90.0" size="2 1 5" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour2"/>
+									</voxbox>
+								</group>
+								<group name="parachutes">
+									<instance pos="0.6 1.8 10.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/parachute.xml"/>
+									<instance pos="0.9 1.65 -4.3" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/parachute.xml"/>
+									<instance pos="0.05 0.35 -12.55" rot="0.0 -90.0 0.0" file="MOD/planes/lancaster/prefabs/parachute.xml"/>
+								</group>
+								<group pos="1.3 1.8 -2.9">
+									<voxbox pos="-0.1 0.1 0.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour"/>
+									<voxbox pos="-0.1 0.3 0.0" size="1 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour"/>
+									<voxbox pos="-0.05 0.1 -0.0" size="1 3 1" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour">
+										<voxbox pos="0.1 0.3 0.1" rot="180.0 172.5 0.0" size="1 3 12" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour">
+											<voxbox pos="0.1 0.0 0.0" rot="0" size="1 1 4" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour"/>
+											<voxbox pos="0.1 0.2 -0.0" rot="0" size="1 1 4" brush="MOD/planes/lancaster/vox/plane.vox" object="under_colour"/>
+										</voxbox>
+									</voxbox>
+								</group>
+								<group name="bombaimer">
+									<voxbox pos="0.35 0.3 -12.7" rot="0" size="4 5 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<group name="seat" pos="0.1 0.4 -13.75">
+										<voxbox pos="0.25 0.0 0.0" rot="-90.0 0.0 0.0" size="1 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="-0.45 0.0 0.0" rot="-90.0 0.0 0.0" size="1 1 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="-0.45 0.3 0.1" rot="-90.0 0.0 0.0" size="8 3 1 " brush="MOD/planes/lancaster/vox/plane.vox" object="colour_bed">
+											<voxbox pos="0.0 0.0 -0.01" rot="0" size="8 3 1 " brush="MOD/planes/lancaster/vox/plane.vox" object="colour_bed"/>
+										</voxbox>
+									</group>
+									<group pos="0.75 0.2 -12.7">
+										<voxbox pos="0.1 1.6 0.3" rot="180.0 90.0 -45" size="9 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1" color="0.99 0.73 0.01">
+											<voxbox pos="0.9 0.0 0.0" rot="0.0 0.0 45.0" size="8 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1" color="0.99 0.73 0.01"/>
+											<voxbox pos="0.3 -0.0 -0.0" rot="0.0 0.0 45.0" size="9 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1" color="0.99 0.73 0.01"/>
+										</voxbox>
+										<voxbox pos="0.1 1.2 0.3" rot="180.0 90.0 -45" size="9 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour1" color="0.99 0.73 0.01"/>
+									</group>
+									<voxbox pos="-0.65 0.4 -13.4" rot="0" size="3 5 7" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<voxbox pos="-0.65 0.7 -13.85" rot="0.0 0.0 10.0" size="1 5 3" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+									<group name="ammo" pos="-0.5 1.3 -13.4">
+										<voxbox pos="-0.15 -0.0 -0.3" rot="0" size="3 5 7" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+										<voxbox pos="-0.15 0.1 -0.4" rot="0" size="3 4 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+											<voxbox pos="0.3 0.0 0.0" rot="-135.0 -180.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+												<voxbox pos="0.0 0.041 0.0" rot="0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+											</voxbox>
+										</voxbox>
+										<voxbox pos="0.15 0.1 0.5" rot="0.0 -180.0 0.0" size="3 4 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+											<voxbox pos="0.3 0.0 0.0" rot="-135.0 -180.0 0.0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4">
+												<voxbox pos="0.0 0.041 0.0" rot="0" size="3 1 1" brush="MOD/planes/lancaster/vox/plane.vox" object="interior_colour4"/>
+											</voxbox>
+										</voxbox>
+									</group>
+								</group>
+							</group>
+							<group name="details">
+								<voxbox pos="-0.5 3.2 -11.6" rot="135.0 -180.0 0.0" size="1 8 1" brush="MOD/planes/lancaster/vox/plane.vox" object="colour2"/>
+								<voxbox pos="0.7 3.2 -11.6" rot="135.0 -180.0 0.0" size="1 8 1" brush="MOD/planes/lancaster/vox/plane.vox" object="colour2"/>
+								<voxbox pos="0.1 3.2 -12.0" rot="135.0 -180.0 0.0" size="1 8 1" brush="MOD/planes/lancaster/vox/plane.vox" object="colour2"/>
+								<group name="antenna" pos="0.5 -0.1 0.0">
+									<rope pos="-0.5 0.1 0.0" slack="-1">
+										<location pos="6.45 4.21552 8.23283" rot="0.0 0.0 0.0"/>
+										<location pos="0.75 3.2 -11.29999" rot="0.0 0.0 0.0"/>
+									</rope>
+									<rope pos="-1.95 0.1 0.0" slack="-1">
+										<location pos="-4.9 4.21552 8.23283" rot="0.0 0.0 0.0"/>
+										<location pos="0.8 3.2 -11.29999" rot="0.0 0.0 0.0"/>
+									</rope>
+								</group>
+							</group>
+							<group name="hatch">
+								<body tags="openable open=2 close=2" pos="0.0 0.1 -13.1" dynamic="true">
+									<vox pos="0.0 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="hatch1">
+										<joint pos="0.05 0.1 -0.5" rot="-180.0 -90.0 0.0" type="hinge" size="0.1" limits="0 90"/>
+										<vox pos="0.0 0.01 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="hatch1-1"/>
+									</vox>
+								</body>
+								<body tags="openable open=2 close=2" pos="0.0 3.0 -5.3" dynamic="true">
+									<vox pos="0.0 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="hatch0">
+										<vox pos="0.0 -0.01 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="hatch0-1"/>
+									</vox>
+									<joint pos="0.05 0.1 0.4" rot="0.0 90.0 0.0" type="hinge" limits="0 175"/>
+								</body>
+								<body tags="openable open=2 close=2" pos="0.0 3.3 -10.2" dynamic="true">
+									<vox pos="0.0 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="hatch2">
+										<joint pos="0.05 0.1 0.4" rot="0.0 90.0 0.0" type="hinge" limits="0 175"/>
+									</vox>
+								</body>
+							</group>
+							<group name="fuel" pos="0.0 1.25 -4.99999" prop0="tags = fuel" prop1="color = 0.13 0.15 0.03">
+								<vox pos="-2.5 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="fuel1"/>
+								<vox pos="2.5 0.0 0.0" file="MOD/planes/lancaster/vox/plane.vox" object="fuel1"/>
+							</group>
+						</vox>
+					</body>
+				</vehicle>
+				<group name="lighting" pos="-2.1 4.4 0.1">
+					<group name="lights" pos="-2.15 0.05732 -13.80959" rot="0.0 90.0 4.0">
+						<instance pos="-0.05 0.15 -0.05" rot="0.0 -90.0 0.0" file="MOD/planes/lancaster/prefabs/landing_light.xml"/>
+						<instance pos="0.35 0.15 -0.05" rot="0.0 -90.0 0.0" file="MOD/planes/lancaster/prefabs/landing_light.xml"/>
+					</group>
+					<group name="lights" pos="-2.15 0.085 14.209" rot="0.0 90.0 -4.0">
+						<instance pos="-0.05 0.15 -0.05" rot="0.0 -90.0 0.0" file="MOD/planes/lancaster/prefabs/landing_light.xml"/>
+						<instance pos="0.35 0.15 -0.05" rot="0.0 -90.0 0.0" file="MOD/planes/lancaster/prefabs/landing_light.xml"/>
+					</group>
+					<group pos="2.1 -4.4 -0.1">
+						<group name="red" pos="-4.15 5.6 19.95" rot="-4">
+							<body tags="light=navigation red" pos="0.1 -0.15 -0.1" dynamic="true">
+								<voxbox pos="-0.2 0.1 -0.0" size="3 1 1" brush="MOD/misc/colours.vox" object="red_brush">
+									<joint pos="0.15 0.05 0.05" rot="0.0 90.0 0.0" type="hinge" size="0.2" rotstrength="1000"/>
+									<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.15 0.05 0.05" color="1.0 0.0 0.0"/>
+								</voxbox>
+							</body>
+						</group>
+						<group name="interior" pos="3.5 4.65 0.05">
+							<group pos="-0.9 0.65 0.1">
+								<instance pos="-0.2 0.1 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/interior_light.xml"/>
+								<instance pos="4.9 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/interior_light.xml"/>
+								<instance pos="-5.1 0.1 0.0" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/interior_light.xml"/>
+							</group>
+							<instance pos="-15.3 0.35 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/interiorred_light.xml"/>
+							<instance pos="-11.75 0.75 0.1" rot="0.0 0.0 0.0" file="MOD/planes/lancaster/prefabs/interiorred_light.xml"/>
+						</group>
+						<group name="reen" pos="-4.15 5.6 -19.75" rot="4">
+							<body tags="light=navigation green" pos="0.1 -0.15 0.0" dynamic="true">
+								<voxbox pos="-0.2 0.1 0.0" size="3 1 1" brush="MOD/misc/colours.vox" object="green_brush">
+									<joint pos="0.15 0.05 0.05" rot="0.0 90.0 0.0" type="hinge" size="0.2" rotstrength="1000"/>
+									<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.15 0.05 0.05" color="1.0 0.0 0.0"/>
+								</voxbox>
+							</body>
+						</group>
+					</group>
+					<body tags="light=navigation white" pos="15.65 -0.55 0.05" dynamic="true">
+						<voxbox pos="-0.05 0.1 -0.1" size="1 1 1" brush="MOD/misc/colours.vox" object="white_brush">
+							<joint pos="0.05 0.05 0.05" rot="0.0 -90.0 0.0" type="ball" rotstrength="1000"/>
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 0.05" rot="-180.0 0.0 0.0" color="0.14 1.0 0.0"/>
+						</voxbox>
+					</body>
+				</group>
+			</script>
+		</group>
+	</group>
+</prefab>
+

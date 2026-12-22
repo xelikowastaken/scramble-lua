@@ -1,0 +1,17 @@
+<prefab version="1.5.4">
+	<group pos="-0.8 0.9 -8.7">
+		<body pos="0.1 0.1 0.0" dynamic="true">
+			<voxbox pos="-0.1 -0.0866 -0.05" rot="-30.0 0.0 0.0" size="1 4 1" brush="MOD/helicopters/ch47/vox/heli.vox" object="cockpit0_brush">
+				<voxbox pos="0.0 0.4 -0.0" rot="20.0 0.0 0.0" size="1 2 1" brush="MOD/helicopters/ch47/vox/heli.vox" object="cockpit0_brush">
+					<voxbox pos="0.0 0.2 0.0" rot="40.0 0.0 0.0" size="1 2 1" brush="MOD/helicopters/ch47/vox/heli.vox" object="cockpit0_brush">
+						<voxbox pos="0.0 0.2 0.0" rot="30.0 0.0 0.0" size="1 2 1" brush="MOD/helicopters/ch47/vox/heli.vox" object="cockpit0_brush">
+							<voxbox pos="-0.0 0.1 0.1" rot="-60.0 0.0 0.0" size="1 2 1" brush="MOD/helicopters/ch47/vox/heli.vox" object="cockpit0_brush"/>
+						</voxbox>
+					</voxbox>
+				</voxbox>
+			</voxbox>
+		</body>
+		<joint tags="cockpit=cyclic" pos="0.05 0.1 -0.05"/>
+	</group>
+</prefab>
+

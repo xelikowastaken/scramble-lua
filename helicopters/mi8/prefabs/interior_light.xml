@@ -1,0 +1,11 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/mi8/prefabs/interior_light.xml" pos="0.05 -0.05 0.0" rot="0.0 0.0 0.0">
+		<body tags="light=interior orange" pos="-0.1 0.0 -0.05" rot="0.0 0.0 0.0" dynamic="true">
+			<voxbox size="1 1 1" brush="MOD/misc/colours.vox" object="orange_brush">
+				<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 -0.0 0.05" rot="90.0 0.0 0.0" type="area" scale="2" size="0.1 0.1"/>
+				<joint pos="0.05 0.1 0.05" type="hinge" size="0.1" rotstrength="100"/>
+			</voxbox>
+		</body>
+	</group>
+</prefab>
+

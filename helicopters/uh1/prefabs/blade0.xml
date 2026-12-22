@@ -1,0 +1,16 @@
+<prefab version="1.5.3">
+	<group name="instance=MOD/helicopters/uh1/prefabs/blade0.xml" pos="0.35 -4.65 -7.35" rot="0.0 0.0 -10.0">
+		<group pos="0.05 0.02 -0.1">
+			<vox tags="blade" pos="-0.1 -0.1 -0.75" rot="0.0 0.0 0.0" texture="8 0.5" file="MOD/helicopters/uh1/vox/heli.vox" object="blade">
+				<voxbox pos="0.0 0.1 0.8" rot="-146.3 0.0 0.0" texture="8 0.5" size="1 1 3" brush="MOD/helicopters/uh1/vox/heli.vox" object="blade_colour1">
+					<voxbox pos="0.0 0.0 0.26" rot="0" size="1 1 1" brush="MOD/helicopters/uh1/vox/heli.vox" object="blade_colour1"/>
+					<voxbox pos="0.0 0.05 0.06" rot="0" texture="8 0.5" size="1 1 3" brush="MOD/helicopters/uh1/vox/heli.vox" object="blade_colour1">
+						<voxbox pos="0.0 0.05 0.1" rot="0" size="1 1 1" brush="MOD/helicopters/uh1/vox/heli.vox" object="blade_colour1"/>
+					</voxbox>
+				</voxbox>
+				<voxbox pos="-0.05 0.03 0.6" rot="0" size="2 1 3" brush="MOD/helicopters/uh1/vox/heli.vox" object="blade_colour"/>
+			</vox>
+		</group>
+	</group>
+</prefab>
+

@@ -1,0 +1,10 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/agm114/agm114_2_0.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<vox tags="ignore_paint nocull" pos="-0.1 -0.6 0.05" file="MOD/attachments/casing.vox" object="m299_2">
+			<joint pos="0.35 0.5 -0.05" rot="-90.0 0.0 0.0" type="hinge" size="0.2"/>
+			<joint pos="-0.15 0.5 -0.05" rot="-90.0 0.0 0.0" type="hinge" size="0.2"/>
+			<instance pos="0.1 0.05 0.2" rot="0.0 0.0 0.0" file="MOD/attachments/agm114/agm114_1.xml"/>
+			<instance pos="0.1 0.05 -0.3" rot="0.0 0.0 0.0" file="MOD/attachments/agm114/agm114_1.xml"/>
+		</vox>
+	</group>
+</prefab>

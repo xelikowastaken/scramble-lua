@@ -1,0 +1,10 @@
+<scene version="1.5.4" shadowVolume="130 41 130">
+	<location tags="spawn" pos="5.45 0.5 -1.55"/>
+	<environment pos="0.0 -10.0 0.0" rot="0.0 0.0 0.0" fogParams="0"/>
+	<group pos="-1.7 0.0 -3.6">
+		<voxbox pos="-49.7 0.0 49.7" rot="0.0 90.0 0.0" size="1000 5 1000"/>
+		<voxbox pos="-49.7 0.0 49.7" rot="-90.0 90.0 0.0" size="1000 5 1000"/>
+		<voxbox pos="-49.7 0.0 49.7" rot="0.0 90.0 90.0" size="1000 5 1000"/>
+	</group>
+</scene>
+

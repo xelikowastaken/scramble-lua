@@ -1,0 +1,9 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/206/prefabs/stick.xml" pos="1.7 0.3 0.45" rot="0.0 -90.0 0.0">
+		<body pos="0.0 0.0 0.0" dynamic="true">
+			<vox pos="-0.05 0.0 -0.05" file="MOD/helicopters/206/vox/heli.vox" object="stick">
+				<joint tags="cockpit=stick" pos="0.05 0.0 0.05" size="0.15"/>
+			</vox>
+		</body>
+	</group>
+</prefab>

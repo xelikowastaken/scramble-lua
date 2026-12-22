@@ -1,0 +1,12 @@
+<prefab version="1.5.4">
+	<group pos="0.0 0.1 -1.4">
+		<body name="interior" pos="-0.05 0.1 -0.1" dynamic="true">
+			<voxbox size="2 1 2" brush="MOD/misc/colours.vox" object="orange_brush">
+				<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.1 0.0 0.1" rot="90" type="area" size="0.2 0.2" glare="0.1"/>
+				<joint pos="0.1 0.1 0.1" type="hinge" size="0.2" rotstrength="100"/>
+				<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.1 0.0 0.1" size="0.2 0.2" glare="0.1"/>
+			</voxbox>
+		</body>
+	</group>
+</prefab>
+

@@ -1,0 +1,6 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/aim7/aim7_1_0.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<instance pos="0.2 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/attachments/aim7/aim7_1.xml"/>
+		<joint pos="0.0 0.1 0.0" rot="0.0 90.0 0.0" type="hinge" size="0.4" rotstrength="1000"/>
+	</group>
+</prefab>

@@ -1,0 +1,13 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/hydra/hydra_5_0.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<vox tags="ignore_paint nocull" pos="-0.1 -0.7 0.05" file="MOD/attachments/casing.vox" object="m260">
+			<joint pos="0.35 0.6 -0.05" rot="-90.0 0.0 0.0" type="hinge" size="0.2"/>
+			<joint pos="-0.15 0.6 -0.05" rot="-90.0 0.0 0.0" type="hinge" size="0.2"/>
+			<instance pos="0.2 0.3 0.05" rot="0.0 0.0 0.0" file="MOD/attachments/hydra/hydra_1.xml"/>
+			<instance pos="0.2 0.3 -0.15" rot="0.0 0.0 0.0" file="MOD/attachments/hydra/hydra_1.xml"/>
+			<instance pos="0.2 0.2 -0.05" rot="0.0 0.0 0.0" file="MOD/attachments/hydra/hydra_1.xml"/>
+			<instance pos="0.2 0.1 0.05" rot="0.0 0.0 0.0" file="MOD/attachments/hydra/hydra_1.xml"/>
+			<instance pos="0.2 0.1 -0.15" rot="0.0 0.0 0.0" file="MOD/attachments/hydra/hydra_1.xml"/>
+		</vox>
+	</group>
+</prefab>

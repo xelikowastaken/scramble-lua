@@ -1,0 +1,35 @@
+<prefab version="1.5.3">
+	<group name="instance=MOD/planes/172/prefabs/seat0.xml" pos="0.2 0.05 0.025" rot="0.0 0.0 0.0">
+		<group pos="-0.4 0.3 0.0" rot="0.0 0.0 5">
+			<voxbox tags="seat" pos="0.0 0.0 -0.2" rot="0" size="6 1 5" brush="MOD/planes/172/vox/plane.vox" object="interior_colour">
+				<voxbox pos="0.0 0.025 0.0" rot="0" size="6 1 " brush="MOD/planes/172/vox/plane.vox" object="interior_colour"/>
+				<voxbox pos="-0.0 0.025 0.4" rot="0" size="6 1 " brush="MOD/planes/172/vox/plane.vox" object="interior_colour"/>
+			</voxbox>
+			<group pos="0.3 -0.3 -0.0">
+				<group pos="-0.217 0.498 0.0" rot="0.0 -180.0 85">
+					<voxbox pos="-0.1 -0.1 -0.3" rot="0" size="6 1 5" brush="MOD/planes/172/vox/plane.vox" object="interior_colour">
+						<voxbox pos="-0.0 0.025 -0.0" rot="0" size="6 1 " brush="MOD/planes/172/vox/plane.vox" object="interior_colour"/>
+						<voxbox pos="0.0 0.025 0.4" rot="0" size="6 1 " brush="MOD/planes/172/vox/plane.vox" object="interior_colour"/>
+					</voxbox>
+					<voxbox pos="0.55 -0.1 -0.2" rot="0" size="2 2 3" brush="MOD/planes/172/vox/plane.vox" object="interior_colour">
+						<voxbox pos="-0.2 0.0 0.0" rot="0" size="3 1 1" brush="MOD/planes/172/vox/plane.vox" object="interior_colour"/>
+						<voxbox pos="-0.2 -0.0 0.2" rot="0" size="3 1 1" brush="MOD/planes/172/vox/plane.vox" object="interior_colour"/>
+					</voxbox>
+				</group>
+				<group pos="0.0 0.25 0.0">
+					<voxbox pos="-0.3 0.0 -0.2" rot="0" size="6 1 1" brush="MOD/planes/172/vox/plane.vox" object="interior_colour2">
+						<voxbox pos="0.6 0.0 0.0" rot="-90.0 -180.0 -30.0" size="5 1 1" brush="MOD/planes/172/vox/plane.vox" object="interior_colour2"/>
+					</voxbox>
+					<voxbox pos="-0.3 0.0 0.2" rot="0" size="6 1 1" brush="MOD/planes/172/vox/plane.vox" object="interior_colour2">
+						<voxbox pos="0.6 0.0 0.0" rot="-90.0 -180.0 -30.0" size="5 1 1" brush="MOD/planes/172/vox/plane.vox" object="interior_colour2"/>
+					</voxbox>
+				</group>
+			</group>
+		</group>
+		<group pos="-0.1 0.05 -0.025">
+			<voxbox pos="-0.274 -0.049 0.225" rot="0.0 0.0 0" size="6 1 1" brush="MOD/planes/172/vox/plane.vox" object="interior_colour2"/>
+			<voxbox pos="-0.274 -0.049 -0.175" rot="0.0 0.0 0" size="6 1 1" brush="MOD/planes/172/vox/plane.vox" object="interior_colour2"/>
+		</group>
+	</group>
+</prefab>
+

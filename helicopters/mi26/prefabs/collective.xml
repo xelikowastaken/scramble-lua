@@ -1,0 +1,11 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/mi26/prefabs/collective.xml" pos="0.0 0.0 -0.1" rot="0.0 0.0 0.0">
+		<voxbox pos="-0.35 0.0 -0.05" size="6 2 2 " brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit3_brush">
+			<voxbox pos="0.0 0.15 0.0" size="2 2 1 " brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit3_brush"/>
+			<group pos="0.25 0.15 0.15" rot="0.0 0.0 30.0">
+				<voxbox pos="0.0 -0.05 -0.1" size="8 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+			</group>
+		</voxbox>
+	</group>
+</prefab>
+

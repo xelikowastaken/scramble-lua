@@ -1,0 +1,16 @@
+<prefab version="1.5.3">
+	<group name="instance=MOD/helicopters/mi24/prefabs/blade0.xml" pos="0.05 1.35 -0.1" rot="180.0 180.0 60.0">
+		<group pos="-0.05 -0.05 0.05">
+			<vox tags="blade" pos="0.14 0.3 0.117" rot="0 10" texture="10 0.3" strength="40" file="MOD/helicopters/mi24/vox/propellers.vox" object="back">
+				<vox pos="-0.15 0.0 -0.05" file="MOD/helicopters/mi24/vox/propellers.vox" object="back0">
+					<vox pos="0.0 -0.2 0.05" file="MOD/helicopters/mi24/vox/propellers.vox" object="back1"/>
+				</vox>
+				<group pos="0.15 1.8 -0.1" rot="0 0 45">
+					<vox pos="0.006 0.034 0.1" file="MOD/helicopters/mi24/vox/propellers.vox" object="back3"/>
+					<vox pos="0.006 0.078 0.1" file="MOD/helicopters/mi24/vox/propellers.vox" object="back3"/>
+				</group>
+			</vox>
+		</group>
+	</group>
+</prefab>
+

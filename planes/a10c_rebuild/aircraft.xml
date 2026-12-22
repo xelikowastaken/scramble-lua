@@ -1,0 +1,124 @@
+<prefab version="1.5.4">
+	<group name="A-10C source-origin rebuild v3">
+		<script file="MOD/scripts/ava.lua" param0="name=a10c_rebuild" param1="debug=false" param2="radar_hud=true">
+			<vehicle driven="false" sound="MOD/sounds/native-vehicle/quiet">
+				<body name="a10c_body" tags="a10c_body a10_fixed_surfaces" dynamic="true">
+					<!-- Every object retains the source canvas and identical placement. -->
+					<vox tags="airframe" pos="0.00 2.95 0.00" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v5_opaque_nose.vox" object="fuselage"/>
+					<vox tags="airframe surface=left" pos="-4.30 2.75 -0.35" file="MOD/planes/a10c_rebuild/vox/a10_airframe_user_pylons.vox" object="LEFT_WING">
+						<!-- Four independent AVA mounting anchors replace the confirmed strips.
+						     Each 10 cm anchor sits inside the authored solid rail and contributes
+						     no visible launcher geometry. The light is on the rail lower face. -->
+						<voxbox tags="pylon=1 invisible ignore_paint unbreakable" pos="-2.65 0.00 -0.05" size="1 1 1" material="metal">
+							<light tags="pylon=1 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+						<voxbox tags="pylon=2 invisible ignore_paint unbreakable" pos="-1.95 0.00 -0.05" size="1 1 1" material="metal">
+							<light tags="pylon=2 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+						<!-- Left middle bomb station. The anchor centre is derived from the
+						     authored RGB 116/121/125 strip at voxel X=45.5, Y=79, Z=19.
+						     It remains inside the solid pylon; only its light marks release. -->
+						<voxbox tags="pylon=5 invisible ignore_paint unbreakable" pos="0.75 -0.20 0.05" size="1 1 1" material="metal">
+							<light tags="pylon=5 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+						<!-- AGM-65 station: authored outer strip X=29.5, Y=79, Z=20.
+						     This is independent from the calibrated MK-82 station above. -->
+						<voxbox tags="pylon=7 invisible ignore_paint unbreakable" pos="-0.90 -0.10 0.05" size="1 1 1" material="metal">
+							<light tags="pylon=7 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+						<!-- GBU-12 inboard station. LEFT_WING authored pylon bounds are
+						     X=66..67, Y=71..88, Z=18..22. The light is placed on the
+						     pylon lower face, at exact world lateral X=-1.35 m. -->
+						<voxbox tags="pylon=9 invisible ignore_paint unbreakable" pos="2.90 -1.00 0.05" size="1 1 1" material="metal">
+							<light tags="pylon=9 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+					</vox>
+					<vox tags="airframe surface=right" pos="4.30 2.75 -0.35" file="MOD/planes/a10c_rebuild/vox/a10_airframe_user_pylons.vox" object="RIGHT_WING">
+						<voxbox tags="pylon=3 invisible ignore_paint unbreakable" pos="1.85 0.00 -0.05" size="1 1 1" material="metal">
+							<light tags="pylon=3 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+						<voxbox tags="pylon=4 invisible ignore_paint unbreakable" pos="2.55 0.00 -0.05" size="1 1 1" material="metal">
+							<light tags="pylon=4 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+						<!-- Exact lateral mirror of pylon 5. -->
+						<voxbox tags="pylon=6 invisible ignore_paint unbreakable" pos="-0.85 -0.20 0.05" size="1 1 1" material="metal">
+							<light tags="pylon=6 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+						<!-- Exact right-wing mirror of AGM-65 pylon 7. -->
+						<voxbox tags="pylon=8 invisible ignore_paint unbreakable" pos="0.80 -0.10 0.05" size="1 1 1" material="metal">
+							<light tags="pylon=8 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+						<!-- Exact mirror of pylon 9 on RIGHT_WING authored bounds
+						     X=95..96. Light centres are +/-2.95 m in wing-local space. -->
+						<voxbox tags="pylon=10 invisible ignore_paint unbreakable" pos="-3.00 -1.00 0.05" size="1 1 1" material="metal">
+							<light tags="pylon=10 delay=0" pos="0.05 0.10 0.05" rot="0 90 0" scale="0"/>
+						</voxbox>
+					</vox>
+					<vox name="aileron_L" tags="airframe control_surface a10_visual_surface=aileron_left" pos="-5.85 3.375 1.05" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="aileron_L"/>
+					<vox name="aileron_R" tags="airframe control_surface a10_visual_surface=aileron_right" pos="5.85 3.375 1.05" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="aileron_R"/>
+					<vox tags="airframe control_surface" pos="-2.15 3.275 1.15" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="flap_L"/>
+					<vox tags="airframe control_surface" pos="2.15 3.275 1.15" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="flap_R"/>
+					<vox tags="airframe surface=horizontal" pos="-1.35 3.45 5.90" file="MOD/planes/a10c_rebuild/vox/a10_airframe_seam_fix_v2.vox" object="H_STAB_L"/>
+					<vox tags="airframe surface=horizontal" pos="1.35 3.45 5.90" file="MOD/planes/a10c_rebuild/vox/a10_airframe_seam_fix_v2.vox" object="H_STAB_R"/>
+					<vox name="elevator_L" tags="airframe control_surface a10_visual_surface=elevator_left" pos="-1.35 3.55 6.80" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="elevator_L"/>
+					<vox name="elevator_R" tags="airframe control_surface a10_visual_surface=elevator_right" pos="1.35 3.55 6.80" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="elevator_R"/>
+					<vox tags="airframe surface=vertical" pos="-2.65 3.15 6.30" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="V_STAB_L"/>
+					<vox tags="airframe surface=vertical" pos="2.65 3.15 6.30" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="V_STAB_R"/>
+					<vox name="rudder_L" tags="airframe control_surface a10_visual_surface=rudder_left" pos="-2.60 4.05 6.85" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="rudder_L"/>
+					<vox name="rudder_R" tags="airframe control_surface a10_visual_surface=rudder_right" pos="2.60 4.05 6.85" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="rudder_R"/>
+					<vox tags="airframe engine=1" pos="-1.25 3.65 3.00" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="engine_L"/>
+					<vox tags="airframe engine=2" pos="1.25 3.65 3.00" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="engine_R"/>
+					<vox tags="airframe cockpit seat" pos="0.00 3.75 -4.55" file="MOD/planes/a10c_rebuild/vox/a10_airframe_seam_fix_v2.vox" object="canopy_glass"/>
+					<vox tags="airframe" pos="-2.20 2.65 -0.35" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v5_opaque_nose.vox" object="gear_fairing_L"/>
+					<vox tags="airframe" pos="2.20 2.65 -0.35" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v5_opaque_nose.vox" object="gear_fairing_R"/>
+
+					<!-- The visible launchers are authored directly into LEFT_WING/RIGHT_WING.
+					     Only the four internal AVA anchors above are generated by XML. -->
+
+					<!-- The only state-dependent source objects are indexes 20-23. -->
+					<vox tags="gear_down_part wheel unbreakable" pos="-0.20 1.25 -3.95" density="2" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="nose_gear"/>
+					<vox tags="gear_down_part wheel unbreakable" pos="-2.25 1.25 -0.25" density="2" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v4_opaque_fairing.vox" object="main_gear_L"/>
+					<vox tags="gear_down_part wheel unbreakable" pos="2.25 1.25 -0.25" density="2" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v4_opaque_fairing.vox" object="main_gear_R"/>
+					<!-- Visible mounting links fill the authored gap between the
+					     extended main struts and the wing fairings. -->
+					<voxbox tags="gear_down_connector unbreakable" pos="-2.30 2.35 -0.30" size="2 8 2" material="metal" color="0.53 0.56 0.58"/>
+					<voxbox tags="gear_down_connector unbreakable" pos="2.10 2.35 -0.30" size="2 8 2" material="metal" color="0.53 0.56 0.58"/>
+					<vox tags="gear_down_part unbreakable" pos="-0.50 2.75 -4.75" density="2" file="MOD/planes/a10c_rebuild/vox/a10_source_down_v3.vox" object="nose_door"/>
+					<vox tags="gear_up_part invisible unbreakable" pos="-0.20 3.25 -4.75" density="2" file="MOD/planes/a10c_rebuild/vox/a10_source_up_v3.vox" object="nose_gear"/>
+					<vox tags="gear_up_part invisible unbreakable" pos="-2.25 2.55 -0.55" density="2" file="MOD/planes/a10c_rebuild/vox/a10_source_up_v4_opaque_fairing.vox" object="main_gear_L"/>
+					<vox tags="gear_up_part invisible unbreakable" pos="2.25 2.55 -0.55" density="2" file="MOD/planes/a10c_rebuild/vox/a10_source_up_v4_opaque_fairing.vox" object="main_gear_R"/>
+					<vox tags="gear_up_part invisible unbreakable" pos="-0.25 3.15 -4.75" density="2" file="MOD/planes/a10c_rebuild/vox/a10_source_up_v3.vox" object="nose_door"/>
+
+					<voxbox tags="cockpit invisible unbreakable" pos="-0.10 4.05 -4.55" size="2 1 2"/>
+					<!-- Control-surface hinge locations are body-local and leave flap objects untouched. -->
+					<location tags="a10_visual_hinge=aileron_left" pos="-5.85 3.825 0.45"/>
+					<location tags="a10_visual_hinge=aileron_right" pos="5.85 3.825 0.45"/>
+					<location tags="a10_visual_hinge=elevator_left" pos="-1.35 3.65 6.35"/>
+					<location tags="a10_visual_hinge=elevator_right" pos="1.35 3.65 6.35"/>
+					<location tags="a10_visual_hinge=rudder_left" pos="-2.60 4.95 6.45"/>
+					<location tags="a10_visual_hinge=rudder_right" pos="2.60 4.95 6.45"/>
+					<location name="player" tags="player" pos="0 4.75 -4.55"/>
+					<location name="exit" tags="exit" pos="-1.2 2.2 -4.1" rot="0 90 0"/>
+					<!-- Forward-impact probe sits just inside the authored nose shell. -->
+					<location name="nose_impact" tags="a10_nose_impact" pos="0.00 2.85 -7.55"/>
+					<voxbox tags="engine=1 invisible unbreakable" pos="-2.65 2.55 2.10" size="1 1 1"><light tags="exhaust=1" pos="0.05 0.05 0.05" scale="0"/></voxbox>
+					<voxbox tags="engine=2 invisible unbreakable" pos="2.55 2.55 2.10" size="1 1 1"><light tags="exhaust=2" pos="0.05 0.05 0.05" scale="0"/></voxbox>
+					<voxbox tags="fuel invisible" pos="-0.10 2.15 0" size="2 2 8"/>
+					<voxbox tags="cannon=1 invisible unbreakable" pos="-0.25 1.75 -7.35" size="2 2 2"><light tags="cannon=1" pos="0.10 0.10 0" scale="0"/></voxbox>
+					<!-- KI43 method: visual gear never collides; native wheels carry the aircraft. -->
+					<!-- Invisible physical support uses the calibrated A-10 main-gear
+					     axis. Visible gear above remains at its 15:17 coordinates. -->
+					<wheel tags="a10_native_wheel" pos="-2.40 1.55 0.20" drive="0" steer="0">
+						<voxbox tags="ground gearcontact a10_native_contact invisible unbreakable" pos="-0.25 -0.30 -0.05" size="5 1 1" material="metal"/>
+					</wheel>
+					<wheel tags="a10_native_wheel" pos="2.40 1.55 0.20" drive="0" steer="0">
+						<voxbox tags="ground gearcontact a10_native_contact invisible unbreakable" pos="-0.25 -0.30 -0.05" size="5 1 1" material="metal"/>
+					</wheel>
+					<wheel tags="a10_native_wheel" pos="-0.20 1.55 -3.95" drive="0" steer="-1.0">
+						<voxbox tags="ground gearcontact a10_native_contact invisible unbreakable" pos="-0.10 -0.30 -0.05" size="2 1 1" material="metal"/>
+					</wheel>
+				</body>
+			</vehicle>
+		</script>
+	</group>
+</prefab>

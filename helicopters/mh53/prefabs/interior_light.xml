@@ -1,0 +1,11 @@
+<prefab version="1.5.3">
+	<group name="instance=MOD/helicopters/mh53/prefabs/interior_light.xml" pos="0.0 -0.1 -4.5" rot="0.0 0.0 0.0">
+		<body tags="light=interior" pos="0.0 0.0 -0.1" dynamic="true">
+			<vox name="interior" pos="-0.018 0.127 0.1" rot="0.0 0.0 0.0" file="MOD/helicopters/mh53/vox/propeller.vox" object="light" color="0.98 0.84 0.57">
+				<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.0 -0.05" rot="90 0.0 0.0" type="area" color="0.98 0.84 0.57" scale="2" angle="100" size="0.1 0.1"/>
+				<joint pos="0.05 0.1 -0.05" rot="0 90" type="hinge" size="0.2" rotstrength="100" limits="0"/>
+			</vox>
+		</body>
+	</group>
+</prefab>
+

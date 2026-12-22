@@ -1,0 +1,37 @@
+<prefab version="1.4.0">
+	<group name="instance=MOD/helicopters/uh60/prefabs/interior_seat0.xml" pos="0.0 0.0 -0.1" rot="0.0 0.0 0.0">
+		<vox pos="0.0 0.0 0.1" texture="8 0.5" file="MOD/helicopters/uh60/vox/cockpit.vox" object="seat0">
+			<group pos="-0.1 0.9 0.0">
+				<voxbox pos="-0.025 0.0 -0.1" rot="0 0 0" texture="8 0.5" size="1 1 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1"/>
+				<voxbox pos="0.225 0.0 -0.1" rot="0 0 0" texture="8 0.5" size="1 1 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1"/>
+			</group>
+		</vox>
+		<vox pos="0.0 0.0 -0.2" texture="8 0.5" file="MOD/helicopters/uh60/vox/cockpit.vox" object="seat1">
+			<group pos="-0.2 0.0 0.1">
+				<voxbox pos="-0.025 0.0 -0.3" texture="8 0.5" size="1 1 5" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1">
+					<voxbox pos="0.0 0.1 0.4" texture="8 0.5" size="1 1 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1"/>
+				</voxbox>
+				<voxbox pos="0.425 0.0 -0.3" texture="8 0.5" size="1 1 5" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1">
+					<voxbox pos="0.0 0.1 0.4" texture="8 0.5" size="1 1 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1"/>
+				</voxbox>
+			</group>
+		</vox>
+		<group>
+			<voxbox pos="0.2 -0.49571 0.09571" rot="-45" size="1 7 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour"/>
+			<voxbox pos="-0.2 -0.49571 0.09571" rot="-45" size="1 7 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour"/>
+		</group>
+		<group>
+			<voxbox pos="-0.225 0.2 0.0" rot="0 0 -7" texture="8 0.5" size="1 8 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1"/>
+			<voxbox pos="0.225 0.189 0.0" rot="0 0 7" texture="8 0.5" size="1 8 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour1"/>
+		</group>
+		<group pos="0.0 1.0 0.1" rot="-10.0 0.0 0.0">
+			<vox pos="0.125 0.0 0.0" file="MOD/helicopters/uh60/vox/cockpit.vox" object="colour"/>
+			<vox pos="-0.125 0.0 0.0" file="MOD/helicopters/uh60/vox/cockpit.vox" object="colour"/>
+			<group pos="0.0 0.1 0.0">
+				<voxbox pos="-0.125 -0.05 -0.1" size="3 1 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour"/>
+				<voxbox pos="-0.075 -0.05 -0.1" size="3 1 1" brush="MOD/helicopters/uh60/vox/cockpit.vox" object="colour"/>
+			</group>
+		</group>
+	</group>
+</prefab>
+

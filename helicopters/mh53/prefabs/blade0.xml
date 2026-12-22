@@ -1,0 +1,8 @@
+<prefab version="1.5.3">
+	<group name="instance=MOD/helicopters/mh53/prefabs/blade0.xml" pos="-0.1 0.15 -0.05" rot="0.0 20.0 0.0">
+		<vox tags="blade" pos="0.0 1.65 -0.395" rot="90.0 0 0.0" texture="8 0.3" strength="10" prop="false" file="MOD/helicopters/mh53/vox/propeller.vox" object="backProp">
+			<vox pos="0.0 0.193 1.13" rot="-40 0.0 0.0" texture="8 0.3" file="MOD/helicopters/mh53/vox/propeller.vox" object="detailBackProp"/>
+		</vox>
+	</group>
+</prefab>
+

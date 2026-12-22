@@ -1,0 +1,9 @@
+<prefab version="1.5.4">
+	<group name="A-10 right outboard LAU-105/DRA">
+		<!-- Exact positional mirror of the left station, using only the authored VOX. -->
+		<vox tags="pylon=2 unbreakable" pos="-0.875 -0.750 -0.600"
+			 file="MOD/attachments/aim9a10/a10_lau105.vox" scale="0.5">
+			<light tags="pylon=2 delay=0" pos="0.875 0.350 0.600" scale="0"/>
+		</vox>
+	</group>
+</prefab>

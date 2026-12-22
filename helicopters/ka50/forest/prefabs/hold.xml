@@ -1,0 +1,12 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/ka50/forest/prefabs/hold.xml" pos="0.1 0.1 0.1" rot="0.0 0.0 0.0">
+		<voxbox pos="-0.1 0.3 0.2" rot="0.0 0.0 0.0" size="1 1 3" brush="MOD/helicopters/ka50/forest/vox/heli.vox" object="under_brush"/>
+		<voxbox pos="-0.1 0.3 -0.7" rot="0.0 0.0 0.0" size="1 1 9" brush="MOD/helicopters/ka50/forest/vox/heli.vox" object="under_brush"/>
+		<voxbox pos="-0.1 0.1 -1.2" rot="0.0 0.0 0.0" size="1 2 21" brush="MOD/helicopters/ka50/forest/vox/heli.vox" object="under_brush"/>
+		<voxbox pos="-0.1 0.0 -1.2" rot="0.0 0.0 0.0" size="1 1 21" brush="MOD/helicopters/ka50/forest/vox/heli.vox" object="pylon_brush">
+			<light pos="0.05 0.1 1.0" rot="0.0 90.0 0.0" scale="0"/>
+		</voxbox>
+		<voxbox pos="-0.1 0.3 -1.0" rot="0.0 0.0 0.0" size="1 1 3" brush="MOD/helicopters/ka50/forest/vox/heli.vox" object="under_brush"/>
+	</group>
+</prefab>
+

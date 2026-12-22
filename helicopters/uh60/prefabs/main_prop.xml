@@ -1,0 +1,27 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/uh60/prefabs/main_prop.xml" pos="0.05 0.9 -0.05" rot="0.0 -90.0 0.0">
+		<group pos="4.7 0.0 0.1">
+			<group pos="-4.0 0.25 -0.2" rot="-10 0.0 0.0">
+				<vox tags="blade" pos="3.95 -0.15 0.25" rot="0.0 0.0 0.0" strength="10" file="MOD/helicopters/uh60/vox/propeller.vox" object="mainprop"/>
+				<group pos="0.4 -0.05 0.0">
+					<voxbox pos="-0.2 -0.05 -0.2" size="1 2 4" brush="MOD/helicopters/uh60/vox/propeller.vox" object="propeller_colour"/>
+					<voxbox pos="-0.2 0.05 -0.1" rot="0 0 -5" size="5 1 2" brush="MOD/helicopters/uh60/vox/propeller.vox" object="propeller_colour"/>
+					<voxbox pos="-0.2 -0.05 -0.1" rot="0 0 5" size="5 1 2" brush="MOD/helicopters/uh60/vox/propeller.vox" object="propeller_colour"/>
+				</group>
+				<vox pos="8.584 -0.05 0.363" rot="0 70" file="MOD/helicopters/uh60/vox/propeller.vox" object="main3"/>
+				<voxbox pos="5.9 -0.05 0.45" rot="0" size="15 1 2" brush="MOD/helicopters/uh60/vox/propeller.vox" object="propeller_colour"/>
+			</group>
+			<vox pos="-4.6 0.1 -0.15" file="MOD/helicopters/uh60/vox/propeller.vox" object="main0"/>
+			<vox pos="-4.55 0.15 0.1" file="MOD/helicopters/uh60/vox/propeller.vox" object="main1"/>
+			<group pos="-4.1 0.1 -0.1">
+				<voxbox pos="-0.05 0.0 -0.2" rot="0 0 0" size="1 3 4" brush="MOD/helicopters/uh60/vox/propeller.vox" object="propeller_colour"/>
+				<voxbox pos="-0.05 0.05 -0.5" rot="0 0 0" size="1 2 4" brush="MOD/helicopters/uh60/vox/propeller.vox" object="propeller_colour">
+					<voxbox pos="0.1 0.05 0.2" rot="0 180.0 -20" size="5 1 1" brush="MOD/helicopters/uh60/vox/propeller.vox" object="propeller_colour"/>
+					<voxbox pos="-0.4 0.0 0.1" rot="0.0 0.0 -90.0" size="8 1 1" brush="MOD/helicopters/uh60/vox/propeller.vox" object="propeller_colour"/>
+				</voxbox>
+			</group>
+			<voxbox pos="-4.4 0.2 0.05" rot="0 10 0" size="4 1 1" brush="MOD/helicopters/uh60/vox/propeller.vox" object="propeller_colour"/>
+		</group>
+	</group>
+</prefab>
+

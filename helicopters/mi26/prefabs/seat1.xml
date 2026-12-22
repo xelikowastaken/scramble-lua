@@ -1,0 +1,32 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/mi26/prefabs/seat1.xml" pos="-0.1 -0.4 -0.85" rot="0.0 0.0 0.0">
+		<voxbox pos="-0.45 -0.05 0.45" size="6 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush">
+			<voxbox pos="0.0 0.0 0.0" rot="0.0 90.0 0.0" size="5 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+			<voxbox pos="0.5 0.0 0.0" rot="0.0 90.0 0.0" size="5 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+		</voxbox>
+		<voxbox pos="-0.45 -0.05 -0.15" size="6 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+		<voxbox pos="-0.45 0.25 0.55" rot="0.0 90.0 0.0" size="7 1 6" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush">
+			<group pos="0.3 0.0 0.0" rot="85 0.0 0.0">
+				<voxbox pos="-0.2 0.0 0.0" rot="0.0 90.0 0.0" size="9 1 5" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+				<group pos="-0.3 0.0 -0.1" rot="0.0 -7.5 0.0">
+					<voxbox pos="0.0 0.0 0.0" rot="0.0 90.0 0.0" size="8 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+				</group>
+				<group pos="0.4 0.1 -0.1" rot="-180.0 -172.5 0.0">
+					<voxbox pos="0.0 0.0 0.0" rot="0.0 90.0 0.0" size="8 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+				</group>
+				<voxbox pos="-0.2 0.05 0.0" rot="0.0 90.0 0.0" size="8 1 5" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit2_brush"/>
+			</group>
+			<voxbox pos="0.1 0.05 0.0" rot="0.0 -90.0 0.0" size="6 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+			<voxbox pos="0.7 0.05 0.0" rot="0.0 -90.0 0.0" size="6 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+			<voxbox tags="cockpit seat" pos="0.1 0.05 0.1" size="5 1 4" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit2_brush"/>
+		</voxbox>
+		<group pos="-0.45 0.05 -0.1" rot="0.0 0.0 30.0">
+			<voxbox pos="0.0 -0.1 -0.05" rot="0.0 0.0 0.0" size="6 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+		</group>
+		<group pos="-0.45 0.05 0.5" rot="0.0 0.0 30.0">
+			<voxbox pos="0.0 -0.1 -0.05" rot="0.0 0.0 0.0" size="6 1 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+		</group>
+		<voxbox pos="-0.45 0.0 0.15" rot="0.0 0.0 0.0" size="6 3 1" brush="MOD/helicopters/mi26/vox/heli.vox" object="cockpit1_brush"/>
+	</group>
+</prefab>
+

@@ -1,0 +1,23 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/mi8/prefabs/seat.xml" pos="0.05 0.0 -0.7" rot="0.0 0.0 0.0">
+		<voxbox pos="-0.2 0.2 -0.25" rot="0" size="5 1 5" brush="MOD/helicopters/mi8/vox/heli.vox" object="cockpit1_brush">
+			<group pos="0.2 0.0 0.2">
+				<group pos="0.3 0.1 -0.1" rot="0.0 0.0 -10.0">
+					<voxbox pos="0.0 -0.1 0.0" rot="0.0 -180.0 0.0" size="5 1 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="cockpit1_brush"/>
+				</group>
+				<group pos="0.3 0.1 0.3" rot="0.0 0.0 -10.0">
+					<voxbox pos="0.0 -0.1 0.0" rot="0.0 -180.0 0.0" size="5 1 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="cockpit1_brush"/>
+				</group>
+			</group>
+			<voxbox pos="0.5 -0.2 0.45" rot="0.0 -180.0 0.0" size="5 2 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="cockpit1_brush"/>
+			<voxbox pos="0.5 -0.2 0.15" rot="0.0 -180.0 0.0" size="5 2 1" brush="MOD/helicopters/mi8/vox/heli.vox" object="cockpit1_brush"/>
+			<voxbox pos="0.45 0.01 0.4" rot="0.0 -180.0 0.0" size="4 1 3" brush="MOD/helicopters/mi8/vox/heli.vox" object="cockpit3_brush"/>
+		</voxbox>
+		<group pos="-0.09999 0.3 0.0" rot="180.0 -180.0 80.0">
+			<voxbox pos="0.0 0.0 -0.25" rot="0.0 0.0 0.0" size="6 1 5" brush="MOD/helicopters/mi8/vox/heli.vox" object="cockpit1_brush">
+				<voxbox pos="0.6 -0.01 0.5" rot="0.0 -180.0 0.0" size="6 1 5" brush="MOD/helicopters/mi8/vox/heli.vox" object="cockpit3_brush"/>
+			</voxbox>
+		</group>
+	</group>
+</prefab>
+

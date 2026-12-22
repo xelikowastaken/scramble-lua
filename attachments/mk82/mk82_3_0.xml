@@ -1,0 +1,10 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/mk82/mk82_3_0.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<vox tags="ignore_paint nocull" pos="0.1 -0.4 0.05" file="MOD/attachments/casing.vox" object="ter9">
+			<joint pos="-0.1 0.3 -0.05" rot="0.0 90.0 0.0" type="hinge" size="0.2" rotstrength="1000"/>
+			<instance pos="0.2 -0.3 -0.05" rot="0.0 0.0 0.0" file="MOD/attachments/mk82/mk82_1.xml"/>
+			<instance pos="-0.3 0.0 0.35" rot="0.0 0.0 0.0" file="MOD/attachments/mk82/mk82_1.xml"/>
+			<instance pos="-0.3 0.0 -0.45" rot="0.0 0.0 0.0" file="MOD/attachments/mk82/mk82_1.xml"/>
+		</vox>
+	</group>
+</prefab>

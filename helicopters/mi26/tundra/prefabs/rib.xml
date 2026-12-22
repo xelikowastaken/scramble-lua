@@ -1,0 +1,19 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/mi26/tundra/prefabs/rib.xml" pos="-3.5 0.0 0.0" rot="0.0 0.0 0.0">
+		<voxbox pos="-0.05 0.0 -0.4" rot="0 0 0" size="1 11 2" brush="MOD/helicopters/mi26/tundra/vox/heli.vox" object="interior1_brush">
+			<group pos="0.05 1.1 0.0" rot="10 0.0 0.0">
+				<voxbox pos="-0.05 0.0 -0.0" rot="0 0 0" size="1 11 2" brush="MOD/helicopters/mi26/tundra/vox/heli.vox" object="interior1_brush">
+					<group pos="0.05 1.1 0.0" rot="10 0.0 0.0">
+						<voxbox pos="-0.05 0.0 0.0" rot="0 0 0" size="1 12 2" brush="MOD/helicopters/mi26/tundra/vox/heli.vox" object="interior1_brush">
+							<voxbox pos="0.0 0.0 -0.1" rot="0 0 0" size="1 12 1" brush="MOD/helicopters/mi26/tundra/vox/heli.vox" object="interior1_brush">
+								<voxbox pos="0.0 0.3 -0.1" rot="0 0 0" size="1 8 1" brush="MOD/helicopters/mi26/tundra/vox/heli.vox" object="interior1_brush"/>
+							</voxbox>
+						</voxbox>
+					</group>
+					<voxbox pos="0.0 0.0 -0.1" rot="0 0 0" size="1 12 1" brush="MOD/helicopters/mi26/tundra/vox/heli.vox" object="interior1_brush"/>
+				</voxbox>
+			</group>
+		</voxbox>
+	</group>
+</prefab>
+

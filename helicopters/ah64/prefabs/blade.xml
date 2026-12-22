@@ -1,0 +1,11 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/ah64/prefabs/blade.xml" pos="4.75 0.0 0.35" rot="0.0 -180.0 0.0">
+		<vox tags="blade" pos="-4.55 0.026 -0.19" rot="10.0 0.0 0.0" density="0.5" strength="10" file="MOD/helicopters/ah64/vox/propellers.vox" object="mainBlade">
+			<vox pos="-4.173 0.1 -0.118" rot="0 -20" file="MOD/helicopters/ah64/vox/propellers.vox" object="bladeDetail"/>
+			<vox pos="2.4 0.1 -0.055" rot="0 -25" file="MOD/helicopters/ah64/vox/propellers.vox" object="bladeDetail0"/>
+			<vox pos="3.825 0.15 0.2" rot="0 0 10" file="MOD/helicopters/ah64/vox/propellers.vox" object="bladeDetail1"/>
+			<vox pos="3.825 0.05 0.2" rot="0 0 -10" file="MOD/helicopters/ah64/vox/propellers.vox" object="bladeDetail1"/>
+		</vox>
+	</group>
+</prefab>
+

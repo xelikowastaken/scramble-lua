@@ -1,0 +1,7 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/r27/r27_1.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<vox tags="nocull projectile" pos="0.0 -0.3 0.05" file="MOD/attachments/projectiles.vox" object="r27">
+			<light pos="0.0 0.3 -0.05" rot="0.0 0.0 0.0" scale="0"/>
+		</vox>
+	</group>
+</prefab>

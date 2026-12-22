@@ -1,0 +1,10 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/aim9/aim9_projectile.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<body pos="0.0 0.0 0.0" rot="0.0 0.0 0.0" dynamic="true">
+			<vox tags="nocull" pos="0.0 -0.25 0.0" file="MOD/attachments/projectiles.vox" object="aim9">
+				<light pos="2.0 0.25 0.0" rot="0.0 0.0 0.0" scale="0"/>
+				<light pos="-2.0 0.25 0.0" rot="0.0 0.0 0.0" scale="0"/>
+			</vox>
+		</body>
+	</group>
+</prefab>

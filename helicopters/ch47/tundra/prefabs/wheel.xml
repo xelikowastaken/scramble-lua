@@ -1,0 +1,9 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/ch47/tundra/prefabs/wheel.xml" pos="0.1 0.0 0.0" rot="0.0 0.0 0.0">
+		<vox tags="wheel" pos="0.0 0.0 0.0" file="MOD/helicopters/ch47/tundra/vox/heli.vox" object="wheel_back1">
+			<vox pos="-0.2 0.1 0.0" file="MOD/helicopters/ch47/tundra/vox/heli.vox" object="wheel_back0"/>
+			<vox pos="0.1 0.1 0.0" file="MOD/helicopters/ch47/tundra/vox/heli.vox" object="wheel_back0"/>
+		</vox>
+	</group>
+</prefab>
+

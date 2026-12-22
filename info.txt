@@ -1,0 +1,6 @@
+name = SCRAMBLE (ex. Active Volatile Aviation) - Multiplayer
+author = Xeliko
+description = [noupload]A multiplayer aircraft overhaul based on Active Volatile Aviation by LeFox (CynicalFox): missiles that fly on physics and dodge obstacles, real rates of fire, flares and missile warnings, damage that changes how aircraft fly, and settings you can change mid-flight. Spawn 19 aircraft from Planes and Helicopters.
+tags = Vehicle, Spawnable
+version = 2
+preview = teardown-preview.jpg

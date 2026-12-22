@@ -1,0 +1,33 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/helicopters/206/prefabs/skid.xml" pos="0.4 0.0 -1.5" rot="0.0 0.0 0.0">
+		<group pos="0.0 0.0 0.0">
+			<voxbox tags="wheel" pos="-2.0 0.0 -0.05" size="37 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush">
+				<group pos="3.7 0.0 0.1" rot="0.0 0.0 40"/>
+			</voxbox>
+			<voxbox tags="wheel" pos="-2.0 0.0 0.0" size="37 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush"/>
+		</group>
+		<group pos="0.0 0.05 0.0">
+			<voxbox pos="-2.0 0.0 -0.05" size="37 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush">
+				<group pos="3.7 0.0 0.1" rot="0.0 0.0 30.0"/>
+			</voxbox>
+			<voxbox pos="-2.0 0.0 0.0" size="37 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush">
+				<group pos="3.7 0.0 0.1" rot="0.0 0.0 30.0"/>
+			</voxbox>
+		</group>
+		<group pos="1.7 0.0 0.0">
+			<group pos="0.0 0.0 0.1" rot="0.0 0.0 30.0">
+				<voxbox pos="0.0 0.0 -0.1" size="2 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush"/>
+				<voxbox pos="-0.0 0.05 -0.1" size="2 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush"/>
+				<voxbox pos="0.0 0.0 -0.15" size="2 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush"/>
+				<voxbox pos="0.0 0.05 -0.15" size="2 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush"/>
+			</group>
+			<group pos="0.17321 0.1 0.1" rot="0.0 0.0 50.0">
+				<voxbox pos="0.0 0.0 -0.1" size="1 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush"/>
+				<voxbox pos="0.0 0.05 -0.1" size="1 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush"/>
+				<voxbox pos="0.0 0.0 -0.15" size="1 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush"/>
+				<voxbox pos="0.0 0.05 -0.15" size="1 1 1" brush="MOD/helicopters/206/vox/heli.vox" object="landing0_brush"/>
+			</group>
+		</group>
+	</group>
+</prefab>
+

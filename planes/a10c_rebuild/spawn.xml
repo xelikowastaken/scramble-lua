@@ -1,0 +1,15 @@
+<prefab version="1.5.4">
+	<group pos="0.0 0.65 1.5">
+		<script pos="0.0 0.0 0.0" file="MOD/scripts/spawn.lua">
+			<instance pos="0.0 0.0 -1.5" file="MOD/planes/a10c_rebuild/aircraft.xml"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="9.11 3.55 -1.60" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="6.43 3.55 4.86" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-0.02 3.55 7.53" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-6.48 3.55 4.86" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-9.16 3.55 -1.60" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-6.48 3.55 -8.06" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="-0.03 3.55 -10.73" size="1 1 1"/>
+			<voxbox tags="ava_spawn_mark invisible" pos="6.43 3.55 -8.06" size="1 1 1"/>
+		</script>
+	</group>
+</prefab>

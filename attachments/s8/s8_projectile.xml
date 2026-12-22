@@ -1,0 +1,10 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/attachments/s8/s8_projectile.xml" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+		<body tags="rocket" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0" dynamic="true">
+			<vox tags="nocull" pos="0.0 -0.1 0.05" file="MOD/attachments/projectiles.vox" object="s8_flight">
+				<light pos="1.0 0.1 -0.05" rot="0.0 0.0 0.0" scale="0"/>
+				<light pos="-1.0 0.1 -0.05" rot="0.0 0.0 0.0" scale="0"/>
+			</vox>
+		</body>
+	</group>
+</prefab>
