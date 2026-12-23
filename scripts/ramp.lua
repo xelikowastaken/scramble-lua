@@ -149,7 +149,7 @@ function ramp_tick()
             if valid_ramp_handle(joint) and not IsJointBroken(joint) then
                 moving_position = ramp_sound_tick(ramp, joint, entry) or moving_position
                 if not attached[entry.bodies[1]] or not attached[entry.bodies[2]] then
-                    SetJointMotor(joint, 0, 0)
+                    hold_joint(joint)
                 elseif entry.ground then
                     local _, maximum = GetJointLimits(joint)
                     if ramp.active and aircraft.grounded then

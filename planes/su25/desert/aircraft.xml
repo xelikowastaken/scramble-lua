@@ -1,0 +1,409 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/planes/su25/aircraft.xml" pos="-20.0 2.4 73.45" rot="0.0 0.0 0.0">
+		<group pos="0.0 0.3 0.85" prop0="texture = 16 0.9">
+			<script pos="0.0 -0.55 0.0" rot="5 0 0" file="MOD/scripts/ava.lua" param0="name=su25" param1="debug=false">
+				<vehicle sound="MOD/sounds/native-vehicle/quiet">
+					<body pos="0.05 2.25 -0.75" dynamic="true">
+						<vox pos="-0.05 -0.75 0.35" density="50" strength="10" file="MOD/planes/su25/desert/vox/plane.vox" object="hull">
+							<vox tags="interior=5060_5060_4540_5030_5040_4510_5050_5070_4510_5030_5040_4540_5060_5050_4510_5050_5040_4530_5050_5060_4520_5050_5040_4510" pos="0.45 1.2 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_0"/>
+							<vox tags="interior=4940_5060_4540_4950_5040_4510_4970_5070_4520_4970_5050_4540_4950_5040_4540_4950_5070_4510_4960_5050_4520_4940_5050_4520" pos="-0.35 1.2 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_1"/>
+							<vox tags="interior=5060_5060_4550_5030_5050_4580_5030_5040_4550_5060_5050_4580_5050_5040_4560_5030_5050_4560_5060_5050_4560_5040_5050_4570" pos="0.45 1.2 -4.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_2"/>
+							<vox tags="interior=4940_5060_4550_4960_5040_4580_4940_5070_4580_4950_5040_4560_4940_5050_4580_4960_5050_4550_4940_5060_4570_4940_5050_4560" pos="-0.45 1.2 -4.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_3"/>
+							<vox tags="interior=5050_5060_4510_5060_5030_4480_5040_5080_4480_5030_5040_4490_5060_5050_4490_5050_5040_4510_5030_5040_4510_5050_5060_4480" pos="0.45 1.05 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_4"/>
+							<vox tags="interior=5060_5080_4590_5060_5070_4610_5060_5090_4610_5060_5070_4600_5060_5070_4590_5060_5080_4600_5060_5080_4610" pos="0.55 1.4 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_5"/>
+							<vox tags="interior=4950_5060_4510_4940_5030_4480_4960_5080_4480_4940_5050_4490_4950_5040_4510_4950_5060_4480_4950_5030_4490_4950_5070_4490" pos="-0.4 1.05 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_6"/>
+							<vox tags="interior=4940_5080_4590_4940_5070_4620_4940_5090_4610_4940_5070_4600_4940_5070_4580_4940_5080_4610_4940_5090_4620_4940_5080_4620" pos="-0.45 1.4 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_7"/>
+							<vox tags="interior=5060_5060_4580_5020_5050_4610_5060_5050_4610_5030_5050_4580_5050_5040_4590_5040_5040_4610_5060_5060_4600_5040_5050_4590" pos="0.45 1.2 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_8"/>
+							<vox tags="interior=4940_5060_4580_4960_5040_4610_4940_5060_4610_4960_5040_4580_4940_5050_4600_4950_5040_4590_4940_5050_4580_4950_5040_4600" pos="-0.45 1.2 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_9"/>
+							<vox tags="interior=5050_5090_4630_5000_5150_4650_5000_5070_4640_5020_5110_4660_5060_5070_4660_5050_5120_4650_5010_5100_4630_5040_5060_4630" pos="0.3 1.4 -3.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_10"/>
+							<vox tags="interior=5050_5060_4470_5030_5030_4460_5060_5030_4470_5030_5080_4470_5030_5060_4460_5050_5040_4460_5060_5050_4470_5040_5070_4460" pos="0.45 1.05 -5.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_11"/>
+							<vox tags="interior=5030_5060_4630_5060_5000_4660_5000_5000_4630_5060_5050_4660_5040_5020_4630_5000_5040_4630_5060_5050_4620_5030_5040_4610" pos="0.3 0.7 -3.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_12"/>
+							<vox tags="interior=4950_5090_4630_4990_5150_4650_4990_5100_4650_4960_5120_4660_4940_5070_4660_4980_5070_4640_4950_5060_4630_4950_5110_4640" pos="-0.25 1.4 -3.9" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_13"/>
+							<vox tags="interior=4950_5060_4470_4960_5030_4460_4940_5040_4470_4960_5080_4470_4960_5050_4460_4960_5070_4460_4950_5040_4460_4950_5050_4460" pos="-0.45 1.05 -5.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_14"/>
+							<vox tags="interior=4970_5060_4630_4940_5000_4660_4990_5000_4630_4940_5050_4660_4950_5030_4620_4990_5040_4610_4940_5060_4620_4950_5000_4630" pos="-0.25 0.7 -3.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_15"/>
+							<vox tags="interior=5060_5030_4470_5010_5010_4470_5050_5000_4500_5060_5000_4440_5030_5030_4460_5060_5000_4470_5050_5030_4490_5040_5010_4460" pos="0.4 0.7 -5.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_16"/>
+							<vox tags="interior=4940_5030_4470_4950_5000_4500_4940_5000_4440_4960_5010_4460_4940_5000_4470_4950_5030_4490_4960_5030_4460_4940_5020_4480" pos="-0.45 0.7 -5.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_17"/>
+							<vox tags="interior=5060_4990_4490_5060_4960_4510_5060_4960_4480_5050_5000_4510_5060_4980_4510_5060_4970_4490_5060_4980_4480_5050_5000_4500" pos="0.55 0.35 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_18"/>
+							<vox tags="interior=4940_4990_4490_4940_4960_4510_4940_4960_4480_4950_5000_4510_4940_4980_4510_4940_4970_4490_4940_4980_4480_4950_5000_4500" pos="-0.45 0.35 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_19"/>
+							<vox tags="interior=5060_4990_4470_5060_4960_4440_5060_4960_4470_5060_4990_4440_5060_4970_4450_5060_4980_4460_5060_4970_4470_5060_4980_4440" pos="0.55 0.35 -5.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_20"/>
+							<vox tags="interior=5060_4990_4510_5060_4960_4540_5050_5000_4540_5060_4960_4510_5060_4980_4530_5050_5000_4520_5060_4990_4540_5060_4970_4520" pos="0.55 0.35 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_21"/>
+							<vox tags="interior=4940_4990_4470_4940_4960_4440_4940_4960_4470_4940_4990_4440_4940_4970_4450_4940_4980_4460_4940_4970_4470_4940_4980_4440" pos="-0.45 0.35 -5.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_22"/>
+							<vox tags="interior=4940_4990_4510_4940_4960_4540_4950_5000_4540_4940_4960_4510_4940_4980_4530_4950_5000_4520_4940_4990_4540_4940_4970_4520" pos="-0.45 0.35 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_23"/>
+							<vox tags="interior=5060_4960_4490_5050_4930_4510_5050_4930_4480_5060_4950_4510_5060_4940_4490_5060_4950_4480_5060_4950_4500_5050_4930_4490" pos="0.55 0.1 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_24"/>
+							<vox tags="interior=4940_4960_4490_4950_4930_4510_4950_4930_4480_4940_4950_4510_4940_4940_4490_4940_4950_4480_4940_4950_4500_4950_4930_4490" pos="-0.45 0.1 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_25"/>
+							<vox tags="interior=5060_5000_4440_5060_5030_4410_5050_5030_4440_5060_5000_4410_5060_5020_4430_5060_5010_4420_5050_5010_4440_5060_5000_4430" pos="0.55 0.7 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_26"/>
+							<vox tags="interior=4940_5000_4440_4940_5030_4410_4950_5030_4440_4940_5000_4410_4940_5020_4430_4940_5010_4420_4950_5010_4440_4940_5000_4430" pos="-0.45 0.7 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_27"/>
+							<vox tags="interior=5060_4960_4470_5030_4930_4440_5050_4930_4470_5060_4950_4440_5030_4930_4460_5050_4940_4450_5060_4940_4460_5060_4960_4450" pos="0.45 0.1 -5.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_28"/>
+							<vox tags="interior=5060_4990_4440_5060_4960_4410_5060_4990_4410_5060_4960_4440_5060_4980_4430_5060_4970_4420_5060_4960_4430_5060_4970_4440" pos="0.55 0.35 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_29"/>
+							<vox tags="interior=5060_4960_4510_5050_4930_4540_5050_4930_4510_5060_4960_4540_5060_4940_4530_5060_4940_4510_5060_4950_4520_5060_4960_4530" pos="0.55 0.1 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_30"/>
+							<vox tags="interior=5060_4990_4550_5060_4960_4580_5050_5000_4580_5060_4960_4550_5060_4980_4570_5050_5000_4560_5060_4990_4580_5060_4970_4560" pos="0.55 0.35 -4.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_31"/>
+							<vox tags="interior=4940_4960_4470_4970_4930_4440_4950_4930_4470_4940_4950_4440_4970_4930_4460_4950_4940_4450_4940_4940_4460_4940_4960_4450" pos="-0.35 0.1 -5.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_32"/>
+							<vox tags="interior=4940_4990_4440_4940_4960_4410_4940_4990_4410_4940_4960_4440_4940_4980_4430_4940_4970_4420_4940_4960_4430_4940_4970_4440" pos="-0.45 0.35 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_33"/>
+							<vox tags="interior=4940_4960_4510_4950_4930_4540_4950_4930_4510_4940_4960_4540_4940_4940_4530_4940_4940_4510_4940_4950_4520_4940_4960_4530" pos="-0.45 0.1 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_34"/>
+							<vox tags="interior=4940_4990_4550_4940_4960_4580_4950_5000_4580_4940_4960_4550_4940_4980_4570_4950_5000_4560_4940_4990_4580_4940_4970_4560" pos="-0.45 0.35 -4.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_35"/>
+							<vox tags="interior=5030_5000_4580_5060_4960_4620_5000_5000_4620_5060_4970_4580_5050_5000_4620_5060_4990_4600_5020_4990_4600_5040_5000_4600" pos="0.3 0.35 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_36"/>
+							<vox tags="interior=4980_4990_4580_4960_5000_4620_4960_5000_4590_4980_4990_4600_4970_5000_4610_4970_5000_4580_4970_5000_4600_4980_4990_4590" pos="-0.3 0.6 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_37"/>
+							<vox tags="interior=5060_5030_4430_5030_5070_4410_5040_5060_4440_5050_5050_4410_5060_5030_4410_5050_5040_4440_5040_5060_4420_5050_5050_4430" pos="0.45 1.05 -6.15" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_38"/>
+							<vox tags="interior=5060_5000_4400_5050_5030_4370_5060_5000_4370_5060_5030_4400_5060_5020_4380_5060_5010_4390_5060_5010_4380_5060_5020_4400" pos="0.5 0.7 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_39"/>
+							<vox tags="interior=4940_5030_4430_4970_5060_4370_4970_5070_4420_4960_5050_4440_4950_5050_4410_4970_5070_4390_4960_5050_4390_4940_5030_4410" pos="-0.35 1.05 -6.3" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_40"/>
+							<vox tags="interior=4940_5000_4400_4950_5030_4370_4940_5000_4370_4940_5030_4400_4940_5020_4380_4940_5010_4390_4940_5010_4380_4940_5020_4400" pos="-0.4 0.7 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_41"/>
+							<vox tags="interior=4960_5000_4580_4940_4960_4620_4950_5000_4620_4940_4960_4580_4940_4980_4600_4940_4990_4580_4950_5000_4600_4940_4980_4620" pos="-0.45 0.35 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_42"/>
+							<vox tags="interior=5060_4960_4440_5030_4940_4400_5030_4930_4440_5060_4950_4410_5050_4940_4430_5030_4930_4420_5050_4940_4410_5040_4940_4420" pos="0.45 0.1 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_43"/>
+							<vox tags="interior=5060_4990_4400_5060_4960_4370_5060_4990_4370_5060_4960_4400_5060_4980_4390_5060_4970_4380_5060_4980_4380_5060_4980_4400" pos="0.55 0.35 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_44"/>
+							<vox tags="interior=5060_4960_4550_5050_4930_4580_5060_4960_4580_5050_4930_4550_5060_4940_4560_5060_4940_4580_5060_4950_4570_5060_4960_4560" pos="0.55 0.1 -4.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_45"/>
+							<vox tags="interior=4940_4960_4440_4960_4930_4410_4970_4930_4440_4940_4960_4410_4950_4940_4430_4960_4930_4430_4940_4950_4430_4970_4930_4420" pos="-0.35 0.1 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_46"/>
+							<vox tags="interior=4940_4990_4400_4940_4960_4370_4940_4990_4370_4940_4960_4400_4940_4980_4390_4940_4970_4380_4940_4980_4380_4940_4980_4400" pos="-0.45 0.35 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_47"/>
+							<vox tags="interior=4940_4960_4550_4950_4930_4580_4940_4960_4580_4950_4930_4550_4940_4940_4560_4940_4940_4580_4940_4950_4570_4940_4960_4560" pos="-0.45 0.1 -4.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_48"/>
+							<vox tags="interior=5050_5040_4400_5030_5060_4370_5050_5030_4370_5030_5070_4400_5040_5050_4380_5060_5030_4390_5040_5060_4390_5050_5040_4380" pos="0.45 1.05 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_49"/>
+							<vox tags="interior=5030_5000_4620_5050_4930_4660_5060_4990_4660_5060_4960_4620_5000_5000_4630_5050_4930_4620_5060_4990_4620_5060_4960_4650" pos="0.3 0.1 -3.9" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_50"/>
+							<vox tags="interior=4950_5040_4400_4960_5050_4370_4940_5030_4380_4960_5060_4400_4940_5030_4400_4950_5040_4380_4960_5050_4390_4950_5030_4370" pos="-0.4 1.05 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_51"/>
+							<vox tags="interior=4970_5000_4620_4950_4930_4660_4940_4980_4660_4940_4950_4620_4940_4990_4620_4950_4930_4630_4940_4950_4650_4990_5000_4630" pos="-0.25 0.1 -3.9" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_52"/>
+							<vox tags="interior=5060_5000_4370_5030_5060_4370_5050_5020_4330_5050_5030_4370_5040_5040_4350_5060_5000_4340_5060_5020_4350_5040_5050_4370" pos="0.45 0.7 -6.8" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_53"/>
+							<vox tags="interior=4940_5000_4370_4970_5060_4370_4950_5020_4330_4950_5030_4370_4960_5040_4350_4940_5000_4340_4940_5020_4350_4960_5050_4370" pos="-0.4 0.7 -6.8" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_54"/>
+							<vox tags="interior=5060_4960_4400_5050_4940_4370_5050_4940_4400_5060_4960_4370_5060_4950_4390_5060_4950_4380_5060_4950_4400_5060_4960_4390" pos="0.55 0.2 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_55"/>
+							<vox tags="interior=5060_4990_4370_5060_4960_4340_5060_4960_4370_5060_4990_4340_5060_4980_4360_5060_4970_4350_5060_4970_4370_5060_4980_4340" pos="0.55 0.35 -6.8" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_56"/>
+							<vox tags="interior=5060_4960_4580_5050_4930_4620_5060_4960_4620_5050_4930_4580_5060_4940_4600_5060_4960_4600_5060_4940_4580_5050_4930_4600" pos="0.55 0.1 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_57"/>
+							<vox tags="interior=4940_4960_4400_4960_4930_4390_4940_4960_4370_4950_4940_4400_4950_4950_4380_4940_4950_4390_4960_4940_4380_4940_4950_4400" pos="-0.45 0.1 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_58"/>
+							<vox tags="interior=4940_4990_4370_4950_4950_4340_4940_4980_4340_4940_4960_4370_4950_4950_4360_4940_4960_4350_4940_4980_4360_4940_4990_4350" pos="-0.45 0.3 -6.8" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_59"/>
+							<vox tags="interior=4940_4960_4580_4950_4930_4620_4940_4960_4620_4950_4930_4580_4940_4940_4600_4940_4960_4600_4940_4940_4580_4950_4930_4600" pos="-0.45 0.1 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_60"/>
+							<vox tags="interior=4980_4950_4370_4990_4940_4310_4960_4930_4390_4990_4940_4340_4980_4950_4330_4990_4940_4360_4990_4940_4380_4980_4950_4350" pos="-0.2 0.1 -6.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_61"/>
+							<vox tags="interior=5060_5000_4330_5040_5040_4330_5050_5020_4310_5050_5020_4330_5060_5000_4310_5040_5030_4310_5060_5010_4320_5050_5010_4310" pos="0.5 0.7 -7.15" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_62"/>
+							<vox tags="interior=4940_5000_4330_4960_5040_4330_4950_5020_4310_4950_5020_4330_4940_5000_4310_4960_5030_4310_4940_5010_4320_4950_5010_4310" pos="-0.4 0.7 -7.15" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_63"/>
+							<vox tags="interior=5060_4960_4370_5050_4940_4340_5060_4960_4340_5050_4940_4370_5060_4950_4360_5060_4950_4350_5060_4950_4370_5060_4960_4360" pos="0.55 0.2 -6.8" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_64"/>
+							<vox tags="interior=5060_4990_4330_5050_4940_4320_5060_4970_4310_5060_4960_4330_5060_4990_4310_5060_4950_4320_5050_4950_4310_5060_4980_4320" pos="0.55 0.2 -7.15" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_65"/>
+							<vox tags="interior=4940_4990_4330_4950_4950_4310_4940_4960_4330_4940_4980_4310_4950_4950_4330_4940_4960_4310_4940_4970_4320_4940_4990_4310" pos="-0.45 0.3 -7.15" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_66"/>
+							<vox tags="interior=4960_5060_4460_4990_5030_4470_4990_5080_4470_4960_5030_4460_4960_5080_4470_4980_5050_4460_4990_5060_4470_4980_5070_4460" pos="-0.2 1.05 -5.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_67"/>
+							<vox tags="interior=4960_5030_4460_4990_5010_4470_4970_5010_4460_4990_5030_4470_4980_5030_4460_4970_5020_4460_4960_5010_4460_4980_5010_4460" pos="-0.25 0.8 -5.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_68"/>
+							<vox tags="interior=5010_5060_4470_5030_5030_4460_5030_5080_4470_5010_5030_4470_5000_5080_4470_5030_5060_4460_5020_5070_4460_5000_5070_4460" pos="0.15 1.05 -5.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_69"/>
+							<vox tags="interior=5000_5030_4470_4960_5050_4510_5030_5040_4510_5010_5060_4470_5010_5010_4480_4990_5050_4470_4990_5010_4480_5030_5040_4490" pos="0 0.9 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_70"/>
+							<vox tags="interior=4960_5040_4560_4970_5040_4580_4970_5050_4550_4960_5040_4570_4960_5050_4550_4970_5040_4560_4970_5040_4570_4960_5040_4580" pos="-0.3 1.2 -4.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_71"/>
+							<vox tags="interior=4960_5040_4580_4980_5050_4610_4960_5040_4610_4970_5040_4590_4970_5040_4600_4980_5050_4600_4970_5040_4580_4960_5040_4590" pos="-0.3 1.2 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_72"/>
+							<vox tags="interior=4970_5030_4550_4990_5030_4590_4990_5030_4530_4990_5020_4560_4970_5030_4580_4970_5030_4530_4980_5020_4540_4980_5020_4570" pos="-0.1 1 -4.8" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_73"/>
+							<vox tags="interior=5000_5020_4550_5030_5030_4580_5030_5030_4530_5000_5030_4590_5000_5030_4530_5010_5020_4570_5020_5020_4550_5030_5030_4560" pos="0.15 1 -4.8" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su25/vox/interior.vox" object="interior_74"/>
+							<group name="surfaces" pos="0 -1.5 0.4">
+								<group name="left" pos="-1.6 3.6 0.4" rot="0.0 0.0 6.0">
+									<vox tags="surface=left engine=1" pos="-3.5854 -0.6287 -0.2" density="50" strength="10" file="MOD/planes/su25/desert/vox/plane.vox" object="wing_l" rot="0 0 -6">
+										<light tags="stream" pos="-3.8594 0.2265 2.1" scale="0" rot="0 0 6"/>
+										<vox pos="-3.7 -0.2 0.4" file="MOD/planes/su25/desert/vox/plane.vox" object="pod_l" strength="10"/>
+									</vox>
+									<body pos="-1.0492 -0.4599 1.4" dynamic="true" rot="0 0 -2.3">
+										<vox pos="-0.0003 0.0672 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="flap_in_l" rot="0 0 -3.7" strength="10">
+											<joint tags="surface=flap" pos="-0.0646 0.2291 -0.4" rot="-176.3 -90 0" type="hinge" size="0.3" limits="0 50"/>
+										</vox>
+									</body>
+									<body pos="-2.9477 -0.3836 1.4" dynamic="true" rot="0 0 -2.3">
+										<vox pos="-0.0092 -0.0098 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="flap_out_l" rot="0 0 -3.7" strength="10">
+											<joint tags="surface=flap" pos="-0.0607 0.3065 -0.4" rot="-176.3 -90 0" type="hinge" size="0.3" limits="0 50"/>
+										</vox>
+									</body>
+									<body pos="-5.2079 -0.5931 1.3" dynamic="true" rot="0 0 -2.3">
+										<vox pos="-0.0673 0.2391 0.2" file="MOD/planes/su25/desert/vox/plane.vox" object="aileron_l" rot="0 0 -3.7" strength="10">
+											<joint tags="surface=aileron invert" pos="0.0535 0.2148 -0.2" rot="-176.31 -85.01 0.32" type="hinge" size="0.3" limits="-20 20"/>
+										</vox>
+									</body>
+									<group name="pylons" pos="-1.1591 -0.7057 -0.25" rot="0 0 -2.3">
+										<group pos="0.05 0.4 -1.15" rot="0 0 -3" prop0="tags = pylon=4">
+											<instance pos="-0.1 -0.5 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/prefabs/pylon.xml"/>
+										</group>
+										<group pos="-1.05 0.4 -0.85" rot="0 0 -3" prop0="tags = pylon=3">
+											<instance pos="-0.1 -0.5 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/prefabs/pylon.xml"/>
+										</group>
+										<group pos="-3.25 0.4 -0.1" rot="0 0 -3" prop0="tags = pylon=1">
+											<instance pos="-0.1 -0.5 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/prefabs/pylon.xml"/>
+										</group>
+										<group pos="-2.15 0.4 -0.45" rot="0 0 -3" prop0="tags = pylon=2">
+											<instance pos="-0.1 -0.5 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/prefabs/pylon.xml"/>
+										</group>
+									</group>
+									<body pos="-7.2 -0.1 1.9" dynamic="true">
+										<vox pos="-0.0442 0.057 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="brake_top0_l" rot="0 0 -6">
+											<joint tags="surface=spoiler" pos="0.0395 0.0474 -0.4" rot="6 -90 0" type="hinge" limits="0 70"/>
+										</vox>
+									</body>
+									<body pos="-7.2 -0.15 2.1" dynamic="true">
+										<vox pos="-0.0442 0.107 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="brake_top1_l" rot="0 0 -6">
+											<joint tags="surface=spoiler" pos="0.0395 0.0474 0.1" rot="-6 90 0" type="hinge" size="0.1" limits="0 110"/>
+										</vox>
+									</body>
+									<body pos="-7.2 -0.05 2.1" rot="-180 -180 0" dynamic="true">
+										<vox pos="0.0546 0.0925 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="brake_bot1_l" rot="-180 -180 6">
+											<joint tags="surface=spoiler" pos="0.0603 -0.0515 0.1" rot="-6 90 0" type="hinge" size="0.1" limits="0 110"/>
+										</vox>
+									</body>
+									<body pos="-7.2 -0.1 1.9" rot="180 180 0" dynamic="true">
+										<vox pos="0.0755 0.2414 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="brake_bot0_l" rot="180 180 6">
+											<joint tags="surface=spoiler" pos="0.0603 0.1485 -0.4" rot="-174 -90 0" type="hinge" limits="0 70"/>
+										</vox>
+									</body>
+								</group>
+								<group name="verti_stab" pos="0.0 0.0 0.0" rot="0.0 0.0 0.0">
+									<vox tags="surface=vertical" pos="0 3.9 5.4" file="MOD/planes/su25/desert/vox/plane.vox" object="fin" strength="10"/>
+									<body pos="0.05 4.1 7" dynamic="true">
+										<vox pos="-0.05 0.1 0" file="MOD/planes/su25/desert/vox/plane.vox" object="rudder" strength="10">
+											<joint tags="surface=rudder" pos="0.05 0.65 -0.4" rot="-90 -90 0" type="hinge" size="0.15" limits="-20 20"/>
+										</vox>
+									</body>
+								</group>
+								<group name="hori" pos="-1.7 3.4 6.9" rot="0.0 0.0 0.0">
+									<group name="left" pos="1.4 0.0 -0.2" rot="0 0 -5">
+										<vox tags="surface=horizontal" pos="-1.2863 -0.2129 -0.4" file="MOD/planes/su25/desert/vox/plane.vox" object="stab_l" rot="0 0 5" strength="10"/>
+										<body pos="-1.4 0 0.9" dynamic="true">
+											<vox pos="0.0053 -0.122 -0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="elevator_l" rot="0 0 5" strength="10">
+												<joint tags="surface=elevator" pos="-0.0357 0.226 -0.4" rot="-5 -90 0" type="hinge" size="0.15" limits="-20 20"/>
+											</vox>
+										</body>
+									</group>
+									<group name="right" pos="2.1 0.0 -0.2" rot="0 0 5">
+										<vox tags="surface=horizontal" pos="1.2863 -0.2129 -0.4" file="MOD/planes/su25/desert/vox/plane.vox" object="stab_r" rot="0 0 -5" strength="10"/>
+										<body pos="1.4 0 0.9" dynamic="true">
+											<vox pos="-0.0053 -0.122 -0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="elevator_r" rot="0 0 -5" strength="10">
+												<joint tags="surface=elevator invert" pos="0.0357 0.226 -0.4" rot="5 -90 0" type="hinge" size="0.15" limits="-20 20"/>
+											</vox>
+										</body>
+									</group>
+								</group>
+								<group name="right" pos="1.7 3.6 0.4" rot="0.0 0.0 -6.0">
+									<vox tags="surface=right" pos="3.5854 -0.6287 -0.2" density="50" strength="10" file="MOD/planes/su25/desert/vox/plane.vox" object="wing_r" rot="0 0 6">
+										<light tags="stream" pos="3.8594 0.2265 2.1" scale="0" rot="0 0 -6"/>
+										<vox pos="3.6 -0.2 0.4" file="MOD/planes/su25/desert/vox/plane.vox" object="pod_r" strength="10"/>
+									</vox>
+									<group pos="0.05 -0.5 -0.5" rot="0 0 2.3">
+										<group name="pylons" pos="4.4 -0.25 0.25" rot="0.0 0.0 ">
+											<group pos="-3.35 0.4 -1.15" rot="0 0 3" prop0="tags = pylon=5">
+												<instance pos="0.0 -0.5 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/prefabs/pylon.xml"/>
+											</group>
+											<group pos="-2.25 0.4 -0.85" rot="0 0 3" prop0="tags = pylon=6">
+												<instance pos="0.0 -0.5 -0.0" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/prefabs/pylon.xml"/>
+											</group>
+											<group pos="-0.05 0.4 -0.1" rot="0 0 3" prop0="tags = pylon=8">
+												<instance pos="-0.0 -0.5 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/prefabs/pylon.xml"/>
+											</group>
+											<group pos="-1.15 0.4 -0.45" rot="0 0 3" prop0="tags = pylon=7">
+												<instance pos="-0.0 -0.5 -0.0" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/prefabs/pylon.xml"/>
+											</group>
+										</group>
+									</group>
+									<body pos="1.0492 -0.4599 1.4" dynamic="true" rot="0 0 2.3">
+										<vox pos="0.0003 0.0672 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="flap_in_r" rot="0 0 3.7" strength="10">
+											<joint tags="surface=flap" pos="-0.0352 0.2356 -0.4" rot="176.3 -90 0" type="hinge" size="0.3" limits="0 50"/>
+										</vox>
+									</body>
+									<body pos="2.9477 -0.3836 1.4" dynamic="true" rot="0 0 2.3">
+										<vox pos="0.0092 -0.0098 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="flap_out_r" rot="0 0 3.7" strength="10">
+											<joint tags="surface=flap" pos="-0.0391 0.313 -0.4" rot="176.3 -90 0" type="hinge" size="0.3" limits="0 50"/>
+										</vox>
+									</body>
+									<body pos="5.2079 -0.5931 1.3" dynamic="true" rot="0 0 2.3">
+										<vox pos="-0.0325 0.2326 0.2" file="MOD/planes/su25/desert/vox/plane.vox" object="aileron_r" rot="0 0 3.7" strength="10">
+											<joint tags="surface=aileron" pos="0.0465 0.2148 -0.2" rot="176.31 -94.99 0.32" type="hinge" size="0.3" limits="-20 20"/>
+										</vox>
+									</body>
+									<body pos="7.2 -0.1 1.9" dynamic="true">
+										<vox pos="-0.0553 0.0465 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="brake_top0_r" rot="0 0 6">
+											<joint tags="surface=spoiler" pos="0.0606 0.0474 -0.4" rot="-6 -90 0" type="hinge" limits="0 70"/>
+										</vox>
+									</body>
+									<body pos="7.2 -0.15 2.1" dynamic="true">
+										<vox pos="-0.0553 0.0965 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="brake_top1_r" rot="0 0 6">
+											<joint tags="surface=spoiler" pos="0.0606 0.0474 0.1" rot="6 90 0" type="hinge" size="0.1" limits="0 110"/>
+										</vox>
+									</body>
+									<body pos="7.2 -0.05 2.1" rot="-180 -180 0" dynamic="true">
+										<vox pos="0.0448 0.1029 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="brake_bot1_r" rot="-180 -180 -6">
+											<joint tags="surface=spoiler" pos="0.0396 -0.0515 0.1" rot="6 90 0" type="hinge" size="0.1" limits="0 110"/>
+										</vox>
+									</body>
+									<body pos="7.2 -0.1 1.9" rot="180 180 0" dynamic="true">
+										<vox pos="0.0239 0.2518 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="brake_bot0_r" rot="180 180 -6">
+											<joint tags="surface=spoiler" pos="0.0396 0.1485 -0.4" rot="174 -90 0" type="hinge" limits="0 70"/>
+										</vox>
+									</body>
+								</group>
+							</group>
+							<group name="wheels" pos="0 -0.1 0.1" prop0="tags = landinggear">
+								<body tags="landing=2" pos="1.5 -1.1 0.4" dynamic="true">
+									<vox tags="wheel" pos="0.2 0.0 0.25" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/vox/plane.vox" object="wheel1"/>
+									<vox pos="-0.3 0.4 -0.2" file="MOD/planes/su25/desert/vox/plane.vox" object="leg_r">
+										<joint pos="-0.0726 1.1033 0.3096" rot="-53.94 44.44 -32.22" type="hinge" size="0.2" limits="0 135"/>
+									</vox>
+								</body>
+								<body tags="landing=2 tire=1" pos="0.0 -1.5 -4.4" dynamic="true">
+									<vox tags="wheel" pos="0.0 0.0 0.3" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/vox/plane.vox" object="wheel0"/>
+									<vox pos="0 0.3 0.2" file="MOD/planes/su25/desert/vox/plane.vox" object="leg_nose">
+										<joint pos="0.05 1.6 -0.5" rot="0 -90 -90" type="hinge" size="0.2" limits="0 90"/>
+									</vox>
+								</body>
+								<body tags="landing=2" pos="-1.1 -1.1 0.4" dynamic="true">
+									<vox tags="wheel" pos="-0.65 0.0 0.25" rot="0.0 0.0 0.0" file="MOD/planes/su25/desert/vox/plane.vox" object="wheel1"/>
+									<vox pos="-0.1 0.4 -0.2" file="MOD/planes/su25/desert/vox/plane.vox" object="leg_l">
+										<joint pos="0.1366 1.1375 0.3155" rot="53.94 135.56 -32.22" type="hinge" size="0.2" limits="0 135"/>
+									</vox>
+								</body>
+							</group>
+							<group name="landing" pos="0 0 0.1">
+								<group pos="0.3 0.1 -3.5">
+									<body tags="landing=1" pos="-0.3 -0.1 -0.1" dynamic="true">
+										<vox pos="0.0 0.0 0.1" file="MOD/planes/su25/desert/vox/plane.vox" object="landing_cover0">
+											<joint pos="0.3 0.1 0.0" rot="180.0 180.0 0.0" type="hinge" limits="0 90"/>
+										</vox>
+									</body>
+								</group>
+								<group pos="-0.2 0.1 -4.5" rot="0.0 0.0 -90.0">
+									<body tags="landing=4" pos="0.2 -0.1 0.0" dynamic="true">
+										<vox pos="0.0 -0.0 0.0" file="MOD/planes/su25/desert/vox/plane.vox" object="landing_cover1">
+											<joint pos="-0.2 0.1 0.0" rot="0.0 0.0 -90.0" type="hinge" limits="0 90"/>
+										</vox>
+									</body>
+								</group>
+								<group pos="0.5 0.1 -0.2" rot="0.0 0.0 -60">
+									<body tags="landing=3" pos="0.5 -0.1 0.0" dynamic="true">
+										<vox pos="0.4294 -0.0902 0" file="MOD/planes/su25/desert/vox/plane.vox" object="door_r" rot="0 0 60">
+											<joint pos="-0.3 0.9 0" rot="0 0 -60" type="hinge" limits="0 60"/>
+										</vox>
+									</body>
+								</group>
+								<group pos="0.5 0.1 -1.0">
+									<body tags="landing=1" pos="0.55 -0.1 -0.2" dynamic="true">
+										<vox pos="-0.05 -0.0 0.2" file="MOD/planes/su25/desert/vox/plane.vox" object="landing_cover3">
+											<joint pos="-0.5 0.1 -0.15" rot="180.0 0.0 0.0" type="hinge" limits="0 70"/>
+										</vox>
+									</body>
+								</group>
+								<group pos="-0.4 0.1 -1.0">
+									<body tags="landing=1" pos="-0.35 -0.1 -0.2" dynamic="true">
+										<vox pos="-0.15 0.0 0.2" file="MOD/planes/su25/desert/vox/plane.vox" object="landing_cover5">
+											<joint pos="0.5 0.1 -0.15" rot="-180.0 180.0 0.0" type="hinge" limits="0 70"/>
+										</vox>
+									</body>
+								</group>
+								<group pos="-0.4 0.1 -0.2" rot="0.0 0.0 60">
+									<body tags="landing=3" pos="-0.6 -0.1 0.0" dynamic="true">
+										<vox pos="-0.3294 -0.0902 0" file="MOD/planes/su25/desert/vox/plane.vox" object="door_l" rot="0 0 -60">
+											<joint pos="0.3 0.9 0" rot="0 180 -60" type="hinge" limits="0 60"/>
+										</vox>
+									</body>
+								</group>
+							</group>
+							<group name="details" pos="0 0 0.1">
+								<body tags="openable enter open=1.5 auto" pos="0.1 1.35 -4.85" dynamic="true">
+									<vox pos="-0.1 0.05 0.05" file="MOD/planes/su25/desert/vox/plane.vox" object="canopy">
+										<joint pos="0.6 0.05 0" rot="15 -170 0" type="hinge" limits="0 90"/>
+									</vox>
+								</body>
+								<group name="intakes" pos="-1.1 0.5 -2.4">
+									<group pos="-0.5 0.6 -0.5" rot="0.0 5 0.0">
+										<vox pos="0.4 -0.6 0.5" file="MOD/planes/su25/desert/vox/plane.vox" object="intake">
+											<group pos="0.0 0.0 0.5" rot="-10 0.0 0.0">
+												<vox pos="-0.0 -0.0 0.5" file="MOD/planes/su25/desert/vox/plane.vox" object="intake">
+													<group pos="0.3 0.9 0.5" rot="10.0 -5 0.0">
+														<vox pos="-0.3 -0.9 0.5" file="MOD/planes/su25/desert/vox/plane.vox" object="intake">
+															<group pos="0.3 0.9 0.5" rot="6 0.0 0.0">
+																<vox pos="-0.3 -0.9 0.7" file="MOD/planes/su25/desert/vox/plane.vox" object="intake2"/>
+															</group>
+														</vox>
+													</group>
+												</vox>
+											</group>
+										</vox>
+									</group>
+									<group pos="2.8 0.6 -0.5" rot="0.0 -5 0.0">
+										<vox pos="-0.5 -0.6 0.5" file="MOD/planes/su25/desert/vox/plane.vox" object="intake">
+											<group pos="0.0 0.0 0.5" rot="-10.0 0.0 0.0">
+												<vox pos="-0.0 -0.0 0.5" file="MOD/planes/su25/desert/vox/plane.vox" object="intake">
+													<group pos="-0.2 0.9 0.5" rot="10.0 5">
+														<vox pos="0.2 -0.9 0.5" file="MOD/planes/su25/desert/vox/plane.vox" object="intake">
+															<group pos="0.3 0.9 0.5" rot="6 0.0 0.0">
+																<vox pos="-0.3 -0.9 0.7" file="MOD/planes/su25/desert/vox/plane.vox" object="intake2"/>
+															</group>
+														</vox>
+													</group>
+												</vox>
+											</group>
+										</vox>
+									</group>
+								</group>
+							</group>
+							<group name="ground" pos="0 -0.1 0.1" rot="-5 0 0" prop0="tags = ground" prop1="color = 1 0 0">
+								<wheel pos="1.65 -0.6 0.55">
+									<vox tags="invisible" pos="0.15 -0.55 0.05" file="MOD/planes/su25/desert/vox/plane.vox" object="wheel1"/>
+								</wheel>
+								<wheel pos="-0.15 -0.7 -4.9">
+									<vox tags="invisible" pos="0.15 -0.4 -0.0" file="MOD/planes/su25/desert/vox/plane.vox" object="wheel0"/>
+								</wheel>
+								<wheel pos="-2.0 -0.6 0.55">
+									<vox tags="invisible" pos="0.15 -0.55 0.05" file="MOD/planes/su25/desert/vox/plane.vox" object="wheel1"/>
+								</wheel>
+							</group>
+							<group name="player" pos="0 0 0.1">
+								<location name="player" tags="player" pos="0.05 2 -5"/>
+								<location name="exit" tags="exit" pos="-2.15 -0.8 -5.05" rot="0.0 180.0 0.0"/>
+							</group>
+							<group name="engines" pos="0 1.4 1.2" rot="2 0 0">
+								<group name="eng1" pos="-0.9 -0.9 2.35" prop0="tags = engine=1">
+									<vox pos="-0.1 -0.0 -0.7" file="MOD/planes/su25/desert/vox/plane.vox" object="engine">
+										<voxbox pos="-0.05 0.35 1.55" size="2 2 4" brush="MOD/planes/su25/desert/vox/plane.vox" object="engine_brush">
+											<light tags="exhaust=1" pos="0.1 0.1 0.3" scale="0"/>
+										</voxbox>
+									</vox>
+								</group>
+								<group name="eng2" pos="1.05 -0.9 2.35" prop0="tags = engine=2">
+									<vox pos="-0.1 -0.0 -0.7" file="MOD/planes/su25/desert/vox/plane.vox" object="engine">
+										<voxbox pos="-0.05 0.35 1.55" size="2 2 4" brush="MOD/planes/su25/desert/vox/plane.vox" object="engine_brush">
+											<light tags="exhaust=2" pos="0.1 0.1 0.3" scale="0"/>
+										</voxbox>
+									</vox>
+								</group>
+							</group>
+							<group name="cannon" pos="-0.275 0.1 -7.2" prop0="tags = cannon=1">
+								<voxbox pos="0.0 -0.05 0.25" rot="0.0 90.0 0.0" size="7 1 1" brush="MOD/planes/su25/desert/vox/plane.vox" object="cannon_brush">
+									<light pos="2.05 0.05 0.05" rot="0.0 -90.0 0.0" scale="0"/>
+								</voxbox>
+								<voxbox pos="-0.13 -0.05 0.25" rot="0.0 90.0 0.0" size="7 1 1" brush="MOD/planes/su25/desert/vox/plane.vox" object="cannon_brush">
+									<light pos="2.05 0.05 0.05" rot="0.0 -90.0 0.0" scale="0"/>
+								</voxbox>
+							</group>
+							<group name="fuel" pos="0 -0.2 0.1" prop0="tags = fuel" prop1="color = 0.13 0.15 0.03">
+								<vox pos="0.0 0.6 -2.0" file="MOD/planes/su25/desert/vox/plane.vox" object="fuel0"/>
+								<vox pos="0.0 0.8 3.45" file="MOD/planes/su25/desert/vox/plane.vox" object="fuel2"/>
+								<vox pos="0.0 0.5 2.15" file="MOD/planes/su25/desert/vox/plane.vox" object="fuel1"/>
+							</group>
+							<body pos="0 0.95 -5.3" dynamic="true" rot="20 0 0">
+								<vox pos="0 -0.047 0.0171" file="MOD/planes/su25/desert/vox/plane.vox" object="stick" rot="-20 0 0" tags="cockpit" strength="5">
+									<joint tags="cockpit=stick" pos="0.05 0.0329 0.047" rot="-20 -180 0"/>
+								</vox>
+							</body>
+							<group name="cockpit" pos="0 0 0.1">
+								<vox tags="cockpit" pos="0 0.8 -5.8" file="MOD/planes/su25/desert/vox/plane.vox" object="dash" strength="5"/>
+								<vox tags="cockpit" pos="-0.4 0.8 -4.9" file="MOD/planes/su25/desert/vox/plane.vox" object="console_l" strength="5"/>
+								<vox tags="cockpit" pos="0.4 0.8 -4.9" file="MOD/planes/su25/desert/vox/plane.vox" object="console_r" strength="5"/>
+								<vox tags="cockpit seat" pos="0 0.6 -4.6" file="MOD/planes/su25/desert/vox/plane.vox" object="seat" strength="5"/>
+								<vox tags="cockpit" pos="0 1.4 -4.2" file="MOD/planes/su25/desert/vox/plane.vox" object="armour" strength="5"/>
+								<vox tags="cockpit" pos="0.05 1.8 -6.05" file="MOD/planes/su25/desert/vox/plane.vox" object="sight" strength="5" scale="0.5"/>
+							</group>
+						</vox>
+					</body>
+				</vehicle>
+				<group name="lighting" pos="0.1 2.6 1.2">
+					<body tags="light=navigation green" pos="9.088 0.012 0.0" rot="0.0 0.0 -6.0" dynamic="true">
+						<vox pos="0.0 0.1 0.0" file="MOD/misc/colours.vox" object="green_brush">
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 -0.05"/>
+							<joint pos="0.05 0.05 -0.05" size="0.15" rotstrength="100"/>
+						</vox>
+					</body>
+					<body tags="light=navigation red" pos="-9.28719 0.00145 -0.0" rot="0.0 0.0 6.0" dynamic="true">
+						<vox pos="0.0 0.1 0.0" file="MOD/misc/colours.vox" object="red_brush">
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 -0.05"/>
+							<joint pos="0.05 0.05 -0.05" size="0.15" rotstrength="100"/>
+						</vox>
+					</body>
+					<body tags="light=navigation white" pos="-0.1 3.2 6.2" dynamic="true">
+						<vox pos="0.0 0.1 0.0" file="MOD/misc/colours.vox" object="white_brush">
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 -0.05"/>
+							<joint pos="0.05 0.05 -0.05" size="0.15" rotstrength="100"/>
+						</vox>
+					</body>
+				</group>
+			</script>
+		</group>
+	</group>
+</prefab>

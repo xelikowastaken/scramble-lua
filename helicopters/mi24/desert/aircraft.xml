@@ -2,7 +2,7 @@
 	<group name="instance=MOD/helicopters/mi24/aircraft.xml" pos="-20.0 2.4 80.3" rot="0.0 0.0 0.0">
 		<group pos="-0.9 -0.63 2.3" prop0="texture = 16 0.9">
 			<script pos="1.7 2.8 5.6" rot="0.0 -90.0 -2.0" file="MOD/scripts/ava.lua" param0="debug=false" param1="missile1_name=Shturm Missiles" param2="landing_order_index=1, 2, 1, 3" param3="cannon_name=GSh-30-2K" param4="yaw_strength=0.03" param5="landing_order_bool=1, 1, 0, 1" param6="invert_missile_raycast=true" param7="name=mi24" param8="missile0_name=S-8 Missiles" param9="cannon_parameter=0.03" param10="aircraft=helicopter" param11="folder=mi24" param12="missile0_firemode=burst">
-				<vehicle pos="-7.7 0.2 0.9" rot="0.0 90 0.0" sound="MOD/sounds/native-vehicle/quiet" spring="0" damping="0" friction="2">
+				<vehicle tags="wheel_support" pos="-7.7 0.2 0.9" rot="0.0 90 0.0" sound="MOD/sounds/native-vehicle/quiet" spring="0" damping="0" friction="2">
 					<body pos="-0.0 -0.2 -0.80001" dynamic="true">
 						<rig name="driver" tags="driver sort=0" pos="0 -0.9 -3.6" rot="0.0 -90.0 0.0">
 							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
@@ -323,18 +323,18 @@
 									</body>
 								</group>
 								<group name="ground" pos="0.1 -0.3 -0.1" rot="0 0 -2">
-									<wheel pos="2.6 0.41 0.247" rot="0.0 -90.0 0.0">
+									<wheel pos="2.6 0.485 0.247" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 										<vox tags="ground invisible" pos="-0.25 -0.25 -0.05" rot="0.0 -90.0 0.0" file="MOD/helicopters/mi24/desert/vox/wheels.vox" object="frontwheels" color="1.0 0.0 0.0"/>
 									</wheel>
 									<group pos="-2.4 0.17994 -0.00349">
-										<wheel pos="0.0 0.4 2.2" rot="0.0 -90.0 0.0">
+										<wheel pos="0 0.455 2.2" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 											<vox tags="ground invisible" pos="0.0 -0.4 0.05" rot="0.0 90.0 0.0" file="MOD/helicopters/mi24/desert/vox/wheels.vox" object="backwheel" color="1.0 0.0 0.0"/>
 										</wheel>
-										<wheel pos="0.0 0.4 -2.2" rot="0.0 -90.0 0.0">
+										<wheel pos="0 0.455 -2.2" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 											<vox tags="ground invisible" pos="0.0 -0.4 0.05" rot="0.0 90.0 0.0" file="MOD/helicopters/mi24/desert/vox/wheels.vox" object="backwheel" color="1.0 0.0 0.0"/>
 										</wheel>
 									</group>
-									<wheel pos="-0.5 0.4 0.247" rot="0.0 -90.0 0.0">
+									<wheel pos="-0.5 0.485 0.247" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 										<vox tags="ground invisible" pos="-0.25 -0.25 -0.05" rot="0.0 -90.0 0.0" file="MOD/helicopters/mi24/desert/vox/wheels.vox" object="frontwheels" color="1.0 0.0 0.0"/>
 									</wheel>
 								</group>

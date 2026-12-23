@@ -2,7 +2,7 @@
 	<group name="instance=MOD/helicopters/mi8/aircraft.xml" pos="-20.0 2.4 80.3" rot="0.0 0.0 0.0">
 		<group pos="-0.9 2.15 -0.1" rot="4" prop0="texture = 16 0.7">
 			<script pos="0.9 -2.2 4.6" file="MOD/scripts/ava.lua" param0="name=mi8" param1="debug=false">
-				<vehicle pos="0.0 0.75 -4.3" sound="MOD/sounds/native-vehicle/quiet" topspeed="0" acceleration="0">
+				<vehicle tags="wheel_support" pos="0.0 0.75 -4.3" sound="MOD/sounds/native-vehicle/quiet" topspeed="0" acceleration="0">
 					<body pos="0.0 1.6 -0.3" dynamic="true">
 						<rig name="driver" tags="driver sort=0" pos="0.75 -1.15 -4.2" rot="0.0 -90.0 0.0">
 							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
@@ -392,20 +392,20 @@
 							</group>
 							<group name="ground" pos="2.7 -1.0 -2.7" rot="0 0 -4" prop0="tags = ground" prop1="color = 1 0 0">
 								<group pos="-0.0 0.23 2.7">
-									<wheel pos="-0.05 0.4 2.1" rot="0.0 90.0 0.0">
+									<wheel pos="-0.05 0.409 2.1" rot="0.0 90.0 0.0" travel="-0.05 0.05">
 										<vox tags="invisible" pos="0.0 -0.4 -0.0" rot="0.0 90.0 0.0" file="MOD/helicopters/mi8/tundra/vox/heli.vox" object="wheel0" color="1.0 0.0 0.0"/>
 									</wheel>
-									<wheel pos="-0.05 0.4 -2.2" rot="0.0 90.0 0.0">
+									<wheel pos="-0.05 0.409 -2.2" rot="0.0 90.0 0.0" travel="-0.05 0.05">
 										<vox tags="invisible" pos="0.0 -0.4 -0.0" rot="0.0 90.0 0.0" file="MOD/helicopters/mi8/tundra/vox/heli.vox" object="wheel0" color="1.0 0.0 0.0"/>
 									</wheel>
-									<wheel pos="-0.05 0.4 -0.1" rot="0.0 90.0 0.0">
+									<wheel pos="-0.05 0.409 -0.1" rot="0.0 90.0 0.0" travel="-0.05 0.05">
 										<vox tags="invisible" pos="0.0 -0.4 -0.0" rot="0.0 90.0 0.0" file="MOD/helicopters/mi8/tundra/vox/heli.vox" object="wheel0" color="1.0 0.0 0.0"/>
 									</wheel>
-									<wheel pos="2.7 0.4 -0.1" rot="0.0 90.0 0.0">
+									<wheel pos="2.7 0.409 -0.1" rot="0.0 90.0 0.0" travel="-0.05 0.05">
 										<vox tags="invisible" pos="0.0 -0.4 -0.0" rot="0.0 90.0 0.0" file="MOD/helicopters/mi8/tundra/vox/heli.vox" object="wheel0" color="1.0 0.0 0.0"/>
 									</wheel>
 								</group>
-								<wheel pos="5.55 0.5 2.65" rot="0.0 90.0 0.0">
+								<wheel pos="5.55 0.489 2.65" rot="0.0 90.0 0.0" travel="-0.05 0.05">
 									<vox tags="invisible" pos="0.05 -0.25 0.05" rot="0.0 90.0 0.0" file="MOD/helicopters/mi8/tundra/vox/heli.vox" object="wheel1"/>
 								</wheel>
 							</group>

@@ -1,12 +1,12 @@
 #The content of this file has been replaced when making a local copy
 #List spawnable instances here in this format (path is relative to the mod folder):
 #path/to/prefab.xml : Category/Name
-planes/172/spawn.xml : Planes/Cessna 172 Skyhawk
-planes/f16/spawn.xml : Planes/F-16 Fighting Falcon
-planes/f4/spawn.xml : Planes/F-4 Phantom II
-planes/lancaster/spawn.xml : Planes/Avro Lancaster
-planes/su25/spawn.xml : Planes/Su-25 Frogfoot
-planes/su27/spawn.xml : Planes/Su-27 Flanker
+planes/172/original/spawn.xml : Planes/Cessna 172 Skyhawk
+planes/f16/original/spawn.xml : Planes/F-16 Fighting Falcon
+planes/f4/original/spawn.xml : Planes/F-4 Phantom II
+planes/lancaster/original/spawn.xml : Planes/Avro Lancaster
+planes/su25/original/spawn.xml : Planes/Su-25 Frogfoot
+planes/su27/original/spawn.xml : Planes/Su-27 Flanker
 helicopters/206/original/spawn.xml : Helicopters/Bell 206 JetRanger
 helicopters/ah64/original/spawn.xml : Helicopters/AH-64 Apache
 helicopters/ch47/original/spawn.xml : Helicopters/CH-47 Chinook
@@ -59,3 +59,21 @@ helicopters/mi8/tundra/spawn.xml : Helicopters (Tundra)/Mi-8 Hip (Tundra)
 helicopters/uh1/tundra/spawn.xml : Helicopters (Tundra)/UH-1 Huey (Tundra)
 helicopters/uh60/tundra/spawn.xml : Helicopters (Tundra)/UH-60 Black Hawk (Tundra)
 helicopters/v22/tundra/spawn.xml : Helicopters (Tundra)/V-22 Osprey (Tundra)
+planes/f16/forest/spawn.xml : Planes (Forest)/F-16 Fighting Falcon (Forest)
+planes/f4/forest/spawn.xml : Planes (Forest)/F-4 Phantom II (Forest)
+planes/su25/forest/spawn.xml : Planes (Forest)/Su-25 Frogfoot (Forest)
+planes/su27/forest/spawn.xml : Planes (Forest)/Su-27 Flanker (Forest)
+planes/lancaster/forest/spawn.xml : Planes (Forest)/Avro Lancaster (Forest)
+planes/172/forest/spawn.xml : Planes (Forest)/Cessna 172 Skyhawk (Forest)
+planes/f16/desert/spawn.xml : Planes (Desert)/F-16 Fighting Falcon (Desert)
+planes/f4/desert/spawn.xml : Planes (Desert)/F-4 Phantom II (Desert)
+planes/su25/desert/spawn.xml : Planes (Desert)/Su-25 Frogfoot (Desert)
+planes/su27/desert/spawn.xml : Planes (Desert)/Su-27 Flanker (Desert)
+planes/lancaster/desert/spawn.xml : Planes (Desert)/Avro Lancaster (Desert)
+planes/172/desert/spawn.xml : Planes (Desert)/Cessna 172 Skyhawk (Desert)
+planes/f16/tundra/spawn.xml : Planes (Tundra)/F-16 Fighting Falcon (Tundra)
+planes/f4/tundra/spawn.xml : Planes (Tundra)/F-4 Phantom II (Tundra)
+planes/su25/tundra/spawn.xml : Planes (Tundra)/Su-25 Frogfoot (Tundra)
+planes/su27/tundra/spawn.xml : Planes (Tundra)/Su-27 Flanker (Tundra)
+planes/lancaster/tundra/spawn.xml : Planes (Tundra)/Avro Lancaster (Tundra)
+planes/172/tundra/spawn.xml : Planes (Tundra)/Cessna 172 Skyhawk (Tundra)

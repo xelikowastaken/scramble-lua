@@ -239,6 +239,7 @@ function attachment_init()
                     for j=1, #shape_handles do
                         local shape = shape_handles[j]
                         local light = nil
+                        set_collision_filter(shape, 2, 255-2)
         
                         if HasTag(shape, "projectile") then
                             local lights = GetShapeLights(shape)
@@ -288,6 +289,7 @@ function attachment_init()
 
         local d = {
             shapes = shapes,
+            voxels = {},
             joints = {},
             projectiles = {},
             open = false,
@@ -318,6 +320,8 @@ function attachment_init()
         for j=1, #shapes do
             local s = shapes[j]
             local joints = GetShapeJoints(s)
+            set_collision_filter(s, 2, 255-2)
+            d.voxels[j] = GetShapeVoxelCount(s)
             if #joints > 0 then
                 table.insert(d.joints, joints[1])
             end
@@ -655,7 +659,7 @@ function attachment_tick()
 
         for k=1, #shapes do
             local s = shapes[k]
-            if IsShapeBroken(s) then
+            if not IsHandleValid(s) or GetShapeVoxelCount(s) < door.voxels[k] * 0.5 then
                 door.destroyed = true
             end
         end
@@ -1411,6 +1415,22 @@ function apply_turret_orientation()
             end
         end
     end
+end
+
+local function turret_grabbed()
+    for _, player in ipairs(GetAllPlayers()) do
+        local grabbed = GetPlayerGrabBody(player)
+        if grabbed ~= 0 then
+            for _, turret in ipairs(turret_list) do
+                if grabbed == turret.body or grabbed == turret.yaw_body then return true end
+            end
+        end
+    end
+    return false
+end
+
+function hold_parked_turrets()
+    if hasTurret and not turret_grabbed() then apply_turret_orientation() end
 end
 
 function cannon_init()

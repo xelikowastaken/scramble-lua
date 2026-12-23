@@ -1,13 +1,9 @@
 local crash_cleanup_done = false
 local was_inside = false
 local wreck_parts = {}
-local wreck_velocity = nil
-local wreck_time = 0
-local wreck_settle_time = 30
-local wreck_part_health = 0.7
-local wreck_jolt_speed = 5
-local wreck_jolt_range = 40
-local wreck_tear_chance = 0.5
+local wreck_held = {}
+local wreck_check_wait = 0
+local wreck_check_interval = 0.2
 
 local function valid_panel_handle(handle)
     return handle ~= nil and handle ~= 0 and IsHandleValid(handle)
@@ -33,42 +29,38 @@ local function release_panel_joint(panel)
     panel.joint = nil
 end
 
+function hold_joint(joint)
+    SetJointMotor(joint, 0)
+end
+
 function add_wreck_part(shapes, joint)
     if not valid_panel_handle(joint) then return end
     for _, shape in ipairs(shapes) do panel_shape_ruined(shape) end
-    SetJointMotor(joint, 0, 0)
+    hold_joint(joint)
+    wreck_held[joint] = true
     wreck_parts[#wreck_parts + 1] = {shapes = shapes, joint = joint}
+end
+
+function is_wreck_joint(joint)
+    return wreck_held[joint] == true
 end
 
 local function wreck_part_torn(part)
     for _, shape in ipairs(part.shapes) do
-        if panel_shape_ruined(shape) or GetShapeVoxelCount(shape) < initial_panel_voxels[shape] * wreck_part_health then
-            return true
-        end
+        if panel_shape_ruined(shape) then return true end
     end
     return false
 end
 
-local function wreck_jolt()
-    if not valid_panel_handle(aircraft.body) or not IsBodyDynamic(aircraft.body) then
-        wreck_velocity = nil
-        return 0
-    end
-    local velocity = GetBodyVelocity(aircraft.body)
-    local jolt = wreck_velocity and VecLength(VecSub(velocity, wreck_velocity)) or 0
-    wreck_velocity = velocity
-    return jolt
-end
-
-local function wreck_parts_tick(jolt)
-    if #wreck_parts == 0 or wreck_time >= wreck_settle_time then return end
-    wreck_time = wreck_time + delta
-    local chance = clamp((jolt - wreck_jolt_speed) / wreck_jolt_range, 0, wreck_tear_chance)
+local function wreck_parts_tick()
+    wreck_check_wait = wreck_check_wait - delta
+    if #wreck_parts == 0 or wreck_check_wait > 0 then return end
+    wreck_check_wait = wreck_check_interval
     for i = #wreck_parts, 1, -1 do
         local part = wreck_parts[i]
         if not valid_panel_handle(part.joint) or IsJointBroken(part.joint) then
             table.remove(wreck_parts, i)
-        elseif wreck_part_torn(part) or math.random() < chance then
+        elseif wreck_part_torn(part) then
             release_panel_joint(part)
             table.remove(wreck_parts, i)
         end
@@ -78,8 +70,8 @@ end
 function interact_init()
     was_inside = false
     wreck_parts = {}
-    wreck_velocity = nil
-    wreck_time = 0
+    wreck_held = {}
+    wreck_check_wait = 0
     findPanels = FindBodies("panel")
     openableFound = FindBodies("openable")
 
@@ -332,7 +324,6 @@ function panelsFUNC()
 end
 
 function interact_tick()
-    local jolt = wreck_jolt()
     if not aircraft.crashed then
         panelsFUNC()
         openingFUNC()
@@ -369,5 +360,5 @@ function interact_tick()
         end
     end
 
-    if aircraft.crashed then wreck_parts_tick(jolt) end
+    if aircraft.crashed then wreck_parts_tick() end
 end

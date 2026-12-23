@@ -1,0 +1,21 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/planes/su25/tundra/prefabs/pylon.xml" pos="-0.1 -0.5 0.0" rot="0.0 0.0 0.0">
+		<vox pos="-0.0 0.1 -0.0" file="MOD/planes/su25/tundra/vox/plane.vox" object="pylon">
+			<group pos="-0.1 0.3 -0.7" rot="-18.4 0.0 0.0">
+				<voxbox pos="0.2 -0.1 0.0" rot="0.0 180.0 0.0" size="1 1 6" brush="MOD/planes/su25/tundra/vox/plane.vox" object="under_brush">
+					<voxbox pos="0.0 0.0 0.532" size="1 1 1" brush="MOD/planes/su25/tundra/vox/plane.vox" object="under_brush"/>
+				</voxbox>
+			</group>
+			<group pos="-0.1 0.2 1.3" rot="-23.2 0.0 0.0">
+				<voxbox pos="0.2 0.0 0.0" rot="0.0 180.0 0.0" size="1 1 7" brush="MOD/planes/su25/tundra/vox/plane.vox" object="under_brush">
+					<voxbox pos="0.0 0.0 0.661" size="1 1 1" brush="MOD/planes/su25/tundra/vox/plane.vox" object="under_brush"/>
+					<voxbox pos="-0.0 0.05 0.211" size="1 1 1" brush="MOD/planes/su25/tundra/vox/plane.vox" object="under_brush"/>
+					<voxbox pos="-0.0 0.05 0.461" size="1 1 1" brush="MOD/planes/su25/tundra/vox/plane.vox" object="under_brush"/>
+				</voxbox>
+			</group>
+			<vox pos="0.0 -0.1 -0.3" file="MOD/planes/su25/tundra/vox/plane.vox" object="pylon1">
+				<light pos="0.05 0.1 -0.05" rot="0.0 90.0 0.0" scale="0"/>
+			</vox>
+		</vox>
+	</group>
+</prefab>

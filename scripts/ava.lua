@@ -40,6 +40,18 @@ local idle_awake_until = 0
 local idle_next_tick = 0
 local idle_vehicle_health
 
+local parked_quiet
+local parked_quiet_reach = 0.5
+local parked_check_interval = 0.25
+local parked_sample
+local parked_wait = 0
+local parked_attempts = 0
+local parked_settle_time = 1
+local parked_hull_slack = 0.3
+local parked_hull_slack_max = 1
+local parked_part_attempts = 8
+local parked_part_slack = 0.05
+
 local crash_glide_authority = 0.6
 local crash_glide_steer = 5
 local crash_glide_max_time = 20
@@ -124,6 +136,8 @@ function server.handleCommand(cmd)
     initialised = true
     idle_awake_until = GetTime() + idle_wake_time
     idle_vehicle_health = nil
+    leave_parked_quiet()
+    restore_instrument_glow()
     crash_controls_released = aircraft.crashed == true
     if aircraft.hull_exploded == nil then
         aircraft.hull_exploded = aircraft.crashed and (aircraft.critical_damage or aircraft.health < 0.6)
@@ -156,7 +170,7 @@ local function release_crash_controls()
     if hasRamp then ramp_tick() end
 
     for _, joint in ipairs(FindJoints()) do
-        if IsHandleValid(joint) and not IsJointBroken(joint) then
+        if IsHandleValid(joint) and not IsJointBroken(joint) and not is_wreck_joint(joint) then
             local joint_type = GetJointType(joint)
             if joint_type == "hinge" or joint_type == "prismatic" then
                 SetJointMotor(joint, 0, 0)
@@ -198,6 +212,105 @@ local function skip_idle_tick()
     return true
 end
 
+local function parked_undisturbed()
+    if pilot or aircraft.crashed or aircraft.startup or auto_pilot_mode or aircraft.hover or player_aboard() then return false end
+    if aircraft.engines.working > 0 or has_pending_interactions() or weapons_busy() or #active_flares > 0 then return false end
+    return not hook_active and not HasTag(aircraft.vehicle, "spawning") and not HasTag(aircraft.vehicle, "weapon")
+end
+
+local function parked_pose()
+    local hull = GetBodyTransform(aircraft.body)
+    local pose = {hull = hull.pos, parts = {}}
+    for _, body in ipairs(GetJointedBodies(aircraft.body)) do
+        if body ~= aircraft.body and IsHandleValid(body) and IsBodyDynamic(body)
+            and not HasTag(body, "turret") and not HasTag(body, "turret_yaw") then
+            local transform = GetBodyTransform(body)
+            local center = GetBodyCenterOfMass(body)
+            pose.parts[body] = {
+                TransformToLocalPoint(hull, TransformToParentPoint(transform, VecAdd(center, Vec(1, 0, 0)))),
+                TransformToLocalPoint(hull, TransformToParentPoint(transform, VecAdd(center, Vec(0, 0, 1)))),
+            }
+        end
+    end
+    return pose
+end
+
+local function parked_calm(before, now, attempts)
+    local hull_slack = math.min(parked_hull_slack + 0.1 * attempts, parked_hull_slack_max)
+    if VecLength(VecSub(now.hull, before.hull)) > hull_slack then return false end
+    if attempts >= parked_part_attempts then return true end
+    local slack = math.min(parked_part_slack * (1 + attempts), parked_hull_slack)
+    for body, points in pairs(now.parts) do
+        local old = before.parts[body]
+        if not old then return false end
+        for index, point in ipairs(points) do
+            if VecLength(VecSub(point, old[index])) > slack then return false end
+        end
+    end
+    return true
+end
+
+local function leave_parked_quiet()
+    parked_quiet = nil
+    parked_sample = nil
+end
+
+local function parked_mass()
+    local mass = 0
+    for _, body in ipairs(GetJointedBodies(aircraft.body)) do
+        if IsHandleValid(body) then mass = mass + GetBodyMass(body) end
+    end
+    return mass
+end
+
+local function parked_quiet_tick(dt)
+    if not parked_undisturbed() then
+        leave_parked_quiet()
+        return false
+    end
+
+    local body = aircraft.body
+    local active = IsBodyActive(body)
+    if parked_quiet then
+        local moved = VecLength(VecSub(GetBodyTransform(body).pos, parked_quiet.position)) > parked_quiet_reach
+        local woken = active and not parked_quiet.active
+        local damaged = GetVehicleHealth(aircraft.vehicle) ~= parked_quiet.health
+        parked_quiet.wait = parked_quiet.wait + dt
+        if parked_quiet.wait >= parked_check_interval then
+            parked_quiet.wait = 0
+            damaged = damaged or math.abs(parked_mass() - parked_quiet.mass) > 0.01
+        end
+        if moved or woken or damaged then
+            leave_parked_quiet()
+            return false
+        end
+        parked_quiet.active = active
+        if active then DriveVehicle(aircraft.vehicle, 0, 0, true) end
+        return true
+    end
+
+    DriveVehicle(aircraft.vehicle, 0, 0, true)
+    if not parked_sample then
+        parked_sample = parked_pose()
+        parked_wait = 0
+        parked_attempts = 0
+        return false
+    end
+    parked_wait = parked_wait + dt
+    if parked_wait < parked_settle_time then return false end
+
+    local pose = parked_pose()
+    if parked_attempts > 1 and parked_calm(parked_sample, pose, parked_attempts) then
+        parked_quiet = {position = pose.hull, health = GetVehicleHealth(aircraft.vehicle), active = active,
+            mass = parked_mass(), wait = 0}
+        return true
+    end
+    parked_sample = pose
+    parked_wait = 0
+    parked_attempts = parked_attempts + 1
+    return false
+end
+
 local function crash_glide_active()
     local glide = aircraft.crash_glide
     if not glide or glide.done then return false end
@@ -237,6 +350,7 @@ function server.tick(dt)
     if aircraft.crashed and aircraft.transform then start_aircraft_debris_cleanup(aircraft.transform.pos) end
     update_aircraft_debris_cleanup(dt)
     update_interior_details(dt)
+    update_instrument_glow()
     if not IsHandleValid(aircraft.vehicle) or not IsHandleValid(aircraft.body) then
         if not aircraft.crashed and aircraft.transform then start_aircraft_wreck_wake(aircraft.transform.pos) end
         aircraft.crashed = true
@@ -256,6 +370,7 @@ function server.tick(dt)
 
     delta = dt
     update_flight_controls()
+    if not aircraft.crashed and parked_quiet_tick(dt) then return end
     if not aircraft.crashed and skip_idle_tick() then return end
     if not aircraft.wreck_detached then impact_tick(dt) end
     update_variables()
@@ -333,11 +448,19 @@ function server.update()
         return
     end
 
-    if not aircraft.inside and not aircraft.startup and aircraft.engines.working <= 0 then return end
+    if not aircraft.inside and not aircraft.startup and aircraft.engines.working <= 0 then
+        if IsBodyActive(aircraft.body) then
+            cockpit_update()
+            hold_parked_turrets()
+            hold_parking_spot()
+        end
+        return
+    end
 
     helicopter_hover_update()
     SetBodyAngularVelocity(aircraft.body, aircraft.angular)
     SetBodyVelocity(aircraft.body, aircraft.velocity)
+    hold_parking_spot()
     if hasHook then hook_update() end
     cockpit_update()
     if hasTurret then apply_turret_orientation() end
@@ -442,7 +565,7 @@ function client.tick(dt)
     client_active = local_pilot and shared.pilot == GetLocalPlayer() and shared.flight ~= nil
     if client_active then
         draw_hook_target()
-        helicopter_hud_tick()
+        aircraft_hud_tick()
         controls_ui_tick()
     end
     target_lock_sound_tick(dt, client_active)
@@ -504,16 +627,16 @@ function client.draw()
     end
 
     if hasWeapons then
-        if helicopter_hud_enabled() then
-            helicopter_weapon_ui()
+        if aircraft_hud_enabled() then
+            aircraft_weapon_ui()
         else
             weapons_ui()
         end
-        if helicopter_hud_visible() then
-            helicopter_hud_ui()
-        else
-            weapon_reticle_ui()
-        end
+    end
+    if aircraft_hud_visible() then
+        aircraft_hud_ui()
+    elseif hasWeapons then
+        weapon_reticle_ui()
     end
     UiPop()
 end

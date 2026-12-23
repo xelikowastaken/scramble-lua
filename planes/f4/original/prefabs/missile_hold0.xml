@@ -1,0 +1,23 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/planes/f4/original/prefabs/missile_hold0.xml" pos="0.0 -0.1 -5.5" rot="0.0 0.0 0.0">
+		<group pos="0.0 0.0 0.0" prop0="tags = pylon=2 pylon=3">
+			<vox pos="-0.0 0.1 0.0" file="MOD/planes/f4/original/vox/plane.vox" object="missile_hold">
+				<voxbox pos="1.6 0.1 -0.1" rot="180.0 180.0 27" size="3 1 2" brush="MOD/planes/f4/original/vox/plane.vox" object="underside_colour">
+					<voxbox pos="0.3 0.0 0.0" rot="0.0 0.0 10.0" size="3 1 2" brush="MOD/planes/f4/original/vox/plane.vox" object="underside_colour">
+						<voxbox pos="0.3 0.0 0.0" rot="0.0 0.0 5.0" size="3 1 2" brush="MOD/planes/f4/original/vox/plane.vox" object="underside_colour"/>
+						<voxbox pos="0.2 0.05 0.0" rot="0.0 0.0 5.0" size="1 1 2" brush="MOD/planes/f4/original/vox/plane.vox" object="underside_colour"/>
+					</voxbox>
+					<voxbox pos="0.2 0.05 0.0" rot="0.0 0.0 5.0" size="1 1 2" brush="MOD/planes/f4/original/vox/plane.vox" object="underside_colour"/>
+				</voxbox>
+				<group pos="0.3 0.0 0.0">
+					<voxbox pos="-0.1 -0.05 -0.35" rot="0" size="1 1 7" brush="MOD/planes/f4/original/vox/plane.vox" object="underside_colour"/>
+					<voxbox pos="-0.8 -0.05 -0.35" rot="0" size="1 1 7" brush="MOD/planes/f4/original/vox/plane.vox" object="underside_colour"/>
+				</group>
+				<group pos="0.1 -0.1 0.0">
+					<light tags="pylon=2" pos="0.0 0.1 -0.45" scale="0"/>
+					<light tags="pylon=3" pos="0.0 0.1 0.45" scale="0"/>
+				</group>
+			</vox>
+		</group>
+	</group>
+</prefab>

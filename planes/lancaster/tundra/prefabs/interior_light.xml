@@ -1,0 +1,11 @@
+<prefab version="1.5.3">
+	<group name="instance=MOD/planes/lancaster/tundra/prefabs/interior_light.xml" pos="-5.1 0.1 0.0" rot="0.0 0.0 0.0">
+		<body tags="light=interior" pos="0.15 -0.05 0.0" rot="0.0 0.0 0.0" dynamic="true">
+			<voxbox pos="-0.15 0.1 -0.1" size="1 1 1" brush="MOD/planes/lancaster/tundra/vox/plane.vox" object="light_vox" color="1.0 0.84 0.45">
+				<joint pos="0.05 0.1 0.05" type="hinge" size="0.1" rotstrength="1000"/>
+				<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.1 0.05" rot="90.0 0.0 0.0" type="cone" color="1.0 0.84 0.45" scale="1" angle="179"/>
+				<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 0.05" color="1.0 0.84 0.45"/>
+			</voxbox>
+		</body>
+	</group>
+</prefab>

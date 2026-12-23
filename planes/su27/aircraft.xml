@@ -4,19 +4,52 @@
 			<script pos="0.0 0.2 0.0" file="MOD/scripts/ava.lua" param0="name=su27" param1="debug=false">
 				<vehicle pos="0.1 3.4 -0.6" sound="MOD/sounds/native-vehicle/quiet">
 					<body pos="-0.0 -1.35 1.45" dynamic="true">
-						<vox pos="-0.05 -1.15 4.95" density="50" strength="10" file="MOD/planes/su27/vox/plane.vox" object="sec0">
-							<group name="front" pos="0.0 2.9 -8.5" rot="-4">
-								<vox pos="0.0 -1.9 -5.7" density="50" strength="10" file="MOD/planes/su27/vox/plane.vox" object="sec1">
-									<location name="player" tags="player" pos="0.05 2.3 1.25"/>
-									<group pos="0.4 0.1 3.2" rot="0.0 0.0 90.0">
+						<vox pos="-0.05 -1.15 5.05" density="50" strength="10" file="MOD/planes/su27/vox/plane.vox" object="hull">
+							<group name="front" pos="0 2.9 -8.6" rot="-4 0 0">
+								<vox pos="0 -2.0475 -6.5588" density="50" strength="10" file="MOD/planes/su27/vox/plane.vox" object="nose" rot="4 0 0">
+									<vox tags="interior=5060_5120_4180_5070_5100_4210_5060_5120_4210_5070_5100_4180_5070_5110_4190_5070_5110_4200_5060_5120_4190_5060_5120_4200" pos="0.6 1.75 1.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_0"/>
+									<vox tags="interior=5060_5120_4180_5070_5100_4150_5070_5100_4180_5060_5120_4160_5070_5110_4170_5060_5110_4150_5060_5120_4170_5070_5110_4180" pos="0.6 1.75 1.6" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_1"/>
+									<vox tags="interior=4940_5120_4180_4930_5100_4210_4940_5120_4210_4930_5100_4180_4930_5110_4190_4930_5110_4200_4940_5120_4190_4940_5120_4200" pos="-0.5 1.75 1.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_2"/>
+									<vox tags="interior=4940_5120_4180_4960_5100_4140_4930_5100_4150_4930_5100_4180_4940_5120_4160_4930_5110_4170_4940_5110_4150_4940_5120_4170" pos="-0.5 1.75 1.6" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_3"/>
+									<vox tags="interior=5070_5100_4180_5040_5090_4220_5040_5080_4180_5070_5090_4210_5060_5080_4190_5040_5080_4200_5060_5080_4210_5070_5090_4190" pos="0.55 1.6 1.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_4"/>
+									<vox tags="interior=5060_5120_4220_5070_5100_4250_5070_5100_4220_5060_5120_4250_5070_5110_4230_5060_5120_4230_5070_5110_4220_5070_5100_4230" pos="0.6 1.75 2.3" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_5"/>
+									<vox tags="interior=5070_5100_4180_5040_5080_4150_5070_5090_4150_5040_5080_4180_5060_5080_4170_5060_5080_4150_5050_5080_4160_5070_5090_4170" pos="0.55 1.6 1.6" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_6"/>
+									<vox tags="interior=5050_5120_4130_5070_5100_4110_5070_5100_4140_5050_5120_4110_5060_5110_4120_5060_5110_4140_5050_5120_4120_5060_5110_4130" pos="0.55 1.75 1.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_7"/>
+									<vox tags="interior=4930_5100_4180_4960_5080_4210_4960_5090_4180_4930_5090_4210_4940_5080_4190_4940_5080_4210_4960_5080_4190_4950_5080_4200" pos="-0.5 1.6 1.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_8"/>
+									<vox tags="interior=4940_5120_4220_4930_5100_4250_4930_5100_4220_4940_5120_4250_4930_5110_4230_4940_5120_4230_4930_5110_4220_4930_5100_4230" pos="-0.5 1.75 2.3" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_9"/>
+									<vox tags="interior=4930_5100_4180_4960_5100_4140_4960_5090_4180_4930_5090_4150_4940_5080_4170_4960_5090_4160_4940_5080_4150_4950_5090_4150" pos="-0.45 1.6 1.6" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_10"/>
+									<vox tags="interior=4950_5120_4130_4930_5100_4110_4930_5100_4140_4960_5100_4140_4950_5120_4110_4940_5110_4120_4940_5110_4140_4960_5120_4140" pos="-0.45 1.75 1.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_11"/>
+									<vox tags="interior=5050_5120_4110_5030_5100_4090_5070_5100_4100_5030_5130_4090_5050_5110_4090_5050_5130_4100_5060_5110_4100_5040_5120_4090" pos="0.5 1.75 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_12"/>
+									<vox tags="interior=5070_5100_4220_5040_5090_4250_5070_5090_4250_5040_5090_4220_5060_5080_4230_5060_5080_4250_5070_5090_4230_5050_5090_4230" pos="0.55 1.6 2.3" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_13"/>
+									<vox tags="interior=4950_5120_4110_4940_5100_4090_4960_5130_4090_4930_5100_4110_4960_5110_4090_4940_5110_4100_4950_5130_4100_4940_5110_4110" pos="-0.45 1.75 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_14"/>
+									<vox tags="interior=5070_5100_4140_5040_5080_4110_5070_5090_4110_5040_5080_4140_5060_5080_4130_5060_5080_4110_5050_5080_4120_5070_5090_4130" pos="0.55 1.6 1.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_15"/>
+									<vox tags="interior=5060_5120_4260_5060_5080_4280_5050_5120_4300_5070_5110_4280_5070_5090_4260_5060_5100_4290_5060_5100_4270_5060_5080_4260" pos="0.6 1.6 2.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_16"/>
+									<vox tags="interior=4930_5100_4220_4960_5080_4250_4930_5090_4250_4960_5080_4220_4940_5080_4230_4940_5080_4250_4930_5090_4230_4950_5080_4240" pos="-0.5 1.6 2.3" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_17"/>
+									<vox tags="interior=4930_5100_4140_4960_5080_4110_4930_5090_4110_4960_5100_4140_4940_5080_4130_4940_5080_4110_4950_5080_4120_4950_5090_4140" pos="-0.45 1.6 1.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_18"/>
+									<vox tags="interior=4940_5120_4260_4940_5080_4280_4950_5120_4300_4930_5110_4280_4930_5090_4260_4940_5100_4290_4940_5100_4270_4940_5080_4260" pos="-0.5 1.6 2.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_19"/>
+									<vox tags="interior=5070_5100_4250_5040_5090_4290_5040_5090_4250_5060_5090_4270_5030_5090_4270_5060_5080_4250_5060_5100_4290_5050_5080_4280" pos="0.55 1.6 2.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_20"/>
+									<vox tags="interior=5070_5100_4110_5030_5070_4090_5040_5100_4090_5050_5080_4110_5060_5090_4090_5070_5090_4100_5030_5090_4090_5040_5080_4100" pos="0.5 1.4 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_21"/>
+									<vox tags="interior=4930_5100_4250_4960_5090_4290_4970_5090_4250_4940_5080_4260_4960_5080_4270_4940_5100_4290_4940_5080_4280_4940_5090_4270" pos="-0.45 1.6 2.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_22"/>
+									<vox tags="interior=4930_5100_4110_4960_5080_4100_4940_5090_4090_4960_5100_4090_4940_5080_4110_4930_5090_4100_4940_5100_4090_4950_5090_4090" pos="-0.5 1.6 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_23"/>
+									<vox tags="interior=4960_5120_4090_4990_5100_4100_4990_5140_4090_4970_5100_4090_4980_5120_4090_4970_5140_4090_4990_5110_4090_4960_5110_4090" pos="-0.2 1.75 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_24"/>
+									<vox tags="interior=5010_5040_4100_5040_5060_4100_5000_5060_4100_5030_5030_4100_5020_5060_4090_5000_5030_4110_5030_5050_4090_5020_5040_4090" pos="0.2 1.1 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_25"/>
+									<vox tags="interior=5010_5070_4100_5030_5100_4090_5000_5100_4100_5030_5070_4090_5020_5080_4090_5010_5090_4100_5000_5080_4100_5030_5090_4090" pos="0.15 1.4 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_26"/>
+									<vox tags="interior=5010_5100_4100_5030_5140_4090_5000_5130_4090_5030_5110_4090_5000_5110_4090_5020_5120_4090_5010_5140_4090_5020_5100_4090" pos="0.2 1.75 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_27"/>
+									<vox tags="interior=4960_5100_4090_4990_5070_4100_4960_5070_4100_4990_5100_4100_4970_5080_4090_4960_5080_4110_4980_5100_4090_4980_5070_4090" pos="-0.2 1.4 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_28"/>
+									<vox tags="interior=4960_5060_4100_4990_5030_4110_4990_5060_4100_4970_5040_4090_4980_5030_4100_4980_5050_4090_4970_5060_4090_4960_5040_4100" pos="-0.15 1.1 1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_29"/>
+									<vox tags="interior=4960_5080_4240_4990_5070_4220_4990_5080_4250_4970_5080_4220_4980_5070_4240_4970_5090_4250_4960_5080_4230_4980_5070_4230" pos="-0.2 1.5 2.3" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_30"/>
+									<vox tags="interior=4960_5080_4210_4990_5080_4190_4960_5090_4180_4990_5070_4210_4970_5080_4200_4980_5070_4190_4960_5080_4190_4990_5070_4200" pos="-0.2 1.5 1.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_31"/>
+									<vox tags="interior=5000_5070_4200_5030_5080_4210_5020_5070_4190_5010_5070_4210_5010_5080_4190_5030_5080_4200_5000_5080_4190_5010_5070_4200" pos="0.15 1.5 1.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_32"/>
+									<vox tags="interior=5000_5070_4220_5030_5080_4240_5000_5080_4250_5030_5080_4220_5020_5070_4230_5010_5070_4240_5020_5080_4250_5010_5070_4220" pos="0.15 1.5 2.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/su27/vox/interior.vox" object="interior_33"/>
+									<location name="player" tags="player" pos="0.05 2.6 1.8" rot="-4 0 0"/>
+									<group pos="0.4 0.53 4.0316" rot="-90 90 86">
 										<body tags="landing=2" pos="-0.4 -0.1 -0.3" dynamic="true">
 											<vox pos="-0.0 0.0 -0.3" file="MOD/planes/su27/vox/plane.vox" object="landing_cover0">
 												<joint pos="0.4 0.1 0.1" rot="0.0 -180.0 0.0" type="hinge" limits="0 90"/>
 											</vox>
 										</body>
 									</group>
-									<vox pos="0.05 1.8 -0.9" file="MOD/planes/su27/vox/plane.vox" object="radar"/>
-									<group pos="0.2 0.0 4.9">
+									<group pos="0.2 0.5489 5.7345" rot="-4 0 0">
 										<vox pos="-0.05 -0.0 -0.0" file="MOD/planes/su27/vox/plane.vox" object="thing"/>
 										<vox pos="-0.35 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="thing"/>
 										<group pos="-0.2 0.15 0.55" rot="-30.0 0.0 0.0">
@@ -38,352 +71,99 @@
 											</body>
 										</group>
 									</group>
+									<group pos="1.4 1.1341 4.5186" prop0="tags = cannon=1" rot="-2 0 0">
+										<vox pos="0.1 -0.0334 -0.0198" file="MOD/planes/su27/vox/plane.vox" object="gun" rot="2 0 0">
+											<light pos="-0.05 0.0818 -0.3333" scale="0" rot="-2 0 0"/>
+										</vox>
+									</group>
 								</vox>
 								<body tags="openable enter open=1.5 auto" pos="0.0 -0.1 -3.9" dynamic="true">
-									<vox pos="0.0 -0.1 -0.0" rot="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="canopy">
-										<joint pos="0.05 0.4 1.4" rot="0.0 90.0 0.0" type="hinge" size="0.3" limits="0 45"/>
+									<vox pos="0 -0.2265 -0.0324" rot="4 0 0" file="MOD/planes/su27/vox/plane.vox" object="canopy">
+										<joint pos="0.05 0.6251 1.3922" rot="0 90 -4" type="hinge" size="0.3" limits="0 45"/>
 									</vox>
 								</body>
-								<group name="cockpit" pos="0.1 -1.4 -4.3" prop0="tags = cockpit">
-									<group pos="0.0 0.9 -1.1">
-										<group pos="-0.1 0.6 0.1" rot="-10 0 0.0">
-											<voxbox pos="0.3 -0.1 0.0" rot="-90.0 90.0 0.0" size="13 5 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-											<group pos="-0.2 0.0 -0.6" rot="0.0 0.0 40.0">
-												<voxbox pos="0.0 -0.1 0.6" rot="-90.0 90.0 0.0" size="10 3 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-													<group pos="0.4 0.2 0.1" rot="-50.0 0.0 0.0">
-														<voxbox pos="-0.4 0.05 -0.0" size="8 2 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-															<voxbox pos="-0.0 0.1 0.05" size="1 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-														</voxbox>
-													</group>
-												</voxbox>
-											</group>
-											<group pos="0.0 -1.2 -0.2">
-												<group pos="0.0 0.35 0.0">
-													<voxbox pos="-0.53 0.0 0.0" size="2 2 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit0_brush"/>
-													<voxbox pos="0.15 0.0 0.1" rot="0.0 -180.0 0.0" size="2 2 3" brush="MOD/planes/su27/vox/plane.vox" object="cockpit0_brush">
-														<voxbox pos="0.0 -0.1 0.05" size="2 1 3" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-													</voxbox>
-													<voxbox pos="0.15 -0.3 0.1" rot="0.0 -180.0 0.0" size="2 2 5" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-														<group pos="0.1 0.2 -0.0" rot="-10.0 0.0 0.0">
-															<voxbox pos="0.1 -0.2 0.0" rot="0.0 -180.0 0.0" size="2 2 2" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-														</group>
-													</voxbox>
-													<voxbox pos="0.43 0.0 0.0" size="2 2 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit0_brush"/>
-												</group>
-												<voxbox pos="-0.7 0.55 0.0" size="15 2 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit0_brush">
-													<voxbox pos="0.3 0.0 0.0" rot="0.0 90.0 0.0" size="3 1 9" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-												</voxbox>
-												<voxbox pos="-0.4 0.8 0.0" size="9 2 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit0_brush">
-													<voxbox pos="0.1 0.2 0.0" size="7 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit0_brush"/>
-												</voxbox>
-												<voxbox pos="-0.6 0.75 0.00001" size="13 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit0_brush"/>
-											</group>
-											<group pos="0.3 0.0 -0.4" rot="0.0 -180.0 40.0">
-												<voxbox pos="0.0 -0.1 0.6" rot="-90.0 90.0 0.0" size="10 3 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-													<group pos="0.4 0.2 0.1" rot="-50.0 0.0 0.0">
-														<voxbox pos="-0.2 0.05 0.0" size="8 2 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-															<voxbox pos="0.7 0.1 0.05" size="1 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-														</voxbox>
-													</group>
-												</voxbox>
-											</group>
-										</group>
-										<group pos="-0.6 0.05 -0.0" rot="5 0.0 0.0">
-											<group pos="-0.2 0.0 0.05" rot="0.0 0.0 -20.0">
-												<voxbox pos="-0.0 -0.1 -0.1" rot="0.0 0.0 0.0" size="4 1 15" brush="MOD/planes/su27/vox/plane.vox" object="cockpit0_brush"/>
-												<group pos="0.4 0.0 -0.00001" rot="0.0 0.0 -70.0">
-													<voxbox pos="-0.0 -0.1 -0.1" rot="0.0 0.0 0.0" size="4 1 15" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-														<voxbox pos="0.0 -0.0 -0.2" rot="0.0 0.0 0.0" size="5 1 2" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-													</voxbox>
-												</group>
-											</group>
-											<group pos="1.3 0.0 0.95" rot="0.0 180.0 -20.0">
-												<voxbox pos="-0.0 -0.1 -0.5" rot="0.0 0.0 0.0" size="4 1 15" brush="MOD/planes/su27/vox/plane.vox" object="cockpit0_brush"/>
-												<group pos="0.4 0.0 -0.00001" rot="0.0 0.0 -70.0">
-													<voxbox pos="0.0 -0.1 -0.5" rot="0.0 0.0 0.0" size="4 1 15" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-														<voxbox pos="0.0 0.0 1.5" rot="0.0 0.0 0.0" size="5 1 2" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-													</voxbox>
-												</group>
-											</group>
-										</group>
-									</group>
-									<voxbox pos="-0.5 0.3 0.3" rot="0.0 90.0 0.0" size="17 1 9" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-										<voxbox pos="1.65 0.0 0.05" rot="0.0 0.0 90.0" size="5 1 8" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-									</voxbox>
-									<group name="seat" pos="-0.1 0.4 0.05">
-										<voxbox pos="-0.3 0.0 0.2" rot="0.0 90.0 0.0" size="7 4 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-										<voxbox pos="0.3 0.0 0.2" rot="0.0 90.0 0.0" size="7 4 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-										<voxbox pos="-0.3 0.2 0.2" rot="0.0 90.0 0.0" size="6 1 7" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-											<group pos="0.1 0.1 0.4" rot="0.0 0.0 15">
-												<voxbox pos="0.0 0.0 -0.4" rot="0.0 0.0 90.0" size="9 1 7" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-													<voxbox pos="0.05 -0.1 0.0" size="8 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-														<group pos="0.7 0.0 0.1" rot="0 0 6">
-															<voxbox pos="-0.0 0.1 -0.1" rot="180.0 180.0 0.0" size="7 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-														</group>
-													</voxbox>
-													<voxbox pos="0.05 -0.1 0.6" size="8 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-														<group pos="0.7 0.0 0.1" rot="0 0 6">
-															<voxbox pos="-0.0 0.1 -0.1" rot="180.0 180.0 0.0" size="7 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-														</group>
-													</voxbox>
-													<group pos="1.0 -0.15 0.4">
-														<voxbox pos="0.05 0.0 -0.3" size="1 3 5" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-															<voxbox pos="0.05 0.0 -0.0" rot="0.0 -90.0 0.0" size="1 3 3" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-															<voxbox pos="0.05 0.0 0.4" rot="0.0 -90.0 0.0" size="1 3 3" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-															<voxbox pos="-0.25 0.05 0.1" size="3 1 3" brush="MOD/planes/su27/vox/plane.vox" object="cockpit2_brush"/>
-														</voxbox>
-														<voxbox pos="-0.2 -0.05 0.15" size="1 3 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-														<voxbox pos="-0.2 -0.05 -0.35" size="1 3 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-													</group>
-													<voxbox tags="seat" pos="0.0 -0.05 0.1" size="8 1 5" brush="MOD/planes/su27/vox/plane.vox" object="cockpit2_brush"/>
-													<voxbox pos="0.0 0.05 0.15" size="11 2 4" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-												</voxbox>
-											</group>
-										</voxbox>
-										<voxbox pos="-0.2 0.25 0.1" rot="0.0 90.0 0.0" size="5 1 5" brush="MOD/planes/su27/vox/plane.vox" object="cockpit2_brush"/>
-									</group>
-									<group pos="0.0 0.4 0.35" rot="15">
-										<voxbox pos="-0.6 -0.1 0.0" size="11 9 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-											<voxbox pos="-0.2 0.0 0.0" size="2 7 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-											<voxbox pos="1.1 0.0 0.0" size="2 7 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-											<group pos="0.6 0.9 0.1">
-												<voxbox pos="-0.5 0.0 -0.09999" size="9 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-												<group pos="0.0 -0.05 -0.04999" rot="-20.0 0.0 0.0">
-													<voxbox pos="-0.35 0.15 0.0" size="6 1 13" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-														<group pos="-0.0 0.1 0.1" rot="0.0 0.0 40.0">
-															<voxbox pos="-0.4 -0.1 -0.1" size="4 1 9" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-														</group>
-														<group pos="0.6 0.1 0.0" rot="0.0 -180.0 40.0">
-															<voxbox pos="-0.4 -0.1 -0.9" size="4 1 9" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-														</group>
-													</voxbox>
-												</group>
-											</group>
-										</voxbox>
-									</group>
-									<group pos="0.0 0.55 -0.9" rot="20.0 0.0 0.0">
-										<body pos="-0.1 0.0 0.0" dynamic="true">
-											<voxbox pos="0.1 0.0 0.1" rot="0.0 -180.0 0.0" size="1 3 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-												<voxbox pos="0.0 0.3 -0.0" rot="10.0 0.0 0.0" size="1 3 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush">
-													<voxbox pos="0.05 0.2 0.0" size="1 1 1" brush="MOD/planes/su27/vox/plane.vox" object="cockpit1_brush"/>
-												</voxbox>
-												<joint tags="cockpit=stick" pos="0.05 0.0 0.05"/>
-											</voxbox>
-										</body>
-									</group>
+								<body pos="0 -0.85 -5.2" dynamic="true" rot="20 0 0">
+									<vox pos="0 -0.1743 0.0791" file="MOD/planes/su27/vox/plane.vox" object="stick" rot="-16 0 0" tags="cockpit" strength="5">
+										<joint tags="cockpit=stick" pos="0.05 0.1756 0.0201" rot="-16 -180 0"/>
+									</vox>
+								</body>
+								<group name="cockpit" pos="0 -3.4859 8.277" rot="4 0 0">
+									<vox tags="cockpit" pos="0 1.5 -14.3" file="MOD/planes/su27/vox/plane.vox" object="dash" strength="5"/>
+									<vox tags="cockpit" pos="-0.6 1.5 -13" file="MOD/planes/su27/vox/plane.vox" object="console_l" strength="5"/>
+									<vox tags="cockpit" pos="0.6 1.5 -13" file="MOD/planes/su27/vox/plane.vox" object="console_r" strength="5"/>
+									<vox tags="cockpit seat" pos="0 1.5 -12.5" file="MOD/planes/su27/vox/plane.vox" object="seat" strength="5"/>
+									<vox tags="cockpit" pos="0 1.4 -12.6" file="MOD/planes/su27/vox/plane.vox" object="deck" strength="5"/>
+									<vox tags="cockpit" pos="0.05 2.7 -14.3" file="MOD/planes/su27/vox/plane.vox" object="hud" strength="5" scale="0.5"/>
 								</group>
 							</group>
-							<group name="surfaces" pos="0.0 -1.7 0.0">
+							<group name="surfaces" pos="0 -1.7 -0.1">
 								<body pos="-3.8 2.7 3.8" dynamic="true">
-									<vox tags="surface=horizontal" pos="-0.3 0.0 0.1" file="MOD/planes/su27/vox/plane.vox" object="elevator0">
-										<group pos="1.8 0.0 0.8" rot="0.0 -10.0 0.0">
-											<voxbox pos="-0.2 0.1 0.0" size="2 1 13" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-												<voxbox pos="0.2 0.1 1.3" rot="180.0 106.35 0.0" size="2 1 2" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-													<voxbox pos="0.0 0.0 2.4" rot="0.0 60.0 0.0" size="2 1 18" brush="MOD/planes/su27/vox/plane.vox" object="brush1">
-														<voxbox pos="0.0 0.0 1.8" rot="0.0 81 0.0" size="2 1 18" brush="MOD/planes/su27/vox/plane.vox" object="brush1">
-															<voxbox pos="0.0 0.0 1.8" size="2 1 22" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-																<voxbox pos="0.0 0.0 2.2" size="2 1 7" brush="MOD/planes/su27/vox/plane.vox" object="brush2"/>
-															</voxbox>
-														</voxbox>
-													</voxbox>
-													<voxbox pos="0.0 0.0 0.2" size="2 1 10" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-														<voxbox pos="0.0 0.0 1.0" size="2 1 12" brush="MOD/planes/su27/vox/plane.vox" object="brush1"/>
-													</voxbox>
-												</voxbox>
-											</voxbox>
-											<voxbox pos="-0.2 0.0 0.0" size="2 1 13" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-												<voxbox pos="0.2 0.1 1.3" rot="180.0 106.35 0.0" size="2 1 24" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-													<voxbox pos="0.0 0.0 2.4" rot="0.0 60.0 0.0" size="2 1 18" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-														<voxbox pos="0.0 0.0 1.8" rot="0.0 81 0.0" size="2 1 47" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-													</voxbox>
-												</voxbox>
-											</voxbox>
-										</group>
-										<joint tags="surface=elevator" pos="1.5 0.2 -0.1" rot="0.0 -90.0 0.0" type="hinge" size="0.3" limits="-20 20"/>
+									<vox tags="surface=horizontal" pos="-0.3 -0.1 0.1" file="MOD/planes/su27/vox/plane.vox" object="stab_l" strength="10">
+										<joint tags="surface=elevator" pos="1.5 0.3 -0.1" rot="0 -90 0" type="hinge" size="0.3" limits="-20 20"/>
 									</vox>
 								</body>
 								<group name="instance=MOD/planes/su27/prefabs/hori.xml" pos="-2.6 3.5 1.8" rot="0.0 0.0 0.0">
-									<vox tags="surface=vertical" pos="0.0 0.0 0.0" rot="0" file="MOD/planes/su27/vox/plane.vox" object="stab1">
-										<group pos="0.0 4.3 1.1" rot="-51">
-											<voxbox pos="0.05 -0.2 0.0" rot="0.0 -180.0 0.0" size="1 2 13" brush="MOD/planes/su27/vox/plane.vox" object="primary_brush">
-												<voxbox pos="0.0 0.2 0.0" rot="115 0.0 0.0" size="1 2 12" brush="MOD/planes/su27/vox/plane.vox" object="primary_brush">
-													<voxbox pos="0.0 0.0 1.2" rot="-70.0 0.0 0.0" size="1 2 6" brush="MOD/planes/su27/vox/plane.vox" object="primary_brush">
-														<voxbox pos="0.0 0.0 0.6" rot="-10.0 0.0 0.0" size="1 2 2" brush="MOD/planes/su27/vox/plane.vox" object="primary_brush">
-															<voxbox pos="0.0 0.0 0.22" rot="0" size="1 2 2" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-															<voxbox pos="0.0 0.0 0.12" rot="0" size="1 2 1" brush="MOD/planes/su27/vox/plane.vox" object="primary_brush"/>
-														</voxbox>
-													</voxbox>
-												</voxbox>
-												<voxbox pos="0.0 0.0 1.4" size="1 2 14" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-													<voxbox pos="0.0 0.1 -0.13" size="1 1 1" brush="MOD/planes/su27/vox/plane.vox" object="primary_brush"/>
-													<voxbox pos="0.0 0.1 -0.03" size="1 1 1" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-													<voxbox pos="0.0 0.0 3.0" size="1 2 12" brush="MOD/planes/su27/vox/plane.vox" object="brush2"/>
-													<voxbox pos="0.0 0.0 1.4" size="1 2 16" brush="MOD/planes/su27/vox/plane.vox" object="brush2"/>
-												</voxbox>
-												<voxbox pos="0.0 0.0 1.25" size="1 2 1" brush="MOD/planes/su27/vox/plane.vox" object="primary_brush"/>
-											</voxbox>
-										</group>
-										<body pos="0.0 -0.2 0.0" dynamic="true">
-											<vox pos="0.0 0.2 1.6" file="MOD/planes/su27/vox/plane.vox" object="rudder1">
-												<joint tags="surface=rudder" pos="0.0 1.5 -0.3" rot="-90.0 -90.0 -10.0" type="hinge" limits="-20 20"/>
-												<voxbox pos="0.05 3.0 0.7" rot="84 180.0 0.0" size="1 2 24" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-													<voxbox pos="0.0 0.0 2.4" size="1 2 5" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-														<voxbox pos="0.0 0.0 0.5" size="1 2 2" brush="MOD/planes/su27/vox/plane.vox" object="brush2"/>
-													</voxbox>
-												</voxbox>
-											</vox>
-										</body>
-									</vox>
+									<vox tags="surface=vertical" pos="-0.1 0 -0.1" file="MOD/planes/su27/vox/plane.vox" object="fin_l" strength="10"/>
+									<body pos="0 -0.2 0" dynamic="true">
+										<vox pos="-0.1 0.2 1.6" file="MOD/planes/su27/vox/plane.vox" object="rudder_l" strength="10">
+											<joint tags="surface=rudder" pos="0.1 1.5 -0.3" rot="-90 -90 -10" type="hinge" limits="-20 20"/>
+										</vox>
+									</body>
 								</group>
-								<instance pos="2.7 3.5 1.8" rot="0.0 0.0 0.0" file="MOD/planes/su27/prefabs/hori.xml"/>
+								<group pos="2.7 3.5 1.8" rot="0.0 0.0 0.0">
+									<vox tags="surface=vertical" pos="0.1 0 -0.1" file="MOD/planes/su27/vox/plane.vox" object="fin_r" strength="10"/>
+									<body pos="0 -0.2 0" dynamic="true">
+										<vox pos="0.1 0.2 1.6" file="MOD/planes/su27/vox/plane.vox" object="rudder_r" strength="10">
+											<joint tags="surface=rudder" pos="-0.1 1.5 -0.3" rot="-90 -90 -10" type="hinge" limits="-20 20"/>
+										</vox>
+									</body>
+								</group>
 								<group name="wings" pos="-5.8 3.1 -1.8">
-									<vox tags="surface=left fuel" pos="0.0 0.1 0.2" density="50" strength="10" file="MOD/planes/su27/vox/plane.vox" object="left_wing">
+									<vox tags="surface=left fuel" pos="0 0.1 0.2" density="50" strength="10" file="MOD/planes/su27/vox/plane.vox" object="wing_l">
 										<light tags="stream" pos="-3.35 0.2 3.9" scale="0"/>
 									</vox>
-									<vox tags="surface=right engine=2 fuel" pos="11.7 0.1 0.2" density="50" strength="10" file="MOD/planes/su27/vox/plane.vox" object="right_wing">
+									<vox tags="surface=right engine=2 fuel" pos="11.7 0.1 0.2" density="50" strength="10" file="MOD/planes/su27/vox/plane.vox" object="wing_r">
 										<light tags="stream" pos="3.35 0.2 3.9" scale="0"/>
 									</vox>
 								</group>
 								<body pos="-4.4 3.2 0.6" dynamic="true">
-									<vox pos="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="aileron0">
-										<joint tags="surface=flap" pos="0.0 0.2 -0.3" rot="-182 -70.1 0" type="hinge" size="0.2" limits="0 50"/>
-										<group pos="1.7 0.2 0.1" rot="0 16.08">
-											<voxbox pos="0.0 0.1 0.0" rot="-180.0 90.0 0.0" size="2 1 34" brush="MOD/planes/su27/vox/plane.vox" object="brush2"/>
-											<voxbox pos="0.0 0.0 0.0" rot="-180.0 90.0 0.0" size="2 1 34" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-										</group>
+									<vox pos="0 0.1 0" file="MOD/planes/su27/vox/plane.vox" object="flaperon_l" strength="10">
+										<joint tags="surface=flap" pos="0 0.1 -0.3" rot="178 -70.1 0" type="hinge" size="0.2" limits="0 50"/>
 									</vox>
 								</body>
-								<group pos="-7.3 3.4 1.9">
-									<voxbox pos="1.333 0.1 -0.258" rot="180.0 106.1 0.0" size="2 1 5" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-										<voxbox pos="0.0 0.0 2.64" size="2 1 1" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-										<voxbox pos="0.0 0.0 0.5" size="2 1 22" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-									</voxbox>
-									<voxbox pos="1.333 0.0 -0.258" rot="180.0 106.1 0.0" size="2 1 27" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-										<voxbox pos="0.0 0.0 2.64" size="2 1 1" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-									</voxbox>
-								</group>
 								<body pos="4.4 3.2 0.6" dynamic="true">
-									<vox pos="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="aileron1">
-										<joint tags="surface=flap" pos="0.1 0.2 -0.3" rot="-178 -109.9 0" type="hinge" size="0.2" limits="0 50"/>
-										<group pos="-1.6 0.3 0.1" rot="-180.0 163.89999 0.0">
-											<voxbox pos="0.0 0.1 0.0" rot="-180.0 90.0 0.0" size="2 1 18" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-												<voxbox pos="0.0 0.0 1.8" size="2 1 16" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-											</voxbox>
-											<voxbox pos="0.0 0.2 0.0" rot="-180.0 90.0 0.0" size="2 1 34" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-										</group>
+									<vox pos="0 0.1 0" file="MOD/planes/su27/vox/plane.vox" object="flaperon_r" strength="10">
+										<joint tags="surface=flap" pos="0.1 0.1 -0.3" rot="-178 -109.9 0" type="hinge" size="0.2" limits="0 50"/>
 									</vox>
 								</body>
-								<group pos="7.4 3.4 1.9">
-									<voxbox pos="-1.333 0.0 -0.257" rot="0.0 73.9 0.0" size="2 1 7" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-										<voxbox pos="0.0 0.0 2.64" size="2 1 1" brush="MOD/planes/su27/vox/plane.vox" object="brush1"/>
-										<voxbox pos="0.0 0.0 0.7" size="2 1 8" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-											<voxbox pos="0.0 0.0 0.8" size="2 1 12" brush="MOD/planes/su27/vox/plane.vox" object="brush1"/>
-										</voxbox>
-									</voxbox>
-									<voxbox pos="-1.333 -0.1 -0.257" rot="0.0 73.9 0.0" size="2 1 27" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-										<voxbox pos="0.0 0.0 2.64" size="2 1 1" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-									</voxbox>
-								</group>
 								<body pos="4.4 2.7 3.8" dynamic="true">
-									<vox tags="surface=horizontal" pos="-0.3 0.0 0.1" file="MOD/planes/su27/vox/plane.vox" object="elevator1">
-										<group pos="-1.7 0.3 0.8" rot="-180.0 -170.0 0.0">
-											<voxbox pos="-0.2 0.1 0.0" size="2 1 11" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-												<voxbox pos="0.2 0.1 1.3" rot="180.0 106.35 0.0" size="2 1 24" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-													<voxbox pos="0.0 0.0 2.4" rot="0.0 60.0 0.0" size="2 1 18" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-														<voxbox pos="0.0 0.0 1.8" rot="0.0 81 0.0" size="2 1 9" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-															<voxbox pos="0.0 0.0 0.9" size="2 1 8" brush="MOD/planes/su27/vox/plane.vox" object="brush1">
-																<voxbox pos="0.0 0.0 0.8" size="2 1 30" brush="MOD/planes/su27/vox/plane.vox" object="brush2"/>
-															</voxbox>
-														</voxbox>
-													</voxbox>
-												</voxbox>
-												<voxbox pos="0.0 0.0 1.2" size="2 1 1" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-												<voxbox pos="0.0 0.0 1.1" size="2 1 1" brush="MOD/planes/su27/vox/plane.vox" object="brush2"/>
-											</voxbox>
-											<voxbox pos="-0.2 0.2 0.0" size="2 1 13" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-												<voxbox pos="0.2 0.1 1.3" rot="180.0 106.35 0.0" size="2 1 24" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-													<voxbox pos="0.0 0.0 2.4" rot="0.0 60.0 0.0" size="2 1 18" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-														<voxbox pos="0.0 0.0 1.8" rot="0.0 81 0.0" size="2 1 47" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-													</voxbox>
-												</voxbox>
-											</voxbox>
-										</group>
-										<joint tags="surface=elevator invert" pos="-1.4 0.1 -0.1" rot="0.0 -90.0 0.0" type="hinge" size="0.3" limits="-20 20"/>
+									<vox tags="surface=horizontal" pos="-0.2 -0.1 0.1" file="MOD/planes/su27/vox/plane.vox" object="stab_r" strength="10">
+										<joint tags="surface=elevator invert" pos="-1.5 0.2 -0.1" rot="0 -90 0" type="hinge" size="0.3" limits="-20 20"/>
 									</vox>
 								</body>
 								<body pos="0.0 3.7 -5.6" dynamic="true">
-									<vox pos="0.0 -0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="brake">
-										<joint tags="surface=spoiler" pos="0.05 0.6 -2.0" rot="0.0 -90.0 0.0" type="hinge" size="0.5" limits="0 35"/>
+									<vox pos="0 0 0" file="MOD/planes/su27/vox/plane.vox" object="airbrake">
+										<joint tags="surface=spoiler" pos="0.05 0.6 -2" rot="0 -90 0" type="hinge" size="0.5" limits="0 35"/>
 									</vox>
 								</body>
 								<body pos="5.6 3.2 -3.1" dynamic="true">
-									<vox pos="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="leading0">
-										<group pos="-3.0 -0.1 -3.1" rot="0.0 -131.8 0.0">
-											<voxbox pos="0.0 0.2 0.0" rot="180.0 0.0 0.0" size="2 1 83" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-												<joint tags="surface=leading invert" pos="0.5 -0.05 4.65" type="hinge" size="0.2" limits="-25 25"/>
-											</voxbox>
-											<voxbox pos="0.0 0.3 0.0" rot="180.0 0.0 0.0" size="2 1 13" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-												<voxbox pos="0.0 0.0 1.9" size="2 1 14" brush="MOD/planes/su27/vox/plane.vox" object="brush1">
-													<voxbox pos="0.0 0.0 1.4" size="2 1 6" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-														<voxbox pos="0.0 0.0 0.6" size="2 1 22" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-															<voxbox pos="0.0 0.0 2.2" size="2 1 12" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-																<voxbox pos="0.0 0.0 1.15" size="2 1 10" brush="MOD/planes/su27/vox/plane.vox" object="brush1"/>
-															</voxbox>
-														</voxbox>
-													</voxbox>
-												</voxbox>
-												<voxbox pos="0.0 0.0 1.3" size="2 1 6" brush="MOD/planes/su27/vox/plane.vox" object="brush2"/>
-											</voxbox>
-										</group>
+									<vox pos="0 0.1 -0.1" file="MOD/planes/su27/vox/plane.vox" object="slat_r" strength="10">
+										<joint tags="surface=leading invert" pos="0.1332 0.05 0.4721" type="hinge" size="0.2" limits="-25 25" rot="180 -131.8 0"/>
 									</vox>
 								</body>
 								<body pos="-5.65 3.2 -3.1" dynamic="true">
-									<vox pos="0.05 0.0 -0.0" file="MOD/planes/su27/vox/plane.vox" object="leading1">
-										<group pos="3.1 0.2 -3.1" rot="-180.0 -48.2 0.0">
-											<voxbox pos="0.0 0.2 0.0" rot="180.0 0.0 0.0" size="2 1 84" brush="MOD/planes/su27/vox/plane.vox" object="under_brush">
-												<joint tags="surface=leading invert" pos="0.5 0.15 4.6" rot="180.0 0.0 0.0" type="hinge" size="0.2" limits="-25 25"/>
-											</voxbox>
-											<voxbox pos="0.0 0.1 0.0" rot="180.0 0.0 0.0" size="2 1 15" brush="MOD/planes/su27/vox/plane.vox" object="brush1">
-												<voxbox pos="0.0 0.0 1.5" size="2 1 20" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-													<voxbox pos="0.0 0.0 2.0" size="2 1 13" brush="MOD/planes/su27/vox/plane.vox" object="brush1">
-														<voxbox pos="0.0 0.0 1.3" size="2 1 26" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-															<voxbox pos="0.0 0.0 2.6" size="2 1 10" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-														</voxbox>
-													</voxbox>
-												</voxbox>
-											</voxbox>
-										</group>
+									<vox pos="0.05 0.1 -0.1" file="MOD/planes/su27/vox/plane.vox" object="slat_l" strength="10">
+										<joint tags="surface=leading invert" pos="0.0041 0.05 0.4388" rot="180 -48.2 0" type="hinge" size="0.2" limits="-25 25"/>
 									</vox>
 								</body>
 							</group>
-							<group name="details" pos="0.0 -0.2 0.0">
-								<instance pos="-2.55 -0.1 2.0" rot="0.0 0.0 0.0" file="MOD/planes/su27/prefabs/staby.xml"/>
-								<instance pos="2.75 -0.1 2.0" rot="0.0 0.0 0.0" file="MOD/planes/su27/prefabs/staby.xml"/>
-								<group pos="-9.0 1.6 -3.1">
-									<group pos="3.6 0.1 -1.2">
-										<group pos="2.9 0.1 -2.2" rot="0 -16">
-											<voxbox pos="0.0 0.0 0.0" rot="-180.0 0 0.0" size="2 1 21" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-											<voxbox pos="0.0 -0.1 0.0" rot="-180.0 0 0.0" size="2 1 21" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-										</group>
-										<group pos="-3.7 -0.1 4.0" rot="0 -48">
-											<voxbox pos="0.0 0.2 0.0" rot="180.0 0.0 0.0" size="2 1 6" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-											<voxbox pos="0.0 0.3 0.15" rot="180.0 0.0 0.0" size="2 1 6" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-										</group>
-									</group>
-									<group pos="14.5 0.2 -1.2" rot="-180.0 -180.0 0.0">
-										<group pos="2.9 0.1 -2.2" rot="0 -16">
-											<voxbox pos="0.0 0.0 0.0" rot="-180.0 0 0.0" size="2 1 19" brush="MOD/planes/su27/vox/plane.vox" object="brush0">
-												<voxbox pos="0.0 0.0 1.9" size="2 1 2" brush="MOD/planes/su27/vox/plane.vox" object="brush2"/>
-											</voxbox>
-											<voxbox pos="0.0 0.1 0.0" rot="-180.0 0 0.0" size="2 1 21" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-										</group>
-										<group pos="-3.7 -0.1 4.0" rot="0 -48">
-											<voxbox pos="0.0 0.2 0.0" rot="180.0 0.0 0.0" size="2 1 6" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-											<voxbox pos="0.0 0.1 0.0" rot="180.0 0.0 0.0" size="2 1 6" brush="MOD/planes/su27/vox/plane.vox" object="brush1"/>
-										</group>
-									</group>
+							<group name="details" pos="0 -0.2 -0.1">
+								<group pos="-2.55 -0.1 2.0" rot="0.0 0.0 0.0">
+									<vox pos="0.05 0 0" file="MOD/planes/su27/vox/plane.vox" object="ventral_l" strength="10"/>
 								</group>
-								<voxbox pos="0.0 2.95 -8.35" rot="40.0 0.0 0.0" size="1 4" brush="MOD/planes/su27/vox/plane.vox" object="brush1"/>
+								<group pos="2.75 -0.1 2.0" rot="0.0 0.0 0.0">
+									<vox pos="-0.15 0 0" file="MOD/planes/su27/vox/plane.vox" object="ventral_r" strength="10"/>
+								</group>
 								<group pos="0.0 2.05 -4.0" rot="18 0.0 0.0">
 									<body pos="0.0 0.0 -0.8" dynamic="true">
 										<voxbox tags="landinggear" pos="0.0 -0.05 1.1" rot="0.0 90.0 0.0" size="3 1 1" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush">
@@ -398,7 +178,7 @@
 									</body>
 								</group>
 							</group>
-							<group name="pylons" pos="0.0 -0.1 0.0">
+							<group name="pylons" pos="0 -0.1 -0.1">
 								<group name="p6" pos="-5.9 1.0 -1.5" prop0="tags = pylon=6">
 									<instance pos="0.0 -0.2 -0.2" rot="0.0 0.0 0.0" file="MOD/planes/su27/prefabs/pylon0.xml"/>
 								</group>
@@ -456,18 +236,26 @@
 									</vox>
 								</group>
 							</group>
-							<group name="engines" pos="0.0 -0.2 -4.1">
+							<group name="engines" pos="0 -0.2 -4.2">
 								<group name="intakes" pos="0.0 -0.1 0.0">
 									<group pos="1.8 1.4 -4.2" rot="0 1.5 5">
-										<instance pos="0.0 -0.2 4.2" rot="0.0 0.0 0.0" file="MOD/planes/su27/prefabs/intake.xml"/>
+										<group pos="0.0 -0.2 4.2" rot="0.0 0.0 0.0">
+											<vox pos="-0.6447 -1.3497 -0.1119" file="MOD/planes/su27/vox/plane.vox" object="intake_r" rot="-0.13 -1.51 -5" strength="10"/>
+										</group>
 									</group>
 									<group pos="-1.7 1.4 -4.2" rot="0 -1.5 -5">
-										<instance pos="1.1 -0.2 4.2" rot="0.0 0.0 0.0" file="MOD/planes/su27/prefabs/intake.xml"/>
+										<group pos="1.1 -0.2 4.2" rot="0.0 0.0 0.0">
+											<vox pos="-0.5549 -1.3584 -0.1093" file="MOD/planes/su27/vox/plane.vox" object="intake_l" rot="-0.13 1.51 5" strength="10"/>
+										</group>
 									</group>
 								</group>
 								<group name="casing" prop0="texture = 18 0.9">
-									<instance pos="-1.5 0.2 7.1" rot="0.0 0.0 0.0" file="MOD/planes/su27/prefabs/engine_casing.xml"/>
-									<instance pos="1.5 0.2 7.1" rot="0.0 0.0 0.0" file="MOD/planes/su27/prefabs/engine_casing.xml"/>
+									<group pos="-1.5 0.2 7.1" rot="0.0 0.0 0.0">
+										<vox pos="0 -0.1 0.5" file="MOD/planes/su27/vox/plane.vox" object="nozzle_l" strength="10"/>
+									</group>
+									<group pos="1.5 0.2 7.1" rot="0.0 0.0 0.0">
+										<vox pos="0 -0.1 0.5" file="MOD/planes/su27/vox/plane.vox" object="nozzle_r" strength="10"/>
+									</group>
 								</group>
 								<light tags="exhaust=1" pos="-1.45 1.25 9.1" scale="0"/>
 								<light tags="exhaust=1" pos="1.55 1.25 9.1" scale="0"/>
@@ -480,33 +268,7 @@
 									</group>
 								</group>
 							</group>
-							<group pos="1.0 2.1 -8.5" rot="-2">
-								<vox pos="-1.0 -1.0 -2.5" file="MOD/planes/su27/vox/plane.vox" object="sec2">
-									<group pos="-1.9 0.3 2.3" rot="0 -10">
-										<voxbox pos="0.0 0.2 0.2" rot="180.0 0.0 0.0" size="2 1 66" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-										<group pos="0.0 0.0 0.2" rot="0 -0.6">
-											<voxbox pos="0.0 0.1 0.0" rot="180.0 0.0 0.0" size="2 1 51" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-										</group>
-									</group>
-									<group pos="2.0 0.45 2.3" rot="-180.0 -170 0.0">
-										<voxbox pos="0.0 0.05 0.2" rot="180.0 0.0 0.0" size="2 1 8" brush="MOD/planes/su27/vox/plane.vox" object="brush2">
-											<voxbox pos="0.0 -0.0 0.8" size="2 1 24" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
-												<voxbox pos="0.0 0.0 3.4" size="2 1 24" brush="MOD/planes/su27/vox/plane.vox" object="brush0"/>
-											</voxbox>
-											<voxbox pos="0.0 0.0 3.2" size="2 1 10" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush"/>
-										</voxbox>
-										<group pos="0.0 0.05 0.2" rot="0 -0.6">
-											<voxbox pos="0.0 0.1 0.0" rot="180.0 0.0 0.0" size="2 1 51" brush="MOD/planes/su27/vox/plane.vox" object="under_brush"/>
-										</group>
-									</group>
-									<group pos="1.4 0.5 0.6" prop0="tags = cannon=1">
-										<voxbox pos="0.1 0.01 0.45" rot="0.0 180.0 0.0" size="1 1 7" brush="MOD/planes/su27/vox/plane.vox" object="engine_brush">
-											<light pos="0.05 0.05 0.8" rot="0.0 180.0 0.0" scale="0"/>
-										</voxbox>
-									</group>
-								</vox>
-							</group>
-							<group name="ground" pos="0.1 -1.65 -5.7" prop0="tags = ground" prop1="color = 1 0 0">
+							<group name="ground" pos="0.1 -1.65 -5.8" prop0="tags = ground" prop1="color = 1 0 0">
 								<group pos="0.0 0.1 3.8">
 									<wheel pos="3.3 0.7 0.0">
 										<vox tags="invisible" pos="-0.1 -0.7 0.0" file="MOD/planes/su27/vox/plane.vox" object="wheel0"/>
@@ -519,61 +281,28 @@
 									<vox tags="invisible" pos="-0.1 -0.35 0.05" file="MOD/planes/su27/vox/plane.vox" object="wheel1"/>
 								</wheel>
 							</group>
-							<location name="exit" tags="exit" pos="-1.7 -1.3 -12.7"/>
-							<group name="wheels" pos="0.0 -1.6 -9.9" prop0="tags = landinggear">
+							<location name="exit" tags="exit" pos="-1.7 -1.3 -12.8"/>
+							<group name="wheels" pos="0 -1.6 -10" prop0="tags = landinggear">
 								<body tags="landing=1" pos="0.0 0.0 0.0" dynamic="true">
-									<vox tags="wheel" pos="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="wheel1">
-										<group>
-											<voxbox pos="0.15 0.2 -0.2" size="1 3 3" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush"/>
-											<voxbox pos="-0.15 0.2 -0.2" size="1 3 3" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush"/>
-											<voxbox pos="-0.1 0.25 -0.15" size="3 2 2" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush">
-												<voxbox pos="0.05 2.85 0.0" rot="0.0 0.0 -90.0" size="15 2 2" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush">
-													<group pos="0.4 -0.2 0.1" rot="0.0 180.0 0.0">
-														<group pos="-0.7 0.2 -0.05" rot="0.0 0.0 -14">
-															<voxbox pos="0.0 0.0 0.0" size="11 1 1" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush"/>
-														</group>
-														<group pos="-0.7 0.4 0.05" rot="-180.0 0.0 14.0">
-															<voxbox pos="0.0 0.0 0.0" size="11 1 1" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush"/>
-														</group>
-													</group>
-													<voxbox pos="1.5 0.05 0.05" size="13 1 1" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush">
-														<voxbox pos="0.15 -0.05 -0.05" size="1 2 2" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush"/>
-													</voxbox>
-												</voxbox>
-												<group pos="0.1 0.05 0.2" rot="-50.0 0.0 0.0">
-													<voxbox pos="0.1 0.0 0.0" rot="0.0 -90.0 0.0" size="5 1 1" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush"/>
-													<group pos="-0.0 0.0 0.5" rot="-80.0 0.0 0.0">
-														<voxbox pos="0.1 0.0 0.0" rot="0.0 -90.0 0.0" size="6 1 1" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush"/>
-													</group>
-												</group>
-											</voxbox>
-										</group>
-										<joint pos="0.05 3.05 -0.05" rot="0.0 90.0 -90.0" type="hinge" size="0.2" limits="0 85"/>
+									<vox tags="wheel" pos="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="wheel1"/>
+									<vox pos="0 0.2 0.1" file="MOD/planes/su27/vox/plane.vox" object="leg_nose">
+										<joint pos="0.05 2.85 -0.15" rot="0 90 -90" type="hinge" size="0.2" limits="0 85"/>
 									</vox>
 								</body>
 								<body tags="landing=2" pos="2.5 0.0 8.0" dynamic="true">
-									<vox tags="wheel" pos="0.3 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="wheel0">
-										<vox pos="-0.2 0.5 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="wheel0-1">
-											<voxbox pos="0.0 0.3 0.1" rot="-180.0 90.0 0.0" size="2 2 4" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush">
-												<voxbox pos="0.0 -0.0 0.35" rot="90.0 90.0 0.0" size="2 2 22" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush">
-													<joint pos="0.1 0.1 2.2" rot="135.8 -97.6 61.8" type="hinge" size="0.3" limits="0 120"/>
-												</voxbox>
-											</voxbox>
-										</vox>
+									<vox tags="wheel" pos="0.3 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="wheel0"/>
+									<vox pos="0.1 0.6 -0.4" file="MOD/planes/su27/vox/plane.vox" object="leg_r">
+										<joint pos="-0.25 2.4 0.4" rot="-52.81 94.06 27.93" type="hinge" size="0.3" limits="0 120"/>
 									</vox>
 								</body>
 								<body tags="landing=2" pos="-2.4 0.0 8.0" dynamic="true">
 									<vox tags="wheel" pos="-0.3 0.0 0.0" rot="0.0 -180.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="wheel0"/>
-									<vox pos="-0.2 0.5 0.0" rot="0.0 0.0 0.0" file="MOD/planes/su27/vox/plane.vox" object="wheel0-1">
-										<voxbox pos="0.5 0.3 0.1" rot="-180.0 90.0 0.0" size="2 2 4" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush">
-											<voxbox pos="0.0 0.0 0.25" rot="90.0 90.0 0.0" size="2 2 22" brush="MOD/planes/su27/vox/plane.vox" object="landing0_brush">
-												<joint pos="0.1 0.1 2.2" rot="-74.1 -149.60001 71.1" type="hinge" size="0.3" limits="0 120"/>
-											</voxbox>
-										</voxbox>
+									<vox pos="-0.1 0.6 -0.4" file="MOD/planes/su27/vox/plane.vox" object="leg_l">
+										<joint pos="0.25 2.4 0.4" rot="44.93 106.45 9.43" type="hinge" size="0.3" limits="0 120"/>
 									</vox>
 								</body>
 							</group>
-							<group name="landing" pos="0.0 -0.1 0.0">
+							<group name="landing" pos="0 -0.1 -0.1">
 								<group pos="2.8 1.6 -4.4" rot="0.0 0.0 90.0">
 									<body tags="landing=3" pos="-0.5 -0.7 -0.4" dynamic="true">
 										<vox pos="0.1 0.0 0.4" file="MOD/planes/su27/vox/plane.vox" object="landing_cover1">
@@ -632,4 +361,3 @@
 		</group>
 	</group>
 </prefab>
-

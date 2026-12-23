@@ -1,0 +1,14 @@
+<prefab version="1.5.3">
+	<group pos="0.6 1.8 10.0">
+		<voxbox pos="0.0 -0.0 -0.2" rot="0.0 0.0 90.0" size="6 1 4" brush="MOD/planes/lancaster/original/vox/plane.vox" object="interior_colour2">
+			<voxbox pos="0.1 0.0 0.1" rot="0.0 -180.0 -90.0" size="2 1 1" brush="MOD/planes/lancaster/original/vox/plane.vox" object="interior_colour2"/>
+			<voxbox pos="0.6 0.0 0.1" rot="0.0 -180.0 -90.0" size="2 1 1" brush="MOD/planes/lancaster/original/vox/plane.vox" object="interior_colour2"/>
+			<voxbox pos="0.6 0.0 0.4" rot="0.0 -180.0 -90.0" size="2 1 1" brush="MOD/planes/lancaster/original/vox/plane.vox" object="interior_colour2"/>
+			<voxbox pos="0.1 0.0 0.4" rot="0.0 -180.0 -90.0" size="2 1 1" brush="MOD/planes/lancaster/original/vox/plane.vox" object="interior_colour2"/>
+		</voxbox>
+		<voxbox pos="-0.05 0.0 -0.2" rot="0.0 0.0 90.0" size="5 1 4" brush="MOD/planes/lancaster/original/vox/plane.vox" object="colour_bed">
+			<voxbox pos="0.0 0.01 0.025" rot="0" size="5 1 1" brush="MOD/planes/lancaster/original/vox/plane.vox" object="colour_bed"/>
+			<voxbox pos="0.0 0.01 0.275" rot="0" size="5 1 1" brush="MOD/planes/lancaster/original/vox/plane.vox" object="colour_bed"/>
+		</voxbox>
+	</group>
+</prefab>

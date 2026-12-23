@@ -2,7 +2,7 @@
 	<group name="instance=MOD/helicopters/ah64/aircraft.xml" pos="-20.0 2.4 80.3" rot="0.0 0.0 0.0">
 		<group pos="-0.25 2.76 0.0" rot="4.4 0.0 0.0" prop0="texture = 16 0.9">
 			<script pos="0.4 -0.6 2.9" rot="0.0 0.0" file="MOD/scripts/ava.lua" param0="pitch_angle_stab=5" param1="cannon_data=M230, 0.075" param2="path=MOD/helicopters/ah64" param3="aircraft=helicopter" param4="roll_angle=15" param5="yaw_strength=0.03" param6="missile0_name=Hydra" param7="exhaust_power=20" param8="yaw_max_velocity=0.5" param9="missile0_firemode=burst" param10="exhaust_end_scale=0.1" param11="roll_angle_stab_passive=0.00035" param12="exhaust_init_scale=0.2" param13="pitch_strength=0.001" param14="roll_increase_multiplier=7" param15="missile1_name=Hellfire" param16="folder=ah64" param17="name=ah64" param18="debug=false" param19="counter_y=0.176" param20="roll_angle_stab_active=0.0002" param21="counter_x=0.0004" param22="cannon_name=M230 30mm" param23="roll_decrease_multiplier=20" param24="exhaust_duration=0.1" param25="roll_angle_stab=30">
-				<vehicle pos="-0.1 0.5 -2.8" sound="MOD/sounds/native-vehicle/quiet">
+				<vehicle tags="wheel_support" pos="-0.1 0.5 -2.8" sound="MOD/sounds/native-vehicle/quiet">
 					<body pos="-0.1 -1.1 3.4" dynamic="true">
 						<rig name="driver" tags="driver sort=0" pos="0.05 0.8 -5.33" rot="0.0 -90.0 0.0">
 							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
@@ -92,27 +92,27 @@
 							<group name="ground" pos="1.78466 -0.90059 0.0" rot="0.0 0.0 4.4">
 								<group pos="-6.25 -0.15 0.0">
 									<group pos="-0.3 0.4 0.0">
-										<wheel pos="0.0 0.5 1.7" rot="0.0 -90.0 0.0">
+										<wheel pos="0 0.421 1.7" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 											<vox tags="ground invisible" pos="0.0 -0.45 0.05" rot="0.0 0.0 0.0" file="MOD/helicopters/ah64/vox/wheels.vox" object="frontWheel" color="1.0 0.0 0.0"/>
 										</wheel>
-										<wheel pos="0.0 0.5 -1.8" rot="0.0 -90.0 0.0">
+										<wheel pos="0 0.421 -1.8" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 											<vox tags="ground invisible" pos="0.0 -0.45 0.05" rot="0.0 0.0 0.0" file="MOD/helicopters/ah64/vox/wheels.vox" object="frontWheel" color="1.0 0.0 0.0"/>
 										</wheel>
 									</group>
 									<group pos="3.2 0.3 -0.1">
-										<wheel pos="0.0 0.4 -0.8" rot="0.0 -90.0 0.0">
+										<wheel pos="0 0.521 -0.8" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 											<vox tags="ground invisible" pos="0.0 -0.45 0.05" rot="0.0 0.0 0.0" file="MOD/helicopters/ah64/vox/wheels.vox" object="frontWheel" color="1.0 0.0 0.0"/>
 										</wheel>
-										<wheel pos="0.0 0.4 0.9" rot="0.0 -90.0 0.0">
+										<wheel pos="0 0.521 0.9" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 											<vox tags="ground invisible" pos="0.0 -0.45 0.05" rot="0.0 0.0 0.0" file="MOD/helicopters/ah64/vox/wheels.vox" object="frontWheel" color="1.0 0.0 0.0"/>
 										</wheel>
 									</group>
 								</group>
 								<group pos="5.2 0.05 0.0">
-									<wheel pos="1.6 0.33 -0.1" rot="0.0 -90.0 0.0">
+									<wheel pos="1.6 0.421 -0.1" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 										<vox tags="ground invisible" pos="0.0 -0.25 -0.05" rot="0.0 -90.0 0.0" file="MOD/helicopters/ah64/vox/wheels.vox" object="rearWheel" color="1.0 0.0 0.0"/>
 									</wheel>
-									<wheel pos="-1.6 0.35 -0.1" rot="0.0 -90.0 0.0">
+									<wheel pos="-1.6 0.421 -0.1" rot="0.0 -90.0 0.0" travel="-0.05 0.05">
 										<vox tags="ground invisible" pos="0.0 -0.25 -0.05" rot="0.0 -90.0 0.0" file="MOD/helicopters/ah64/vox/wheels.vox" object="rearWheel" color="1.0 0.0 0.0"/>
 									</wheel>
 								</group>

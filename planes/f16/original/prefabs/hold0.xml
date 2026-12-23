@@ -1,0 +1,11 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/planes/f16/original/prefabs/hold0.xml" pos="0.0 0.1 0.1" rot="0.0 0.0 0.0">
+		<vox pos="0.0 -0.1 0.0" file="MOD/planes/f16/original/vox/plane.vox" object="mis_hold">
+			<voxbox pos="-0.1 0.3 -0.1" rot="17 0.0 0.0" size="2 4 1" brush="MOD/planes/f16/original/vox/plane.vox" object="under_brush"/>
+			<voxbox pos="-0.1 0.3 -1.6" rot="135.0 0.0 0.0" size="2 1 2" brush="MOD/planes/f16/original/vox/plane.vox" object="under_brush">
+				<voxbox pos="0.0 0.0 0.183" size="2 1 1" brush="MOD/planes/f16/original/vox/plane.vox" object="under_brush"/>
+			</voxbox>
+			<light pos="0.0 0.1 0.0" rot="0.0 90.0 0.0" scale="0"/>
+		</vox>
+	</group>
+</prefab>

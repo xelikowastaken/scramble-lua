@@ -306,6 +306,7 @@ end
 
 local function draw_systems(x, y, gear_x, gear_y)
     local fuel = aircraft.fuel or 1
+    local throttle_x, throttle_y = x + gear_x, y + gear_y
     draw_reading(-x, y, math.ceil(fuel * 100) .. "%", "FUEL", fuel < 0.15)
     if flare_hud then
         draw_reading(x, y, flare_hud < 0 and "INF" or string.format("%.0f", flare_hud), "FLARES", flare_hud == 0)
@@ -313,6 +314,9 @@ local function draw_systems(x, y, gear_x, gear_y)
     if hasLandingGear then
         if flare_hud then x, y = x + gear_x, y + gear_y end
         draw_reading(x, y, gear_up and "UP" or "DOWN", "GEAR")
+    end
+    if param.type == "plane" then
+        draw_reading(-throttle_x, throttle_y, math.ceil((accelerationDelta or 0) * 100) .. "%", "THROTTLE")
     end
 end
 
@@ -333,7 +337,7 @@ local function draw_flight_hud(camera, nose)
         UiRotate(math.deg(math.atan2(-dx, -dy)))
         UiScale(clamp(math.sqrt(dx * dx + dy * dy) / (4 * degree), 0.5, 3))
         draw_horizon(nose)
-        if weapon_type == "none" then draw_sprite(nose_mark, white) end
+        if weapon_type == "none" or not hasWeapons then draw_sprite(nose_mark, white) end
         draw_flight_data(138)
         draw_systems(138, 60, 0, 40)
         draw_compass()
@@ -394,19 +398,27 @@ local function draw_weapon_cue()
     UiPop()
 end
 
-function helicopter_hud_tick()
-    if param.type ~= "helicopter" or not hud_key or hud_key == "" or not InputPressed(hud_key) then return end
+local cabin_view_distance = 3
+
+local function outside_view()
+    local driver = TransformToParentPoint(GetVehicleTransform(aircraft.vehicle), GetVehicleDriverPos(aircraft.vehicle))
+    return VecLength(VecSub(GetCameraTransform().pos, driver)) > cabin_view_distance
+end
+
+function aircraft_hud_tick()
+    if not hud_key or hud_key == "" or not InputPressed(hud_key) then return end
     if GetBool("level.mod.ava.settings_open") then return end
-    if not shared.flight.startup or not shared.weaponHud or shared.weaponHud.flares_only then return end
+    local armed = shared.weaponHud and not shared.weaponHud.flares_only
+    if not shared.flight.startup or not armed and param.type ~= "plane" then return end
     SetBool(hud_setting, not GetBool(hud_setting))
 end
 
-function helicopter_hud_enabled()
-    return param.type == "helicopter" and hasWeapons and GetBool(hud_setting)
+function aircraft_hud_enabled()
+    return (hasWeapons or param.type == "plane") and GetBool(hud_setting)
 end
 
-function helicopter_hud_visible()
-    return helicopter_hud_enabled() and aircraft.startup
+function aircraft_hud_visible()
+    return aircraft_hud_enabled() and aircraft.startup
 end
 
 local function hint_width(text)
@@ -431,7 +443,7 @@ local function draw_hint(text, color)
     UiPop()
 end
 
-function helicopter_weapon_ui()
+function aircraft_weapon_ui()
     local weapon = weapons_data[weapon_selected]
     local title
     if weapon then
@@ -456,7 +468,7 @@ function helicopter_weapon_ui()
     UiPop()
 end
 
-function helicopter_hints_ui(groups)
+function aircraft_hints_ui(groups)
     local row_height, group_gap, column_gap, margin = 23, 12, 14, 24
     local label_width, rows, gaps = 0, 0, -1
     for _, group in ipairs(groups) do
@@ -470,7 +482,7 @@ function helicopter_hints_ui(groups)
 
     UiPush()
         UiTranslate(UiWidth() - margin, UiHeight() - margin)
-        if GetBool("game.thirdperson") then UiScale(0.85) end
+        if outside_view() then UiScale(0.85) end
         UiTranslate(-label_width, -rows * row_height - gaps * group_gap)
         for _, group in ipairs(groups) do
             for _, row in ipairs(group) do
@@ -487,17 +499,31 @@ function helicopter_hints_ui(groups)
 end
 
 local function looking_ahead()
-    if GetBool("game.thirdperson") then return false end
+    if outside_view() then return false end
     local view = TransformToParentVec(GetCameraTransform(), Vec(0, 0, -1))
     local facing = VecDot(view, TransformToParentVec(aircraft.transform, Vec(0, 0, -1)))
     facing_nose = facing > (facing_nose and 0.7 or 0.78)
     return facing_nose
 end
 
-function helicopter_hud_ui()
-    if not GetBool("game.thirdperson") then
+function aircraft_hud_ui()
+    if not outside_view() then
         draw_flight_hud(GetCameraTransform(), TransformToParentVec(aircraft.transform, Vec(0, 0, -1)))
     end
     if not looking_ahead() and GetBool("savegame.mod.ava.keys.ui_flight_display") then draw_flight_strip() end
-    draw_weapon_cue()
+    if hasWeapons then draw_weapon_cue() end
+end
+
+function aircraft_warnings_ui(warnings)
+    fade = 1
+    UiPush()
+        UiTranslate(UiCenter(), 116)
+        for _, warning in ipairs(warnings) do
+            if warning.text ~= "hovering" then
+                local lit = warning.text == "autopilot" or GetTime() % 0.5 < 0.3
+                draw_digits(string.upper(warning.text), 0.9, lit and warning.colour or white)
+                UiTranslate(0, 28)
+            end
+        end
+    UiPop()
 end

@@ -20,9 +20,6 @@ local pistons = {["172"] = true, lancaster = true}
 local jets = {f16 = true, f4 = true, su27 = true, su25 = true}
 
 local lock_hold = 0.4
-local lock_chirp_volume = 0.6
-local lock_tone_volume = 0.22
-local seek_pip_volume = 0.4
 
 local handles = {}
 local layers = {}
@@ -190,7 +187,7 @@ local function target_seek_sound_tick(dt, hud)
     state.seek_wait = (state.seek_wait or 0) - dt
     if state.seek_wait <= 0 then
         state.seek_wait = 0.32 - 0.22 * (hud.seek_progress or 0)
-        PlaySound(handles.target_seek, GetCameraTransform().pos, seek_pip_volume * sound_volume(), false)
+        PlaySound(handles.target_seek, GetCameraTransform().pos, sound_volume(), false)
     end
 end
 
@@ -210,9 +207,9 @@ function target_lock_sound_tick(dt, active)
     if state.lock_target ~= target then
         state.lock_target = target
         state.lock_time = 0
-        PlaySound(handles.target_lock, position, lock_chirp_volume * sound_volume(), false)
+        PlaySound(handles.target_lock, position, sound_volume(), false)
     elseif state.lock_time > lock_hold then
-        play_layer("system/target_tone", position, lock_tone_volume, 1)
+        play_layer("system/target_tone", position, 1, 1)
     end
 end
 

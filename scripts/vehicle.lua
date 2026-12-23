@@ -684,6 +684,30 @@ local blade_throw_spin = 6
 local rotor_slip_time = 0.5
 local rotor_slip_spin = 0.8
 
+local function restore_blade_collision(propeller, shape)
+    local filter = propeller.passing and propeller.passing[shape]
+    if not filter then return end
+    propeller.passing[shape] = nil
+    set_collision_filter(shape, filter[1], filter[2])
+end
+
+local function restore_rotor_collision(propeller)
+    if not propeller.passing then return end
+    for shape in pairs(propeller.passing) do restore_blade_collision(propeller, shape) end
+    propeller.passing = nil
+end
+
+local function pass_rotor_through(propeller)
+    local body = propeller.body
+    if propeller.passing or not body or body == aircraft.body or not IsHandleValid(body) then return end
+    propeller.passing = {}
+    for _, shape in ipairs(GetBodyShapes(body)) do
+        local layer, mask = GetShapeCollisionFilter(shape)
+        propeller.passing[shape] = {layer, mask}
+        set_collision_filter(shape, layer, 0)
+    end
+end
+
 local function limit_length(vector, limit)
     local length = VecLength(vector)
     return length > limit and VecScale(vector, limit / length) or vector
@@ -715,6 +739,7 @@ local function snap_blade(propeller, blade, hub, axis, along, contact)
     local body = Spawn("<body/>", transform)[1]
     if not body then return end
     for _, shape in ipairs(parts) do
+        restore_blade_collision(propeller, shape)
         RemoveTag(shape, "unbreakable")
         SetProperty(shape, "strength", 1)
         SetShapeBody(shape, body, GetShapeLocalTransform(shape))
@@ -801,6 +826,7 @@ local function rotor_strike(propeller)
                     propeller.slip_spin = math.max(rotor_slip_spin, math.abs(VecDot(aircraft.angular, axis)))
                 end
                 propeller.slip = rotor_slip_time
+                pass_rotor_through(propeller)
             end
             damage_struck_blade(propeller, hub, axis, contact, hub_strike_damage[material] or 0.03, wear)
             propeller.strike_cooldown = 0.12
@@ -835,6 +861,7 @@ end
 
 function release_rotor_hubs()
     for _, propeller in ipairs(propeller_list or {}) do
+        restore_rotor_collision(propeller)
         release_hubs(propeller)
     end
 end
@@ -980,8 +1007,10 @@ local function propeller_tick()
 
         rotor_strike(propeller)
 
+        local slipping = rotor_slipping(propeller)
+        if not slipping or propeller.destroyed or aircraft.crashed then restore_rotor_collision(propeller) end
         if not aircraft.crashed and IsHandleValid(propeller.joint) then
-            if rotor_slipping(propeller) or propeller.destroyed then
+            if propeller.destroyed then
                 SetJointMotor(propeller.joint, 0, 0)
             else
                 SetJointMotor(propeller.joint, propeller.working * propeller.speed)
@@ -1236,6 +1265,7 @@ function vehicle_init()
     landing_shapes = FindShapes("landinggear")
     wheel_shapes = FindShapes("wheel")
     solid_gear = param.type == "helicopter" and #FindJoints("vtol") == 0
+        and not HasTag(aircraft.vehicle, "wheel_support")
     ground = FindShapes("ground")
 
     propeller_list = {}
@@ -1335,6 +1365,46 @@ function update_variables()
     end
 end
 
+local parking_spot
+local parking_max_speed = 0.3
+local parking_reach = 0.3
+local parking_grip = 2
+local parking_yaw_arm = 3
+
+local function parking_allowed()
+    if aircraft.engines.working <= 0 and not aircraft.startup then return true end
+    return param.type == "helicopter" and not hasVTOL and aircraft.grounded
+        and (aircraft.collective or 0) <= 0 and not pilot_input_down(throttle_key)
+end
+
+local function parking_heading(transform)
+    local forward = TransformToParentVec(transform, Vec(0, 0, -1))
+    return math.atan2(-forward[1], -forward[3])
+end
+
+function hold_parking_spot()
+    local body = aircraft.body
+    if not parking_allowed() or VecLength(GetBodyVelocity(body)) > parking_max_speed then
+        parking_spot = nil
+        return
+    end
+
+    local transform = GetBodyTransform(body)
+    local center = TransformToParentPoint(transform, GetBodyCenterOfMass(body))
+    local heading = parking_heading(transform)
+    local offset = parking_spot and VecSub(parking_spot.center, center)
+    if not offset or math.sqrt(offset[1]^2 + offset[3]^2) > parking_reach then
+        parking_spot = {center = center, heading = heading}
+        offset = Vec(0, 0, 0)
+    end
+
+    local limit = GetBodyMass(body) * parking_grip * GetTimeStep()
+    ConstrainVelocity(body, 0, center, Vec(1, 0, 0), clamp(offset[1], -0.1, 0.1), -limit, limit)
+    ConstrainVelocity(body, 0, center, Vec(0, 0, 1), clamp(offset[3], -0.1, 0.1), -limit, limit)
+    local turn = (parking_spot.heading - heading + math.pi) % (2 * math.pi) - math.pi
+    ConstrainAngularVelocity(body, 0, Vec(0, 1, 0), clamp(turn, -0.1, 0.1), -limit * parking_yaw_arm, limit * parking_yaw_arm)
+end
+
 local wreck_gear_hull = 0.8
 
 local function release_wreck_gear()
@@ -1391,18 +1461,54 @@ local function touching_groups(parts)
     return groups
 end
 
+local function held_wreck_bodies(shapes, source)
+    local found = {}
+    local list = {}
+    local queue = {}
+    for _, shape in ipairs(shapes) do queue[#queue + 1] = shape end
+    local index = 1
+    while index <= #queue do
+        for _, joint in ipairs(GetShapeJoints(queue[index])) do
+            if is_wreck_joint(joint) and IsHandleValid(joint) and not IsJointBroken(joint) then
+                for _, shape in ipairs(GetJointShapes(joint)) do
+                    local body = GetShapeBody(shape)
+                    if body ~= source and not found[body] then
+                        found[body] = true
+                        list[#list + 1] = body
+                        for _, part in ipairs(GetBodyShapes(body)) do queue[#queue + 1] = part end
+                    end
+                end
+            end
+        end
+        index = index + 1
+    end
+    return list
+end
+
 local function move_to_new_body(group, source)
     local transform = GetBodyTransform(source)
     local body = Spawn("<body/>", transform)[1]
     if not body then return end
     local velocity = GetBodyVelocity(source)
     local angular = GetBodyAngularVelocity(source)
+    local held = {}
+    for _, part in ipairs(held_wreck_bodies(group.shapes, source)) do
+        for _, shape in ipairs(GetBodyShapes(part)) do
+            held[#held + 1] = {shape = shape, transform = TransformToLocalTransform(transform, GetShapeWorldTransform(shape))}
+        end
+    end
     for _, shape in ipairs(group.shapes) do
         for _, joint in ipairs(GetShapeJoints(shape)) do
             if IsHandleValid(joint) then Delete(joint) end
         end
         RemoveTag(shape, "unbreakable")
         SetShapeBody(shape, body, GetShapeLocalTransform(shape))
+    end
+    for _, part in ipairs(held) do
+        for _, joint in ipairs(GetShapeJoints(part.shape)) do
+            if IsHandleValid(joint) then Delete(joint) end
+        end
+        SetShapeBody(part.shape, body, part.transform)
     end
     SetBodyDynamic(body, true)
     SetBodyVelocity(body, velocity)

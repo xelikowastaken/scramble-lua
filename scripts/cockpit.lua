@@ -1,12 +1,6 @@
-local stick_hold_strength = 1000
-
-local function hold_control_sticks(hold)
-    if control_sticks_held == hold then return end
-    control_sticks_held = hold
-    for _, stick in ipairs(control_sticks or {}) do
-        if IsHandleValid(stick.joint) then
-            SetProperty(stick.joint, "rotstrength", hold and stick_hold_strength or 0)
-        end
+local function release_control_sticks()
+    for _, stick in ipairs(control_sticks) do
+        SetProperty(stick.joint, "rotstrength", 0)
     end
 end
 
@@ -69,13 +63,10 @@ function cockpit_init()
         end
     end
 
-    control_sticks_held = nil
-    hold_control_sticks(true)
+    release_control_sticks()
 end
 
 function cockpit_tick()
-    hold_control_sticks(not aircraft.inside)
-
     if aircraft.inside then
         for i=1, #columnArray do
             local column = columnArray[i]
@@ -144,10 +135,8 @@ function cockpit_tick()
 end
 
 function cockpit_update()
-    if control_sticks_held or not aircraft.inside then return end
-
     local pitch, roll = 0, 0
-    if not aircraft.hover then
+    if aircraft.inside and not aircraft.hover then
         if pilot_input_down(pitchforward_key) then pitch = -10 end
         if pilot_input_down(pitchbackward_key) then pitch = 10 end
         if pilot_input_down(rollleft_key) then roll = 10 end

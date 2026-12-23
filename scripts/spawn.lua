@@ -24,6 +24,11 @@ function server.tick()
     spawned = true
 end
 
+local function hide_preview_shape(shape, center)
+    local transform = GetBodyTransform(GetShapeBody(shape))
+    SetShapeLocalTransform(shape, TransformToLocalTransform(transform, Transform(center, transform.rot)))
+end
+
 function client.init()
     if FindVehicle() >= 0 then return end
     preview = true
@@ -40,10 +45,15 @@ function client.tick()
     if not preview then return end
     preview = false
 
-    delete_spawn_marks()
-    for _, wheel in ipairs(GetEntityChildren(FindVehicle(), "", true, "wheel")) do
+    local previewed = FindVehicle()
+    local body = GetVehicleBody(previewed)
+    local center = TransformToParentPoint(GetBodyTransform(body), GetBodyCenterOfMass(body))
+    for _, shape in ipairs(FindShapes("ava_spawn_mark")) do
+        hide_preview_shape(shape, center)
+    end
+    for _, wheel in ipairs(GetEntityChildren(previewed, "", true, "wheel")) do
         for _, shape in ipairs(GetEntityChildren(wheel, "", true, "shape")) do
-            Delete(shape)
+            hide_preview_shape(shape, center)
         end
     end
 end

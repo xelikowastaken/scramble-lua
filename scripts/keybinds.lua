@@ -48,7 +48,7 @@ local weapon_controls = {
 local misc_controls = {
 	{title = "UI Controls", reset = true, code = "ui_controls", type = "toggle"},
 	{title = "UI Flight Display", reset = true, code = "ui_flight_display", type = "toggle"},
-	{title = "UI Helicopter HUD", reset = true, code = "cockpit_hud", type = "toggle"},
+	{title = "UI Aircraft HUD", reset = true, code = "cockpit_hud", type = "toggle"},
 	{title = "UI Flight Unit", reset = 1, code = "ui_flight_unit", type = "multi", choises = {"metric", "imperial"}, index = 1},
 }
 local sound_controls = {

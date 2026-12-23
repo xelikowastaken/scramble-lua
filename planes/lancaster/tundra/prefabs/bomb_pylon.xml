@@ -1,0 +1,10 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/planes/lancaster/tundra/prefabs/bomb_pylon.xml" pos="-0.1 0.0 0.1" rot="0.0 0.0 0.0">
+		<vox pos="0.0 -0.0 0.5" file="MOD/planes/lancaster/tundra/vox/plane.vox" object="pylon">
+			<vox pos="0.0 0.3 -0.5" file="MOD/planes/lancaster/tundra/vox/plane.vox" object="pylon1">
+				<light pos="0.05 0.1 -0.1" rot="0.0 90.0 0.0" scale="0"/>
+			</vox>
+		</vox>
+		<vox pos="0.0 -0.0 -0.5" file="MOD/planes/lancaster/tundra/vox/plane.vox" object="pylon"/>
+	</group>
+</prefab>

@@ -63,7 +63,7 @@ function create_controls_ui_groups()
 	if hasLandingLights then
 		table.insert(systems, {control_label("landinglight_key"), "Landing Lights"})
 	end
-	if hasWeapons and param.type == "helicopter" and not gamepad_active() then
+	if (hasWeapons or param.type == "plane") and not gamepad_active() then
 		table.insert(systems, {control_label("hud_key"), "HUD"})
 	end
 	if hasVTOL then
@@ -235,7 +235,7 @@ function instruments_ui()
 		local multiplier = 4
 		local yaw = (aircraft.euler[2] + 180) % 360 - 180
 
-		if aircraft.inside and aircraft.startup and not helicopter_hud_visible() then
+		if aircraft.inside and aircraft.startup and not aircraft_hud_visible() then
 			instrument_lerp = lerp_animate(instrument_lerp, h + top_margin, 0.1)
 		else
 			instrument_lerp = lerp_animate(instrument_lerp, 0, 0.1)
@@ -410,11 +410,17 @@ function emergency_handler()
 			if pull_up then
 				table.insert(emergency_states, {text = "pull up", colour = Vec(1, 0.15, 0.1)})
 				warning_loop = warning_loop or LoadLoop("MOD/sounds/system/pullup.ogg")
-				PlayLoop(warning_loop, GetCameraTransform().pos, 0.8 * sound_volume())
+				PlayLoop(warning_loop, GetCameraTransform().pos, sound_volume())
 			elseif stalling then
 				table.insert(emergency_states, {text = "stall", colour = Vec(1, 0.6, 0.1)})
 			end
 		end
+	end
+
+	if aircraft_hud_visible() then
+		aircraft_warnings_ui(emergency_states)
+		emergency_states = {}
+		return
 	end
 
 	UiPush()
@@ -458,8 +464,8 @@ function controls_ui_tick()
 end
 
 function controls_ui(groups)
-	if helicopter_hud_enabled() then
-		helicopter_hints_ui(groups)
+	if aircraft_hud_enabled() then
+		aircraft_hints_ui(groups)
 		return
 	end
 

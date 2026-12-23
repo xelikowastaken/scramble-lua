@@ -1,0 +1,504 @@
+<prefab version="1.5.4">
+	<group name="instance=MOD/planes/f4/aircraft.xml" pos="-20.0 2.45 80.8" rot="0.0 0.0 0.0">
+		<group pos="-0.1 2.7 0.1" prop0="texture = 16 0.9">
+			<script pos="0.0 0.1 0.0" file="MOD/scripts/ava.lua" param0="terminal_velocity=45" param1="lift_force=0.25" param2="aircraft=plane" param3="yaw_strength=0.004" param4="exhaust_power=20" param5="landing_speed=1.3" param6="acceleration=0.07" param7="aircraft_type=plane" param8="landing_order_bool=1, 1" param9="exhaust_end_scale=0.3" param10="exhaust_init_scale=0.5" param11="pitch_strength=0.005" param12="auto_stabilisation=0.005" param13="roll_strength=0.03" param14="folder=f4" param15="name=f4" param16="debug=false" param17="landing_order_index=1, 2" param18="exhaust_type=jet" param19="exhaust_duration=0.2" param20="brake_force=0.25">
+				<vehicle pos="0.0 -0.5 0.0" rot="0.0 0.0 0.0" sound="MOD/sounds/native-vehicle/quiet">
+					<body pos="-0.0 0.3 -0.3" dynamic="true">
+						<rig name="driver" tags="driver sort=0" pos="0.05 -0.15 -5.75" rot="0.0 -90.0 0.0">
+							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
+							<location name="ik_head" tags="ik_head" pos="-0.05 1.15 0.0" rot="0.0 180.0 0.0"/>
+						</rig>
+						<rig name="passenger" tags="sort=1" pos="0.05 0.05 -3.95" rot="0.0 -90.0 0.0">
+							<location name="seat" tags="seat" pos="0.05 0.4 0.0" rot="0.0 90.0 0.0"/>
+							<location name="ik_head" tags="ik_head" pos="-0.05 1.15 0.0" rot="0.0 180.0 0.0"/>
+						</rig>
+						<vox pos="0 -1.2 0.1" density="50" strength="10" file="MOD/planes/f4/tundra/vox/plane.vox" object="hull">
+							<vox tags="interior=5065_5095_4605_5065_5125_4655_5065_5095_4645_5065_5115_4625_5065_5115_4595_5065_5095_4625_5065_5115_4645_5065_5105_4655" pos="0.55 2.1 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_0"/>
+							<vox tags="interior=5065_5095_4605_5065_5085_4665_5075_5085_4635_5065_5075_4595_5065_5075_4615_5065_5095_4625_5065_5075_4645_5065_5095_4645" pos="0.65 2 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_1"/>
+							<vox tags="interior=4945_5095_4605_4945_5125_4655_4945_5095_4645_4945_5115_4625_4945_5115_4595_4945_5095_4625_4945_5115_4645_4945_5105_4655" pos="-0.45 2.1 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_2"/>
+							<vox tags="interior=4945_5095_4605_4945_5085_4665_4935_5085_4635_4945_5075_4595_4945_5075_4615_4945_5095_4625_4945_5075_4645_4945_5095_4645" pos="-0.55 2 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_3"/>
+							<vox tags="interior=5065_5095_4585_5025_5165_4525_5035_5105_4535_5055_5125_4555_5065_5095_4545_5065_5115_4575_5035_5125_4545_5065_5095_4565" pos="0.35 2.1 -4.55" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_4"/>
+							<vox tags="interior=5075_5055_4425_5035_5035_4445_5055_5025_4415_5065_5035_4445_5075_5055_4445_5035_5035_4425_5065_5035_4425_5055_5025_4435" pos="0.55 1.5 -5.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_5"/>
+							<vox tags="interior=5065_5075_4455_5075_5055_4485_5065_5085_4485_5075_5055_4455_5075_5075_4475_5065_5085_4465_5075_5065_4465_5075_5055_4475" pos="0.6 1.75 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_6"/>
+							<vox tags="interior=5065_5095_4585_5055_5025_4525_5075_5085_4525_5035_5065_4535_5055_5035_4565_5025_5025_4545_5065_5075_4555_5065_5055_4515" pos="0.45 1.4 -4.55" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_7"/>
+							<vox tags="interior=4945_5095_4585_4985_5165_4525_4965_5105_4535_4955_5115_4565_4945_5095_4545_4975_5155_4545_4965_5125_4545_4945_5115_4585" pos="-0.3 2.1 -4.55" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_8"/>
+							<vox tags="interior=4935_5055_4425_4965_5025_4445_4965_5035_4415_4945_5035_4435_4935_5055_4445_4945_5035_4415_4935_5045_4435_4935_5045_4415" pos="-0.5 1.5 -5.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_9"/>
+							<vox tags="interior=4945_5075_4455_4935_5055_4485_4945_5085_4485_4935_5055_4455_4935_5075_4475_4945_5085_4465_4935_5065_4465_4935_5055_4475" pos="-0.5 1.75 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_10"/>
+							<vox tags="interior=4945_5095_4585_4955_5025_4525_4935_5085_4525_4995_5055_4545_4955_5045_4565_4965_5065_4535_4985_5025_4545_4945_5085_4555" pos="-0.3 1.4 -4.55" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_11"/>
+							<vox tags="interior=5075_5055_4415_5045_5025_4385_5075_5045_4385_5055_5025_4415_5065_5035_4405_5075_5045_4405_5065_5035_4385_5075_5055_4395" pos="0.55 1.5 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_12"/>
+							<vox tags="interior=4935_5055_4415_4995_5025_4405_4955_5035_4385_4965_5035_4415_4935_5055_4385_4965_5055_4395_4945_5035_4405_4935_5045_4405" pos="-0.3 1.5 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_13"/>
+							<vox tags="interior=5075_5055_4455_5035_5045_4485_5045_5025_4455_5075_5045_4485_5065_5035_4465_5055_5035_4485_5035_5035_4465_5075_5055_4475" pos="0.55 1.5 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_14"/>
+							<vox tags="interior=4945_5075_4575_4965_5065_4585_4965_5065_4565_4955_5065_4575_4945_5085_4565_4945_5075_4585_4955_5065_4585_4965_5065_4575" pos="-0.45 1.9 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_15"/>
+							<vox tags="interior=4935_5055_4455_4965_5025_4485_4935_5045_4485_4955_5025_4455_4945_5035_4475_4935_5045_4465_4945_5035_4455_4955_5025_4475" pos="-0.5 1.5 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_16"/>
+							<vox tags="interior=5055_5105_4495_5035_5155_4515_5045_5105_4515_5065_5095_4505_5065_5095_4485_5035_5105_4505_5055_5095_4515_5045_5145_4515" pos="0.4 2.1 -5.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_17"/>
+							<vox tags="interior=5065_5085_4665_5005_5035_4725_5035_5085_4715_5055_5035_4705_5045_5065_4685_5005_5075_4725_5035_5055_4715_5025_5025_4715" pos="0.3 1.5 -3.2" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_18"/>
+							<vox tags="interior=5065_5095_4665_5015_5165_4725_5025_5095_4725_5055_5145_4685_5055_5105_4705_5035_5135_4715_5005_5125_4725_5065_5125_4665" pos="0.3 2.1 -3.2" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_19"/>
+							<vox tags="interior=4955_5105_4495_4975_5155_4515_4955_5095_4515_4975_5105_4505_4945_5095_4485_4945_5095_4505_4965_5105_4515_4945_5095_4495" pos="-0.3 2.1 -5.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_20"/>
+							<vox tags="interior=5065_5075_4655_5045_5065_4625_5065_5075_4625_5045_5065_4655_5055_5065_4645_5065_5085_4665_5065_5075_4645_5055_5065_4635" pos="0.5 1.9 -3.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_21"/>
+							<vox tags="interior=4945_5085_4665_4995_5035_4725_4955_5025_4685_4975_5085_4715_4955_5055_4705_4975_5075_4675_4995_5065_4725_4955_5085_4695" pos="-0.25 1.5 -3.2" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_22"/>
+							<vox tags="interior=4945_5095_4665_4995_5165_4725_4985_5095_4725_4955_5145_4685_4955_5105_4705_4975_5135_4715_4945_5125_4665_4995_5125_4725" pos="-0.25 2.1 -3.2" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_23"/>
+							<vox tags="interior=4945_5075_4655_4965_5075_4625_4965_5065_4655_4945_5075_4635_4955_5075_4645_4945_5085_4665_4945_5075_4645_4955_5065_4655" pos="-0.45 1.9 -3.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_24"/>
+							<vox tags="interior=5065_5085_4485_5055_5025_4525_5075_5045_4495_5065_5075_4515_5055_5025_4495_5065_5045_4515_5075_5025_4515_5075_5065_4485" pos="0.6 1.4 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_25"/>
+							<vox tags="interior=5075_5055_4375_5045_5025_4355_5055_5065_4345_5075_5035_4345_5065_5035_4375_5075_5055_4355_5045_5025_4375_5065_5025_4355" pos="0.55 1.4 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_26"/>
+							<vox tags="interior=4945_5085_4485_4955_5025_4525_4935_5045_4495_4945_5075_4515_4955_5025_4495_4945_5045_4515_4935_5025_4515_4935_5065_4485" pos="-0.5 1.4 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_27"/>
+							<vox tags="interior=4935_5055_4375_4965_5025_4355_4935_5035_4345_4965_5035_4385_4945_5065_4345_4945_5035_4375_4945_5025_4355_4935_5055_4355" pos="-0.45 1.4 -6.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_28"/>
+							<vox tags="interior=5075_5055_4485_5055_5025_4525_5035_5045_4485_5065_5055_4515_5065_5025_4495_5065_5035_4515_5055_5035_4485_5045_5035_4495" pos="0.55 1.4 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_29"/>
+							<vox tags="interior=4935_5055_4485_4955_5025_4525_4975_5035_4485_4945_5055_4515_4945_5025_4495_4945_5035_4515_4965_5025_4495_4945_5035_4485" pos="-0.45 1.4 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_30"/>
+							<vox tags="interior=5065_5055_4345_5035_5025_4325_5035_5065_4335_5075_5025_4335_5055_5045_4325_5055_5025_4325_5035_5045_4325_5075_5045_4335" pos="0.5 1.4 -6.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_31"/>
+							<vox tags="interior=4945_5055_4335_4965_5025_4325_4935_5025_4345_4945_5035_4325_4965_5055_4325_4935_5045_4345_4965_5065_4335_4955_5045_4325" pos="-0.5 1.4 -6.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_32"/>
+							<vox tags="interior=5045_5015_4505_5005_4995_4495_5065_4985_4485_5075_5005_4515_5035_4985_4495_5055_4985_4515_5065_5015_4495_5055_5015_4525" pos="0.35 1.1 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_33"/>
+							<vox tags="interior=4965_5015_4505_4945_4985_4485_4995_4995_4495_4935_5005_4515_4955_4985_4515_4965_5005_4485_4945_5015_4495_4955_5015_4525" pos="-0.3 1.1 -5.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_34"/>
+							<vox tags="interior=5075_5015_4345_5035_4995_4335_5065_4985_4335_5055_5015_4325_5065_4995_4355_5035_5015_4325_5055_4995_4325_5045_4985_4345" pos="0.5 1.1 -6.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_35"/>
+							<vox tags="interior=5055_5015_4525_5065_4985_4525_5075_5005_4525_5065_4995_4535_5065_5015_4535_5055_4995_4525_5075_4995_4525_5075_5015_4525" pos="0.65 1.1 -4.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_36"/>
+							<vox tags="interior=4935_5015_4345_4965_4985_4335_4965_5015_4325_4945_4995_4355_4945_4995_4325_4945_5015_4325_4955_5005_4325_4935_4995_4345" pos="-0.5 1.1 -6.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_37"/>
+							<vox tags="interior=4955_5015_4525_4945_4985_4525_4935_5005_4525_4945_4995_4535_4945_5015_4535_4955_4995_4525_4935_4995_4525_4935_5015_4525" pos="-0.55 1.1 -4.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_38"/>
+							<vox tags="interior=5075_4995_4485_5065_4995_4425_5065_5005_4455_5065_4985_4465_5065_4985_4445_5065_5005_4475_5075_4995_4435_5065_4985_4485" pos="0.65 1.1 -5.5" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_39"/>
+							<vox tags="interior=4935_4995_4485_4945_4995_4425_4975_4995_4465_4945_5005_4455_4965_4985_4485_4965_4985_4445_4945_4985_4465_4945_4985_4445" pos="-0.45 1.1 -5.5" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_40"/>
+							<vox tags="interior=5065_5075_4605_5045_5065_4625_5045_5075_4595_5065_5075_4625_5055_5065_4605_5055_5065_4615_5065_5075_4615_5045_5065_4605" pos="0.5 1.9 -4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_41"/>
+							<vox tags="interior=4945_5075_4605_4965_5075_4625_4965_5065_4595_4945_5075_4625_4955_5075_4615_4955_5065_4605_4965_5075_4615_4945_5075_4595" pos="-0.45 1.9 -4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_42"/>
+							<vox tags="interior=4965_5105_4535_4995_5125_4545_4995_5095_4545_4965_5125_4545_4975_5095_4535_4975_5115_4535_4985_5105_4545_4985_5115_4545" pos="-0.2 2.1 -4.6" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_43"/>
+							<vox tags="interior=4985_5015_4335_4965_4985_4345_4995_4995_4345_4965_5005_4325_4975_4995_4335_4995_5005_4335_4985_5005_4325_4975_5015_4325" pos="-0.2 1.1 -6.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_44"/>
+							<vox tags="interior=4985_5025_4335_4965_5065_4335_4995_5065_4345_4965_5035_4325_4995_5045_4335_4975_5055_4325_4985_5055_4335_4975_5025_4325" pos="-0.2 1.4 -6.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_45"/>
+							<vox tags="interior=5005_5015_4335_5035_4995_4335_5005_4995_4345_5035_5015_4325_5015_5005_4335_5025_5015_4335_5025_5005_4325_5005_5005_4335" pos="0.15 1.2 -6.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_46"/>
+							<vox tags="interior=5005_5025_4335_5035_5065_4335_5005_5065_4345_5035_5025_4325_5025_5045_4335_5005_5045_4335_5025_5065_4345_5015_5055_4335" pos="0.15 1.4 -6.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_47"/>
+							<vox tags="interior=4985_5065_4545_4965_5085_4535_4965_5055_4535_4995_5085_4545_4985_5055_4535_4995_5055_4545_4975_5065_4535_4985_5075_4545" pos="-0.2 1.75 -4.6" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_48"/>
+							<vox tags="interior=5005_5065_4545_5035_5035_4535_5035_5085_4535_5015_5035_4555_5025_5055_4535_5015_5085_4545_5005_5045_4545_5025_5065_4545" pos="0.15 1.55 -4.6" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_49"/>
+							<vox tags="interior=5015_5095_4545_5035_5125_4545_5005_5125_4545_5035_5105_4535_5005_5105_4545_5015_5115_4545_5025_5105_4545_5035_5095_4535" pos="0.15 2.1 -4.6" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_50"/>
+							<vox tags="interior=4965_5035_4415_4995_5015_4445_4965_5025_4445_4995_5025_4415_4975_5035_4435_4985_5025_4425_4985_5015_4435_4975_5025_4435" pos="-0.2 1.4 -5.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_51"/>
+							<vox tags="interior=4975_5035_4455_4995_5085_4485_4995_5045_4485_4965_5025_4485_4995_5015_4465_4995_5065_4485_4985_5025_4475_4965_5025_4465" pos="-0.2 1.4 -5.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_52"/>
+							<vox tags="interior=4975_5045_4615_4995_5045_4585_4995_5035_4625_4995_5045_4605_4985_5035_4615_4975_5055_4605_4985_5045_4595_4975_5045_4625" pos="-0.1 1.6 -4.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_53"/>
+							<vox tags="interior=5005_5035_4615_5035_5055_4605_5005_5045_4585_5025_5035_4625_5015_5045_4605_5035_5045_4625_5025_5045_4595_5005_5035_4625" pos="0.15 1.6 -4.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_54"/>
+							<vox tags="interior=5005_5035_4625_5035_5045_4645_4975_5045_4645_5005_5045_4655_5025_5035_4625_4985_5035_4625_5015_5035_4645_4995_5035_4645" pos="0.05 1.6 -3.7" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_55"/>
+							<vox tags="interior=5005_5015_4435_5035_5035_4425_5005_5025_4405_5025_5015_4445_5025_5025_4415_5015_5025_4425_5035_5025_4445_5005_5025_4425" pos="0.15 1.4 -5.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_56"/>
+							<vox tags="interior=5005_5015_4455_5015_5085_4485_5005_5045_4485_5035_5025_4465_5015_5025_4475_5015_5065_4485_5025_5015_4455_5015_5015_4465" pos="0.15 1.4 -5.45" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_57"/>
+							<vox tags="interior=4935_5055_4385_4945_5075_4415_4955_5075_4375_4935_5055_4415_4955_5065_4395_4945_5075_4395_4945_5065_4375_4935_5065_4405" pos="-0.5 1.75 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_58"/>
+							<vox tags="interior=4935_5055_4415_4945_5075_4445_4935_5055_4445_4945_5075_4415_4935_5065_4425_4935_5065_4435_4935_5055_4425_4935_5055_4435" pos="-0.55 1.75 -5.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_59"/>
+							<vox tags="interior=5055_5075_4375_5075_5055_4415_5075_5055_4385_5065_5075_4405_5065_5075_4385_5065_5065_4375_5075_5065_4405_5065_5075_4415" pos="0.6 1.75 -6.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_60"/>
+							<vox tags="interior=5065_5075_4415_5075_5055_4445_5065_5075_4445_5075_5055_4415_5075_5065_4425_5075_5065_4435_5065_5075_4425_5065_5075_4435" pos="0.6 1.75 -5.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f4/vox/interior.vox" object="interior_61"/>
+							<group name="doors" pos="0.1 2 -4.7" rot="0 90 0">
+								<body tags="openable enter open=1.5 auto" pos="1.0 0.0 -0.1" dynamic="true">
+									<vox pos="0 0 0" file="MOD/planes/f4/tundra/vox/plane.vox" object="canopy_front" rot="0 -90 0">
+										<joint pos="0.05 0.9 0.8" type="hinge" limits="0 65" rot="0 90 0"/>
+									</vox>
+								</body>
+								<body tags="openable enter open=1.5 auto" pos="-0.9 0.4 -0.1" dynamic="true">
+									<vox pos="0 0 0" file="MOD/planes/f4/tundra/vox/plane.vox" object="canopy_rear" rot="0 -90 0">
+										<joint pos="0.05 0.6 0.9" type="hinge" limits="0 65" rot="0 90 0"/>
+									</vox>
+								</body>
+							</group>
+							<group name="ground" pos="0 -0.85 -7.1" rot="0 90 0" prop0="tags = ground" prop1="color = 1 0 0">
+								<wheel pos="-0.1 -0.2 0.05" rot="0.0 -90.0 0.0">
+									<voxbox tags="invisible" pos="-0.35 -0.05 0.05" rot="0.0 90.0 0.0" size="1 1 7"/>
+								</wheel>
+								<group pos="-9.35 -0.25 0.0">
+									<wheel pos="0.0 0.05 -3.4" rot="0.0 -90.0 0.0">
+										<voxbox tags="invisible" pos="-0.35 -0.05 0.05" rot="0.0 90.0 0.0" size="1 1 7"/>
+									</wheel>
+									<wheel pos="0.0 0.05 3.55" rot="0.0 -90.0 0.0">
+										<voxbox tags="invisible" pos="-0.4 -0.05 0.05" rot="0.0 90.0 0.0" size="1 1 7"/>
+									</wheel>
+									<wheel pos="0.0 0.05 -1.25" rot="0.0 -90.0 0.0">
+										<voxbox tags="invisible" pos="-0.35 -0.05 0.05" rot="0.0 90.0 0.0" size="1 1 7"/>
+									</wheel>
+									<wheel pos="-0.0 0.05 1.35" rot="0.0 -90.0 0.0">
+										<voxbox tags="invisible" pos="-0.35 -0.05 0.05" rot="0.0 90.0 0.0" size="1 1 7"/>
+									</wheel>
+								</group>
+							</group>
+							<group name="wheels" pos="0.1 -1.6 -2.4" rot="0 90 0" prop0="tags = landinggear">
+								<body tags="landing=2 open=2.5 close=2" pos="5.1 1.7 -0.1" rot="-180.0 -180.0 70.0" dynamic="true">
+									<vox pos="-0.5638 0.2052 0" file="MOD/planes/f4/tundra/vox/plane.vox" object="door_nose" rot="-110 -90 0">
+										<joint pos="0.05 0.6 0" rot="-180 90 -70" type="hinge" size="0.1" limits="0 110"/>
+									</vox>
+								</body>
+								<body tags="landing=2" pos="2.2 2.0 0.3" rot="-90.0 0.0 0.0" dynamic="true">
+									<vox pos="1.0 -0.3 -0.3" rot="0.0 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="landing0">
+										<joint pos="-1.1 0.3 0.3" rot="0 90.0 0.0" type="hinge" size="0.2" limits="0 90"/>
+									</vox>
+								</body>
+								<body tags="landing=1" pos="4.65 0.0 -0.1" rot="0.0 0.0 0.0" dynamic="true">
+									<vox pos="-0.1 0.4 0.1" file="MOD/planes/f4/tundra/vox/plane.vox" object="front_wheel"/>
+									<group pos="0.0 0.2 0.0" rot="0.0 0.0 0.0">
+										<group pos="-0.1 -0.0 0.2">
+											<vox tags="wheel" pos="0.0 0.0 -0.005" file="MOD/planes/f4/tundra/vox/plane.vox" object="ll"/>
+											<vox tags="wheel" pos="0.1 0.0 -0.295" rot="0.0 -180.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="ll"/>
+										</group>
+									</group>
+									<vox pos="-0.25 0.5 0" file="MOD/planes/f4/tundra/vox/plane.vox" object="leg_nose" rot="0 -90 0">
+										<joint pos="0.05 1.75 -0.5" rot="0 -90 -90" type="hinge" size="0.3" limits="0 95"/>
+									</vox>
+								</body>
+								<body tags="landing=2" pos="-4.2 1.9 1.1" rot="90.0 0.0 0.0" dynamic="true">
+									<vox pos="0.0 -0.0 0.6" file="MOD/planes/f4/tundra/vox/plane.vox" object="landing2">
+										<joint pos="0.1 0.0 -0.6" rot="0.0 -90.0 0.0" type="hinge" limits="0 90"/>
+									</vox>
+								</body>
+								<body tags="landing=1" pos="-4.65 0.2 3.3" rot="0.0 0.0 0.0" dynamic="true">
+									<vox tags="wheel" pos="0.0 0.0 0.1" file="MOD/planes/f4/tundra/vox/plane.vox" object="back_wheel"/>
+									<vox pos="-0.15 0.5 -0.2" file="MOD/planes/f4/tundra/vox/plane.vox" object="leg_r" rot="0 -90 0">
+										<joint pos="0.25 1.5 -0.15" rot="0 0 -90" type="hinge" size="0.2" limits="0 92.5"/>
+									</vox>
+								</body>
+								<body tags="landing=2" pos="-4.7 2.1 3.5" rot="-100.0 0.0 0.0" dynamic="true">
+									<vox pos="0.3 0.1273 -1.2976" file="MOD/planes/f4/tundra/vox/plane.vox" object="door_r" rot="180 90 -80">
+										<joint pos="-0.1 1.3 0.4" rot="0 0 -80" type="hinge" limits="0 100"/>
+									</vox>
+								</body>
+								<body tags="landing=2" pos="-4.2 1.9 -1.2" rot="-90.0 0.0 0.0" dynamic="true">
+									<vox pos="0.0 -0.0 -0.5" file="MOD/planes/f4/tundra/vox/plane.vox" object="landing5">
+										<joint pos="0.1 0.0 0.5" rot="0.0 90.0 0.0" type="hinge" limits="0 90"/>
+									</vox>
+								</body>
+								<body tags="landing=2" pos="-4.7 2.1 -3.6" rot="-80.0 0.0 0.0" dynamic="true">
+									<vox pos="0.3 -0.0288 -1.315" file="MOD/planes/f4/tundra/vox/plane.vox" object="door_l" rot="0 -90 -80">
+										<joint pos="0.2 1.3 0.4" rot="0 180 -80" type="hinge" limits="0 100"/>
+									</vox>
+								</body>
+								<body tags="landing=1" pos="-4.65 0.2 -3.4" rot="0.0 180.0 0.0" dynamic="true">
+									<vox tags="wheel" pos="0.0 0.0 0.1" file="MOD/planes/f4/tundra/vox/plane.vox" object="back_wheel"/>
+									<vox pos="0.15 0.5 -0.2" file="MOD/planes/f4/tundra/vox/plane.vox" object="leg_l" rot="0 90 0">
+										<joint pos="-0.25 1.5 -0.15" rot="0 -180 -90" type="hinge" size="0.2" limits="0 92.5"/>
+									</vox>
+								</body>
+							</group>
+							<group name="player" pos="0.1 -0.4 0.2" rot="0 90 0">
+								<location name="exit" tags="exit" pos="6.3 -0.5 2.2"/>
+							</group>
+							<group name="surfaces" pos="0.1 0.5 7.7" rot="0 90 0">
+								<group name="flap" pos="3.4 0.1 0.0">
+									<body name="flap" pos="0.0 0.0 -2.7" dynamic="true">
+										<vox pos="-0.1 -0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="left_flap">
+											<joint tags="surface=flap" pos="0.6 0.22 0.0" rot="0.0 -165.0 0.0" type="hinge" size="0.2" limits="0 45"/>
+										</vox>
+									</body>
+									<body name="flap" pos="0.0 0.0 2.6" dynamic="true">
+										<vox pos="-0.1 -0.0 -0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="right_flap">
+											<joint tags="surface=flap" pos="0.6 0.22 0.0" rot="0.0 165.0 0.0" type="hinge" size="0.2" limits="0 45"/>
+										</vox>
+									</body>
+								</group>
+								<group name="aileron" pos="2.9 0.1 0.0">
+									<body name="aileron" pos="0.0 0.0 4.5" dynamic="true">
+										<vox pos="0.0 0.0 -0.2" file="MOD/planes/f4/tundra/vox/plane.vox" object="right_aileron">
+											<joint tags="surface=aileron" pos="0.55 0.12 0.05" rot="0.0 170.0 0.0" type="hinge" size="0.15" limits="-20 20"/>
+										</vox>
+									</body>
+									<body name="aileron" pos="0.2 0.0 -4.6" dynamic="true">
+										<vox pos="-0.2 0.0 0.2" file="MOD/planes/f4/tundra/vox/plane.vox" object="left_aileron">
+											<joint tags="surface=aileron invert" pos="0.55 0.12 0.05" rot="0.0 -170.0 0.0" type="hinge" size="0.15" limits="-20 20"/>
+										</vox>
+									</body>
+								</group>
+								<group name="spoiler" pos="3.7 0.1 0.0">
+									<body name="spoiler" pos="-0.1 0.1 4.5" dynamic="true">
+										<vox pos="0.1 0.0 -0.2" file="MOD/planes/f4/tundra/vox/plane.vox" object="right_spoiler">
+											<joint tags="surface=spoiler" pos="0.25 0.13 -0.002" rot="180.0 170.0 0.0" type="hinge" size="0.25" limits="0 70"/>
+											<vox pos="-0.2 0.0 0.0" collide="false" file="MOD/planes/f4/tundra/vox/plane.vox" object="right_spoiler2"/>
+										</vox>
+									</body>
+									<body name="spoiler" pos="-0.1 0.1 -5.0" dynamic="true">
+										<vox pos="0.1 0.0 0.6" file="MOD/planes/f4/tundra/vox/plane.vox" object="left_spoiler">
+											<joint tags="surface=spoiler" pos="0.25 0.13 -0.002" rot="-180.0 -170.0 0.0" type="hinge" size="0.25" limits="0 70"/>
+											<vox pos="-0.2 0.0 0.0" collide="false" file="MOD/planes/f4/tundra/vox/plane.vox" object="left_spoiler2"/>
+										</vox>
+									</body>
+									<body name="spoiler" pos="0.9 -0.2 2.8" dynamic="true">
+										<vox pos="0.1 0.0 -0.2" file="MOD/planes/f4/tundra/vox/plane.vox" object="bot_brake">
+											<joint tags="surface=spoiler" pos="0.4 0.0 -0.4" rot="0.0 180.0 0.0" type="hinge" size="0.1" limits="0 80"/>
+										</vox>
+									</body>
+									<body name="spoiler" pos="0.9 -0.2 -2.5" dynamic="true">
+										<vox pos="0.1 0.0 -0.2" file="MOD/planes/f4/tundra/vox/plane.vox" object="bot_brake">
+											<joint tags="surface=spoiler" pos="0.4 0.0 0.4" rot="0.0 180.0 0.0" type="hinge" size="0.1" limits="0 80"/>
+										</vox>
+									</body>
+								</group>
+								<group pos="-3.4 2.4 -0.1">
+									<body name="rudder" pos="-0.6 0.1 0.1" dynamic="true">
+										<vox pos="0.7 -0.1 -0.1" file="MOD/planes/f4/tundra/vox/plane.vox" object="rudder" rot="0 -90 0" strength="10">
+											<joint tags="surface=rudder" pos="0.05 1.62 -0.4" rot="90 -90 0" type="hinge" size="0.2" limits="-15 15"/>
+										</vox>
+									</body>
+								</group>
+							</group>
+							<group name="wings" pos="0.1 -0.4 0" rot="0 90 0">
+								<vox tags="surface=vertical" pos="-8.7 3.3 -0.1" strength="10" file="MOD/planes/f4/tundra/vox/plane.vox" object="fin" rot="0 -90 0"/>
+								<group name="ends">
+									<group name="left" pos="-3.6 0.9 -5.3" rot="10">
+										<vox tags="surface=left" pos="0 -0.2084 -1.1818" file="MOD/planes/f4/tundra/vox/plane.vox" object="wingtip_l" rot="0 -90 10" strength="10">
+											<light tags="stream" pos="-1.1288 0.6137 1.2" scale="0" rot="10 90 0"/>
+										</vox>
+									</group>
+									<group name="right" pos="-3.6 0.9 5.2" rot="-10">
+										<vox tags="surface=right" pos="0 -0.191 1.0833" file="MOD/planes/f4/tundra/vox/plane.vox" object="wingtip_r" rot="0 -90 -10" strength="10">
+											<light tags="stream" pos="1.2288 0.6137 1.2" scale="0" rot="-10 90 0"/>
+										</vox>
+									</group>
+								</group>
+								<vox tags="surface=left" pos="-1.4 0.8 -3.5" file="MOD/planes/f4/tundra/vox/plane.vox" object="wing_l" rot="0 -90 0" strength="10"/>
+								<vox tags="surface=right" pos="-1.4 0.8 3.4" file="MOD/planes/f4/tundra/vox/plane.vox" object="wing_r" rot="0 -90 0" strength="10"/>
+								<body name="elevator" pos="-10 1.8348 -1.6749" dynamic="true" rot="-25 0 0">
+									<vox tags="surface=horizontal" pos="-0.3 -0.4802 -0.4723" file="MOD/planes/f4/tundra/vox/plane.vox" object="stab_l" rot="0 -90 -25" strength="10">
+										<joint tags="surface=elevator" pos="1.126 1.1873 -0.2" rot="25 -90 0" type="hinge" size="0.2" limits="-20 20"/>
+									</vox>
+								</body>
+								<body name="elevator" pos="-10 1.6658 1.9375" dynamic="true" rot="25 0 0">
+									<vox tags="surface=horizontal" pos="-0.3 -0.4803 0.0722" file="MOD/planes/f4/tundra/vox/plane.vox" object="stab_r" rot="0 -90 25" strength="10">
+										<joint tags="surface=elevator invert" pos="-1.1259 1.1874 -0.2" rot="-25 -90 0" type="hinge" size="0.2" limits="-20 20"/>
+									</vox>
+								</body>
+							</group>
+							<group name="exhaust" pos="-0.8 0.2 6.7" rot="0 90 0">
+								<light tags="exhaust=1" pos="0.0421 0.5945 0" rot="-4 90 0" scale="0"/>
+								<light tags="exhaust=2" pos="0.0421 0.5945 1.7" rot="-4 90 0" scale="0"/>
+								<vox pos="-0.5 -0.1 1.7" file="MOD/planes/f4/tundra/vox/plane.vox" object="nozzle_r" strength="10" rot="0 -90 0"/>
+								<vox pos="-0.5 -0.1 0" file="MOD/planes/f4/tundra/vox/plane.vox" object="nozzle_l" strength="10" rot="0 -90 0"/>
+							</group>
+							<group name="engines" pos="-0.8 1.3 5.7" rot="0 90 6.3">
+								<group name="instance=MOD/planes/f4/tundra/prefabs/engine.xml" pos="2.3 -1.0 1.7" rot="0.0 0.0 0.0">
+									<vox tags="engine=2" pos="-0.1 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="engine2">
+										<group pos="2.2 0.1 0.0">
+											<body pos="0.0 0.0 0.0" dynamic="true">
+												<voxbox pos="-0.1 0.35 -0.05" size="2 1 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour">
+													<joint pos="0.0 0.05 0.05" rot="0.0 90.0 0.0" type="hinge"/>
+													<group pos="0.2 -0.35 0.05">
+														<group pos="0.0 0.4 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="180.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-90.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="90.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="135.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-45.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-135.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="-0.1 0.4 0.0" rot="-45.0 180.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+													</group>
+												</voxbox>
+											</body>
+											<body pos="-4.5 0.0 0.0" dynamic="true">
+												<voxbox pos="0.0 0.35 -0.05" size="2 1 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour">
+													<joint pos="0.2 0.05 0.05" rot="0.0 90.0 0.0" type="hinge"/>
+													<group pos="0.1 -0.35 0.05">
+														<group pos="0.0 0.4 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="180.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-90.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="90.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="135.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-45.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-135.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="-0.1 0.4 0.0" rot="-45.0 180.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+													</group>
+												</voxbox>
+											</body>
+										</group>
+									</vox>
+								</group>
+								<group name="instance=MOD/planes/f4/tundra/prefabs/engine.xml" pos="2.3 -1.0 0.0" rot="0.0 0.0 0.0">
+									<vox tags="engine=1" pos="-0.1 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="engine2">
+										<group pos="2.5 0.0 1.0">
+											<body pos="-0.3 0.1 -1.0" dynamic="true">
+												<voxbox pos="-0.1 0.35 -0.05" size="2 1 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour">
+													<joint pos="0.0 0.05 0.05" rot="0.0 90.0 0.0" type="hinge"/>
+													<group pos="0.2 -0.35 0.05">
+														<group pos="0.0 0.4 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="180.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-90.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="90.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="135.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-45.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-135.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="-0.1 0.4 0.0" rot="-45.0 180.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+													</group>
+												</voxbox>
+											</body>
+											<body pos="-4.8 0.1 -1.0" dynamic="true">
+												<voxbox pos="0.0 0.35 -0.05" size="2 1 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour">
+													<joint pos="0.2 0.05 0.05" rot="0.0 90.0 0.0" type="hinge"/>
+													<group pos="0.1 -0.35 0.05">
+														<group pos="0.0 0.4 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="180.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-90.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="90.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="135.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-45.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="0.0 0.4 0.0" rot="-135.0 0.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+														<group pos="-0.1 0.4 0.0" rot="-45.0 180.0 0.0">
+															<voxbox pos="-0.1 0.05 -0.05" size="1 3 1" brush="MOD/planes/f4/tundra/vox/plane.vox" object="engine_colour"/>
+														</group>
+													</group>
+												</voxbox>
+											</body>
+										</group>
+									</vox>
+								</group>
+							</group>
+							<vox pos="0 -0.1 -9.4" file="MOD/planes/f4/tundra/vox/plane.vox" object="gun_pod" strength="10"/>
+							<group name="missiles" pos="0.1 0.1 2" rot="0 90 0">
+								<group pos="5.0 -0.4 0.0">
+									<group pos="0.0 0.1 -0.7" prop0="tags = pylon=5 delay=0.5">
+										<vox pos="0.0 0.2 0.0" rot="0.0 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="hold_missile">
+											<light pos="0.05 -0.1 -0.05" rot="0.0 0.0 0.0" scale="0"/>
+										</vox>
+									</group>
+									<group pos="0.0 0.1 0.6" prop0="tags = pylon=4 delay=0.5">
+										<vox pos="0.0 0.2 0.1" rot="0.0 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="hold_missile">
+											<light pos="0.05 -0.1 -0.05" rot="0.0 0.0 0.0" scale="0"/>
+										</vox>
+									</group>
+								</group>
+								<group name="pylons" pos="2.3 -0.2 2.7">
+									<group name="instance=MOD/planes/f4/tundra/prefabs/missile_hold0.xml" pos="0.0 -0.1 0.0" rot="0.0 0.0 0.0">
+										<group pos="0.0 0.0 0.0" prop0="tags = pylon=2 pylon=3">
+											<vox pos="0.0 0.1 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="missile_hold">
+												<voxbox pos="1.6 0.1 -0.1" rot="180.0 180.0 27" size="3 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour">
+													<voxbox pos="0.3 0.0 0.0" rot="0.0 0.0 10.0" size="3 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour">
+														<voxbox pos="0.3 0.0 0.0" rot="0.0 0.0 5.0" size="3 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour"/>
+														<voxbox pos="0.2 0.05 0.0" rot="0.0 0.0 5.0" size="1 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour"/>
+													</voxbox>
+													<voxbox pos="0.2 0.05 0.0" rot="0.0 0.0 5.0" size="1 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour"/>
+												</voxbox>
+												<light tags="pylon=2" pos="-0.1 0.15 0.0" rot="0.0 0.0 0.0" scale="0"/>
+												<light tags="pylon=3" pos="-0.1 0.1 0.0" scale="0"/>
+											</vox>
+										</group>
+									</group>
+									<group pos="-2.9 0.2 1.7" prop0="tags = pylon=1">
+										<instance pos="0.0 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/f4/tundra/prefabs/missile_hold1.xml"/>
+									</group>
+									<group name="instance=MOD/planes/f4/tundra/prefabs/missile_hold0.xml" pos="0.0 -0.1 -5.5" rot="0.0 0.0 0.0">
+										<group pos="0.0 0.0 0.0" prop0="tags = pylon=6 pylon=7">
+											<vox pos="-0.0 0.1 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="missile_hold">
+												<voxbox pos="1.6 0.1 -0.1" rot="180.0 180.0 27" size="3 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour">
+													<voxbox pos="0.3 0.0 0.0" rot="0.0 0.0 10.0" size="3 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour">
+														<voxbox pos="0.3 0.0 0.0" rot="0.0 0.0 5.0" size="3 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour"/>
+														<voxbox pos="0.2 0.05 0.0" rot="0.0 0.0 5.0" size="1 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour"/>
+													</voxbox>
+													<voxbox pos="0.2 0.05 0.0" rot="0.0 0.0 5.0" size="1 1 2" brush="MOD/planes/f4/tundra/vox/plane.vox" object="underside_colour"/>
+												</voxbox>
+												<light tags="pylon=7" pos="-0.1 0.15 0.0" rot="0.0 0.0 0.0" scale="0"/>
+												<light tags="pylon=6" pos="-0.1 0.1 0.0" scale="0"/>
+											</vox>
+										</group>
+									</group>
+									<group pos="-2.9 0.2 -7.2" prop0="tags = pylon=8">
+										<instance pos="0.0 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/f4/tundra/prefabs/missile_hold1.xml"/>
+									</group>
+								</group>
+							</group>
+							<group name="fuel" pos="0.1 2 2" rot="0 90 0">
+								<vox tags="fuel" pos="-3.2 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="fuel1"/>
+								<vox tags="fuel" pos="-2.0 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="fuel2"/>
+								<vox tags="fuel" pos="-0.6 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="fuel3"/>
+								<vox tags="fuel" pos="1.1 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="fuel4"/>
+								<vox tags="fuel" pos="2.9 0.0 0.0" file="MOD/planes/f4/tundra/vox/plane.vox" object="fuel5"/>
+							</group>
+							<body pos="0.05 1.1 -6.25" dynamic="true">
+								<vox pos="-0.05 0.1 -0.05" file="MOD/planes/f4/tundra/vox/plane.vox" object="stick" tags="cockpit" strength="5">
+									<joint tags="cockpit=stick" pos="0.05 -0.05 0"/>
+								</vox>
+							</body>
+							<body pos="0.05 1.5 -4.35" dynamic="true">
+								<vox pos="-0.05 0.1 -0.05" file="MOD/planes/f4/tundra/vox/plane.vox" object="stick_rear" tags="cockpit" strength="5">
+									<joint tags="cockpit=stick" pos="0.05 -0.05 0"/>
+								</vox>
+							</body>
+							<location name="player" tags="player" pos="0.05 2.35 -5.95"/>
+							<group name="cockpit" pos="0 0.1 2">
+								<vox tags="cockpit" pos="0 1 -8.6" file="MOD/planes/f4/tundra/vox/plane.vox" object="dash" strength="5"/>
+								<vox tags="cockpit" pos="-0.5 1 -7.7" file="MOD/planes/f4/tundra/vox/plane.vox" object="console_l" strength="5"/>
+								<vox tags="cockpit" pos="0.5 1 -7.7" file="MOD/planes/f4/tundra/vox/plane.vox" object="console_r" strength="5"/>
+								<vox tags="cockpit seat" pos="0 1 -7.5" file="MOD/planes/f4/tundra/vox/plane.vox" object="seat" strength="5"/>
+								<vox tags="cockpit" pos="0 1.4 -6.6" file="MOD/planes/f4/tundra/vox/plane.vox" object="dash_rear" strength="5"/>
+								<vox tags="cockpit" pos="-0.5 1.4 -5.8" file="MOD/planes/f4/tundra/vox/plane.vox" object="console_rear_l" strength="5"/>
+								<vox tags="cockpit" pos="0.5 1.4 -5.8" file="MOD/planes/f4/tundra/vox/plane.vox" object="console_rear_r" strength="5"/>
+								<vox tags="cockpit" pos="0 1.2 -5.7" file="MOD/planes/f4/tundra/vox/plane.vox" object="seat_rear" strength="5"/>
+								<vox tags="cockpit" pos="0.05 2 -9.15" file="MOD/planes/f4/tundra/vox/plane.vox" object="sight" strength="5" scale="0.5"/>
+							</group>
+						</vox>
+					</body>
+				</vehicle>
+				<group name="lighting">
+					<body tags="light=navigation green" pos="7.65 -0.4 3.75" rot="0 0 10" dynamic="true">
+						<voxbox pos="-0.05 0.1 -0.1" size="1 1 1" brush="MOD/misc/colours.vox" object="green_brush">
+							<joint pos="0.05 0.05 0.05" rot="0.0 -90.0 0.0" type="ball" rotstrength="1000"/>
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 0.05" rot="-180.0 0.0 0.0" color="0.14 1.0 0.0"/>
+						</voxbox>
+					</body>
+					<body tags="light=navigation red" pos="-7.55 -0.4 3.75" rot="0 0 -10" dynamic="true">
+						<voxbox pos="-0.05 0.1 -0.1" size="1 1 1" brush="MOD/misc/colours.vox" object="red_brush">
+							<joint pos="0.05 0.05 0.05" rot="0.0 -90.0 0.0" type="ball" rotstrength="1000"/>
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 0.05" rot="-180.0 0.0 0.0" color="1.0 0.0 0.0"/>
+						</voxbox>
+					</body>
+					<body tags="light=navigation white" pos="0.05 3.4 11.45" dynamic="true">
+						<voxbox pos="-0.05 0.1 -0.1" size="1 1 1" brush="MOD/misc/colours.vox" object="white_brush">
+							<joint pos="0.05 0.05 0.05" rot="0.0 -90.0 0.0" type="ball" rotstrength="1000"/>
+							<light enabled="false" tags="ava_restore_light_on_spawn" pos="0.05 0.05 0.05" rot="-180.0 0.0 0.0"/>
+						</voxbox>
+					</body>
+				</group>
+			</script>
+		</group>
+	</group>
+</prefab>
