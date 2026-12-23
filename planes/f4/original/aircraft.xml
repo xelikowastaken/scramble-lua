@@ -455,12 +455,12 @@
 							</group>
 							<body pos="0.05 1.1 -6.25" dynamic="true">
 								<vox pos="-0.05 0.1 -0.05" file="MOD/planes/f4/original/vox/plane.vox" object="stick" tags="cockpit" strength="5">
-									<joint tags="cockpit=stick" pos="0.05 -0.05 0"/>
+									<joint tags="cockpit=stick" pos="0.05 0 0.05"/>
 								</vox>
 							</body>
-							<body pos="0.05 1.5 -4.35" dynamic="true">
+							<body pos="0.05 1.5 -4.37" dynamic="true">
 								<vox pos="-0.05 0.1 -0.05" file="MOD/planes/f4/original/vox/plane.vox" object="stick_rear" tags="cockpit" strength="5">
-									<joint tags="cockpit=stick" pos="0.05 -0.05 0"/>
+									<joint tags="cockpit=stick tilt=3" pos="0.05 0 0.05"/>
 								</vox>
 							</body>
 							<location name="player" tags="player" pos="0.05 2.35 -5.95"/>

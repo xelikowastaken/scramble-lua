@@ -1,6 +1,5 @@
-local function physics_step()
-    return math.max(delta, 1 / 60)
-end
+local flight_step = 1 / 60
+nozzle_active = false
 
 function plane_flight_init()
     local wings = FindShapes("surface")
@@ -56,7 +55,7 @@ function wing_tick()
 
         for j=1, #shapes do
             local s = shapes[j]
-            sum = sum + GetShapeVoxelCount(s)
+            sum = sum + part_voxels(s)
             set_collision_filter(s, 2, 255-2)
         end
 
@@ -69,12 +68,14 @@ function wing_tick()
         wing_factor[wing.position] = wing.destroyed and 0 or clamp((wing.health - 0.6) / 0.4, 0, 1) * 0.5 + 0.5
     end
 
-    local left, right = wing_factor.left, wing_factor.right
-    local vertical, horizontal = wing_factor.vertical, wing_factor.horizontal
-    liftDelta = (left + right) / 2
+    liftDelta = (wing_factor.left + wing_factor.right) / 2
+end
 
+local function wing_damage_step()
     if aircraft.grounded then return end
 
+    local left, right = wing_factor.left, wing_factor.right
+    local vertical, horizontal = wing_factor.vertical, wing_factor.horizontal
     local speed = velocity_normalised * vtolTransitionPlane
     local time = GetTime()
     local roll = param.controls.roll * 2 * (right - left) * speed
@@ -123,7 +124,7 @@ function controls_tick_PLANE()
     if hasAirBrakes then
         if pilot_input_down(brake_key) then
             if aircraft.speed > 1 then
-                aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, math.min(15 * physics_step(), aircraft.speed) * spoilerData.health * decreaser)))
+                aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, math.min(15 * flight_step, aircraft.speed) * spoilerData.health * decreaser)))
             end
         end
     end
@@ -181,36 +182,20 @@ end
 
 function plane_stabilisation()
     local force = param.flight.stabilisation * velocity_normalised * vtolTransitionPlane
-    local max_angular = 0.002
     local pitch_force = force * wing_factor.horizontal
     local roll_force = force * math.min(wing_factor.left, wing_factor.right)
     local yaw_force = force * wing_factor.vertical
 
     if not (pilot_input_down(pitchforward_key) or pilot_input_down(pitchbackward_key)) then
-        if (local_angular[1] > max_angular) then
-            aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(-pitch_force, 0, 0)))
-        end
-        if (local_angular[1] < -max_angular) then
-            aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(pitch_force, 0, 0)))
-        end
+        aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(-clamp(local_angular[1], -pitch_force, pitch_force), 0, 0)))
     end
 
     if not (pilot_input_down(rollleft_key) or pilot_input_down(rollright_key)) then
-        if (local_angular[3] > max_angular) then
-            aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, 0, -roll_force)))
-        end
-        if (local_angular[3] < -max_angular) then
-            aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, 0, roll_force)))
-        end
+        aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, 0, -clamp(local_angular[3], -roll_force, roll_force))))
     end
 
     if not (pilot_input_down(yawleft_key) or pilot_input_down(yawright_key)) then
-        if (local_angular[2] > max_angular) then
-            aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, -yaw_force, 0)))
-        end
-        if (local_angular[2] < -max_angular) then
-            aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, yaw_force, 0)))
-        end
+        aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, -clamp(local_angular[2], -yaw_force, yaw_force), 0)))
     end
 
     if (local_angular[3] > 5) then
@@ -221,65 +206,47 @@ function plane_stabilisation()
     end
 end
 
+local function excess_brake(speed, low, high, limit)
+    return -clamp(speed - clamp(speed, low, high), -limit, limit)
+end
+
 function velocity_constraint()
     local force = 0.5 * vtolTransitionPlane
     local lift = 0.4 * vtolTransitionPlane
 
     if aircraft.grounded then
         local p = clamp(velocity_normalised, 0, 0.5) 
-        if local_velocity[2] > 1 then
-            aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, -lift * p, 0)))
-        end
-        if local_velocity[2] < -1 then
-            aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, lift * p, 0)))
-        end
+        aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, excess_brake(local_velocity[2], -1, 1, lift * p), 0)))
     else
         local wing_lift = 0.5 * vtolTransitionPlane * velocity_normalised * liftDelta
-        if local_velocity[2] > 0 then
-            aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, -wing_lift, 0)))
-        end
-        if local_velocity[2] < 0 then
-            aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, wing_lift, 0)))
-        end
+        aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, excess_brake(local_velocity[2], 0, 0, wing_lift), 0)))
     end
 
     if not aircraft.grounded then
+        local max_speed = param.flight.max_speed
         if hasVTOL then
             if vtolMode then
-                if local_velocity[3] > param.flight.max_speed then
-                    aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, -force)))
-                end
-                if local_velocity[3] < -param.flight.max_speed * accelerationDelta then
-                    aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, force)))
-                end
+                aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, excess_brake(local_velocity[3], -max_speed * accelerationDelta, max_speed, force))))
             end
         else
-            if local_velocity[3] > param.flight.max_speed then
-                aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, -force)))
-            end
             if param.flight.thrust ~= nil then
+                aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, excess_brake(local_velocity[3], -math.huge, max_speed, force))))
                 local forward = -local_velocity[3]
                 if forward > 0 then
-                    local drag = param.flight.thrust * (forward / param.flight.max_speed) ^ 2 * physics_step()
+                    local drag = param.flight.thrust * (forward / max_speed) ^ 2 * flight_step
                     aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, math.min(drag, forward))))
                 end
-            elseif local_velocity[3] < -param.flight.max_speed * accelerationDelta then
-                aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, force)))
+            else
+                aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, excess_brake(local_velocity[3], -max_speed * accelerationDelta, max_speed, force))))
             end
         end
 
         local side_force = force * (0.4 + 0.6 * wing_factor.vertical)
-        if local_velocity[1] > 2 then
-            aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(-side_force, 0, 0)))
-        end
-        if local_velocity[1] < -2 then
-            aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(side_force, 0, 0)))
-        end
+        aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(excess_brake(local_velocity[1], -2, 2, side_force), 0, 0)))
     else
         if param.type == "plane" and taxing then
-            if local_velocity[3] < -(taxing_speed / 3.6) * (accelerationDelta / taxing_acceleration_trigger) then
-                aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, force * 0.5)))
-            end
+            local taxi_limit = (taxing_speed / 3.6) * (accelerationDelta / taxing_acceleration_trigger)
+            aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(aircraft.transform, Vec(0, 0, excess_brake(local_velocity[3], -taxi_limit, math.huge, force * 0.5))))
         end
     end
 end
@@ -326,7 +293,7 @@ end
 
 local function engine_push(output, count)
     if param.flight.thrust ~= nil then
-        return param.flight.thrust * output / math.max(count, 1) * accelerationDelta * vtolTransitionPlane * physics_step()
+        return param.flight.thrust * output / math.max(count, 1) * accelerationDelta * vtolTransitionPlane * flight_step
     end
     return param.flight.acceleration * output * accelerationDelta * vtolTransitionPlane
 end
@@ -369,7 +336,9 @@ function thrust_PLANE()
                     local global_front_dir = VecNormalize(QuatRotateVec(QuatEuler(0, aircraft.euler[2], 0), Vec(0, 0, -1)))
 
                     if aircraft.grounded then
-                        SetBodyVelocity(prop.body, VecScale(global_front_dir, 200 * output * accelerationDelta * vtolTransitionPlane))
+                        if vtolTransitionPlane > 0 then
+                            SetBodyVelocity(prop.body, VecScale(global_front_dir, 200 * output * accelerationDelta * vtolTransitionPlane))
+                        end
                     else
                         aircraft.velocity = VecAdd(aircraft.velocity, TransformToParentVec(trans, Vec(0, 0, -engine_push(output, #propeller_list))))
                         local lever = TransformToLocalPoint(aircraft.transform, trans.pos)[1]
@@ -447,7 +416,7 @@ local function autopilot_axis(value)
 end
 
 local function autopilot_tick()
-    local dt = physics_step()
+    local dt = flight_step
     local heading = aircraft.autopilot_target.heading
     local speed = aircraft.autopilot_target.speed
     local altitude_error = aircraft.autopilot_target.altitude - aircraft.transform.pos[2]
@@ -486,10 +455,7 @@ local function autopilot_tick()
     accelerationDelta = clamp((speed + VecDot(error, heading)) / param.flight.max_speed, 0, 1) ^ 2
 end
 
-function plane_flight_tick(vtol)
-    vtolTransitionPlane = vtol
-    taxing = aircraft.grounded and accelerationDelta < taxing_acceleration_trigger
-
+function plane_flight_step()
     if auto_pilot_mode and aircraft.autopilot_target and autopilot_can_fly() then
         autopilot_tick()
     else
@@ -502,10 +468,15 @@ function plane_flight_tick(vtol)
         end
     end
 
-    wing_tick()
-    wind_tip_effect()
+    wing_damage_step()
+end
 
-    if #exhaust_nozzle > 0 then
-        nozzle_vectoring()
-    end 
+function plane_flight_tick(vtol)
+    vtolTransitionPlane = vtol
+    taxing = aircraft.grounded and accelerationDelta < taxing_acceleration_trigger
+
+    wing_tick()
+    plane_flight_step()
+    wind_tip_effect()
+    nozzle_active = #exhaust_nozzle > 0
 end

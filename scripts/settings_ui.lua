@@ -25,7 +25,7 @@ end
 
 local function aircraft_title(name)
 	local info = aircraft_config[name].info
-	if info then return info.maker .. " " .. info.title end
+	if info then return info.title end
 	return string.upper(name)
 end
 

@@ -5,6 +5,8 @@ local impact_probes = {1.2, 0.6}
 local impact_light_mass = 400
 local impact_margin = 0.15
 local impact_cooldown = 0
+local impact_step = 1 / 60
+local impact_wait = 0
 local ram_min_speed = 55
 local ram_stop_fraction = 0.5
 local ram_last_velocity
@@ -148,6 +150,9 @@ function impact_tick(dt)
     end
     ram_crash(body)
     impact_cooldown = math.max(0, impact_cooldown - dt)
+    impact_wait = impact_wait + dt
+    if impact_wait < impact_step - 0.0001 then return end
+    impact_wait = math.min(impact_wait - impact_step, impact_step)
     local velocity = GetBodyVelocity(body)
     local speed = VecLength(velocity)
     if speed < impact_min_speed then return end
@@ -185,8 +190,16 @@ function impact_tick(dt)
     local depth = extent(direction)
     local look = depth + radius + speed * math.max(dt, 1 / 60) * 2 + impact_margin
     local center = TransformToParentPoint(t, impact_hull.center)
-    local rotors = rotor_bodies()
+    local reach = Vec()
+    for i = 1, 3 do
+        reach[i] = span_side * math.abs(side[i]) + span_across * math.abs(across[i]) + radius
+    end
+    local finish = VecAdd(center, VecScale(direction, look))
+    local low, high = grow(nil, nil, center)
+    low, high = grow(low, high, finish)
+    if not space_occupied(VecSub(low, reach), VecAdd(high, reach)) then return end
 
+    local rotors = rotor_bodies()
     local frames
     local removed, holes = 0, 0
     for i = 1, count_side do

@@ -30,7 +30,7 @@ projectile_list = {
 
 aircraft_config = {
     ["172"] = {
-        info = {maker = "Cessna", title = "172 Skyhawk", length = 8.28, year = 1955, wip = false},
+        info = {maker = "Cessna", title = "Cessna 172 Skyhawk", length = 8.28, year = 1955, wip = false},
         flight = {terminal_velocity = 200, max_speed = 300, thrust = 0.45, stabilisation = 0.001},
         controls = {roll = 0.02, pitch = 0.007, yaw = 0.02, ground_yaw = 0.1},
         exhaust = {type = "piston", init = 0.1, final = 0, force = 1},
@@ -60,7 +60,7 @@ aircraft_config = {
         },
     },
     ["lancaster"] = {
-        info = {maker = "Avro", title = "Lancaster", length = 21.1, year = 1941, wip = false},
+        info = {maker = "Avro", title = "Avro Lancaster", length = 21.1, year = 1941, wip = false},
         flight = {terminal_velocity = 200, max_speed = 400, thrust = 0.4, stabilisation = 0.001},
         controls = {roll = 0.005, pitch = 0.003, yaw = 0.004, ground_yaw = 0.2},
         landing_order_index = {1, 2},
@@ -107,7 +107,7 @@ aircraft_config = {
     },
 
     ["su27"] = {
-        info = {maker = "Sukhoi", title = "Su-27 'Flanker'", length = 21.9, year = 1985, wip = false},
+        info = {maker = "Sukhoi", title = "Su-27 Flanker", length = 21.9, year = 1985, wip = false},
         flight = {terminal_velocity = 300, max_speed = 540, thrust = 1.07, stabilisation = 0.005},
         controls = {roll = 0.06, pitch = 0.03, yaw = 0.04, ground_yaw = 0.1},
         landing_order_index = {1, 2, 3, 4},
@@ -132,7 +132,7 @@ aircraft_config = {
         },
     },
     ["su25"] = {
-        info = {maker = "Sukhoi", title = "Su-25 'Frogfoot'", length = 15.5, year = 1981, wip = false},
+        info = {maker = "Sukhoi", title = "Su-25 Frogfoot", length = 15.5, year = 1981, wip = false},
         controls = {roll = 0.04, pitch = 0.03, yaw = 0.015, ground_yaw = 0.1, lift = 0.15},
         flight = {terminal_velocity = 300, max_speed = 470, thrust = 0.6, stabilisation = 0.005},
         exhaust = {type = "turbofan", init = 0.15, final = 0.1, force = 20},
@@ -193,7 +193,7 @@ aircraft_config = {
         type = "helicopter",
     },
     ["mi24"] = {
-        info = {maker = "Mil", title = "Mi-24 'Hind'", length = 17.3, year = 1973, wip = false},
+        info = {maker = "Mil", title = "Mi-24 Hind", length = 17.3, year = 1973, wip = false},
         controls = {roll = 0.0035, pitch = 0.003, yaw = 0.005},
         flight = {terminal_velocity = 250, max_speed = 265, acceleration = 0.08, brake = 0.11},
         exhaust = {type = "turbine", init = 0.3, final = 0.1, force = 20},
@@ -219,7 +219,7 @@ aircraft_config = {
         type = "helicopter",
     },
     ["ka52"] = {
-        info = {maker = "Kamov", title = "Ka-52 'Hokum B'", length = 13.5, year = 1997, wip = false},
+        info = {maker = "Kamov", title = "Ka-52 Alligator", length = 13.5, year = 1997, wip = false},
         controls = {roll = 0.006, pitch = 0.003, yaw = 0.007},
         flight = {terminal_velocity = 250, max_speed = 260, acceleration = 0.08, brake = 0.11},
         exhaust = {type = "turbine", init = 0.3, final = 0.1, force = 20},
@@ -285,7 +285,7 @@ aircraft_config = {
     },
     ["uh1"] = {
         cabin_exit = true,
-        info = {maker = "Bell", title = "UH-1 Iroquois", length = 12.8, year = 1956, wip = false},
+        info = {maker = "Bell", title = "UH-1 Huey", length = 12.8, year = 1956, wip = false},
         controls = {roll = 0.0055, pitch = 0.003, yaw = 0.0055},
         flight = {terminal_velocity = 250, max_speed = 200, acceleration = 0.084, brake = 0.115},
         exhaust = {type = "turbine", init = 0.2, final = 0.1, force = 20},
@@ -308,7 +308,7 @@ aircraft_config = {
     },
     ["mi8"] = {
         cabin_exit = true,
-        info = {maker = "Mil", title = "Mi-8 'Hip'", length = 18, year = 1967, wip = false},
+        info = {maker = "Mil", title = "Mi-8 Hip", length = 18, year = 1967, wip = false},
         controls = {roll = 0.003, pitch = 0.002, yaw = 0.0045},
         flight = {terminal_velocity = 250, max_speed = 230, acceleration = 0.07, brake = 0.1},
         exhaust = {type = "turbine", init = 0.3, final = 0.1, force = 20},
@@ -349,7 +349,7 @@ aircraft_config = {
         cabin_exit = true,
         startup_time = 10,
         stop_time = 20,
-        info = {maker = "Mil", title = "Mi-26 'Halo'", length = 30, year = 1977, wip = false},
+        info = {maker = "Mil", title = "Mi-26 Halo", length = 30, year = 1977, wip = false},
         flight = {terminal_velocity = 250, max_speed = 215, acceleration = 0.055, brake = 0.08},
         controls = {roll = 0.0025, pitch = 0.0013, yaw = 0.0035},
         exhaust = {type = "turbine", init = 1, final = 0.1, force = 20},
@@ -360,7 +360,7 @@ aircraft_config = {
         type = "helicopter",
     },
     ["ka50"] = {
-        info = {maker = "Kamov", title = "Ka-50 'Hokum A'", length = 13.5, year = 1990, wip = false},
+        info = {maker = "Kamov", title = "Ka-50 Black Shark", length = 13.5, year = 1990, wip = false},
         controls = {roll = 0.006, pitch = 0.003, yaw = 0.007},
         flight = {terminal_velocity = 250, max_speed = 270, acceleration = 0.08, brake = 0.11},
         exhaust = {type = "turbine", init = 0.3, final = 0.1, force = 20},
@@ -383,7 +383,7 @@ aircraft_config = {
         type = "helicopter",
     },
     ["206"] = {
-        info = {maker = "Bell", title = "206 JetRanger", length = 10.15, year = 1967, wip = false},
+        info = {maker = "Bell", title = "Bell 206 JetRanger", length = 10.15, year = 1967, wip = false},
         controls = {roll = 0.006, pitch = 0.0033, yaw = 0.007},
         flight = {terminal_velocity = 150, max_speed = 200, acceleration = 0.092, brake = 0.125},
         exhaust = {type = "turbine", init = 0.15, final = 0.1, force = 4},

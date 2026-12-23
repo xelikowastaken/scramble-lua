@@ -436,10 +436,10 @@ end
 
 local debris_voxel_limit = 20
 local debris_cleanup_time = 45
-local debris_extent = Vec(60, 40, 60)
+local debris_extent = Vec(25, 20, 25)
 
 local function is_small_debris(body)
-    if HasTag(body, "ava_flare") or HasTag(body, "ava_projectile") or HasTag(body, "projectile") then return false end
+    if #ListTags(body) > 0 then return false end
     local vehicle = GetBodyVehicle(body)
     if vehicle ~= 0 and vehicle ~= aircraft.vehicle then return false end
     for _, other in ipairs(GetJointedBodies(body)) do
@@ -447,7 +447,7 @@ local function is_small_debris(body)
     end
     local voxels = 0
     for _, shape in ipairs(GetBodyShapes(body)) do
-        if HasTag(shape, "projectile") then return false end
+        if HasTag(shape, "projectile") or HasTag(shape, "interact") then return false end
         voxels = voxels + GetShapeVoxelCount(shape)
         if voxels > debris_voxel_limit then return false end
     end
@@ -542,7 +542,7 @@ local function engines_function_tick()
             local sum = 0
             for k=1, #shapes do
                 local sh = shapes[k]
-                sum = sum + GetShapeVoxelCount(sh)
+                sum = sum + part_voxels(sh)
             end
             engine.health = engine.count > 0 and sum / engine.count or 0
 
@@ -602,7 +602,7 @@ local function fuel_function_tick()
     for i=1, #fuel do
         local tank = fuel[i]
         if tank.amount > 0 then
-            tank.health = tank.initVox > 0 and GetShapeVoxelCount(tank.shape) / tank.initVox or 0
+            tank.health = tank.initVox > 0 and part_voxels(tank.shape) / tank.initVox or 0
             if tank.health < 0.7 then
                 tank.amount = 0
             elseif tank.health < 1 then
@@ -631,6 +631,27 @@ local function fuel_function_tick()
     aircraft.fuel = #fuel > 0 and fuel_sum / #fuel or 1
 end
 
+local attached_list
+local attached_time = 0
+local attached_recheck = 0.1
+
+function attached_bodies()
+    local now = GetTime()
+    if attached_list and now >= attached_time and now - attached_time < attached_recheck then return attached_list end
+    attached_time = now
+    attached_list = {}
+    for _, body in ipairs(GetJointedBodies(aircraft.body)) do
+        attached_list[body] = true
+    end
+    return attached_list
+end
+
+function space_occupied(low, high)
+    if aircraft.vehicle and IsHandleValid(aircraft.vehicle) then QueryRejectVehicle(aircraft.vehicle) end
+    QueryRequire("physical")
+    return #QueryAabbShapes(low, high) > 0
+end
+
 local function propeller_attached(propeller, attached)
     local body = propeller.body
     if not body then return true end
@@ -648,6 +669,7 @@ local rotor_angles = 12
 local rotor_ray_start = 0.25
 local rotor_ray_thickness = 0.2
 local rotor_ray_attempts = 4
+local rotor_check_step = 1 / 60
 
 local function rotor_geometry(propeller)
     local body = propeller.body
@@ -802,12 +824,23 @@ local function rotor_ray_contact(origin, direction, length)
     end
 end
 
+local function rotor_disc_occupied(hub, axis, radius)
+    local half = Vec()
+    for i = 1, 3 do
+        half[i] = radius * math.sqrt(math.max(0, 1 - axis[i] * axis[i])) + rotor_ray_thickness + 0.1
+    end
+    return space_occupied(VecSub(hub, half), VecAdd(hub, half))
+end
+
 local function rotor_strike(propeller)
     if propeller.destroyed or propeller.working < 0.2 then return end
     propeller.strike_cooldown = math.max(0, (propeller.strike_cooldown or 0) - GetTimeStep())
     if propeller.strike_cooldown > 0 then return end
+    propeller.strike_wait = (propeller.strike_wait or 0) + GetTimeStep()
+    if propeller.strike_wait < rotor_check_step - 0.0001 then return end
+    propeller.strike_wait = math.min(propeller.strike_wait - rotor_check_step, rotor_check_step)
     local hub, axis, radius = rotor_geometry(propeller)
-    if not hub then return end
+    if not hub or not rotor_disc_occupied(hub, axis, radius) then return end
 
     local side = VecNormalize(VecCross(axis, math.abs(axis[2]) < 0.9 and Vec(0, 1, 0) or Vec(1, 0, 0)))
     local other = VecCross(axis, side)
@@ -921,10 +954,7 @@ local function propeller_tick()
     local tail_lost = false
     local attached
     if IsHandleValid(aircraft.body) and IsBodyDynamic(aircraft.body) then
-        attached = {}
-        for _, body in ipairs(GetJointedBodies(aircraft.body)) do
-            attached[body] = true
-        end
+        attached = attached_bodies()
     end
     for i=1, #propeller_list do
         local propeller = propeller_list[i]
@@ -945,14 +975,14 @@ local function propeller_tick()
         for k=1, #blades do
             local b = blades[k]
             if IsHandleValid(b) and (not attached or attached[GetShapeBody(b)]) then
-                sum = sum + GetShapeVoxelCount(b)
+                sum = sum + part_voxels(b)
             end
         end 
 
         propeller.shaft_voxels = propeller.shaft_voxels or {}
         for k=1, #shafts do
             local shaft = shafts[k]
-            local count = IsHandleValid(shaft) and GetShapeVoxelCount(shaft) or 0
+            local count = part_voxels(shaft)
             local initial = propeller.shaft_voxels[k]
             if not initial then
                 propeller.shaft_voxels[k] = count
@@ -1185,7 +1215,7 @@ function altitudeControl()
         QueryRejectVehicle(aircraft.vehicle)
         QueryRejectShape(wheel.shape)
 
-        local hit, dist = QueryRaycast(trans, Vec(0, -1, 0), 10)
+        local hit, dist = QueryRaycast(trans, Vec(0, -1, 0), debug_mode and 10 or 0.5)
 
         if hit and dist < 0.4 then
             count = count + 1
@@ -1205,7 +1235,6 @@ function altitudeControl()
 end
 
 function set_gear_collision(shape, layer, mask)
-    if not IsHandleValid(shape) then return end
     if gear_ghost then
         set_collision_filter(shape, 2, 0)
     elseif solid_gear then
@@ -1558,8 +1587,7 @@ function vehicle_tick()
     if not aircraft.crashed then detail_tick() end
 
     for i=1, #shapes do
-        local shape = shapes[i]
-        if IsHandleValid(shape) then set_collision_filter(shape, 2, 255-2) end
+        set_collision_filter(shapes[i], 2, 255-2)
     end
 
     if aircraft.wreck_gear_released then return end

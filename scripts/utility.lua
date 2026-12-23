@@ -8,12 +8,48 @@ function inList(list, element)
     return found
 end
 
+local part_clock = 0
+local filter_recheck = 0.25
+local voxel_recheck = 0.1
+local filter_sent = {}
+local voxel_counts = {}
+
+function advance_part_checks(dt)
+    part_clock = part_clock + dt
+end
+
+local function next_part_check(shape, interval)
+    return part_clock + interval * (0.6 + shape % 8 / 10)
+end
+
 function set_collision_filter(shape, layer, mask)
-    if not IsHandleValid(shape) then return end
+    local sent = filter_sent[shape]
+    if sent and sent.layer == layer and sent.mask == mask and part_clock < sent.recheck then return end
+    if not IsHandleValid(shape) then
+        filter_sent[shape] = nil
+        return
+    end
     local current_layer, current_mask = GetShapeCollisionFilter(shape)
     if current_layer ~= layer or current_mask ~= mask then
         SetShapeCollisionFilter(shape, layer, mask)
     end
+    if not sent then
+        sent = {}
+        filter_sent[shape] = sent
+    end
+    sent.layer, sent.mask, sent.recheck = layer, mask, next_part_check(shape, filter_recheck)
+end
+
+function part_voxels(shape)
+    local known = voxel_counts[shape]
+    if known and part_clock < known.recheck then return known.count end
+    if not known then
+        known = {}
+        voxel_counts[shape] = known
+    end
+    known.count = IsHandleValid(shape) and GetShapeVoxelCount(shape) or 0
+    known.recheck = next_part_check(shape, voxel_recheck)
+    return known.count
 end
 
 local light_enabled_sent = {}
@@ -66,10 +102,6 @@ function engine_handle_check(handles)
         end
     end
     return GetBool(string)
-end
-
-function lerp_animate(start, finish, t)
-    return start + t * (finish - start)
 end
 
 function read_aircraft_loadout(aircraft)

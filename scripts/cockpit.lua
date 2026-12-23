@@ -36,7 +36,14 @@ function cockpit_init()
                     bo = b
                 end
             end
-            if bo then control_sticks[#control_sticks+1] = {body = bo, joint = con} end
+            if bo then
+                local rest = TransformToLocalTransform(GetBodyTransform(aircraft.body), GetBodyTransform(bo)).rot
+                local tilt = tonumber(GetTagValue(con, "tilt")) or 10
+                control_sticks[#control_sticks+1] = {body = bo, joint = con, rest = rest, tilt = tilt}
+                for _, s in ipairs(GetBodyShapes(bo)) do
+                    set_collision_filter(s, 2, 255-2)
+                end
+            end
         end
 
         if (typ == "column") then
@@ -137,15 +144,17 @@ end
 function cockpit_update()
     local pitch, roll = 0, 0
     if aircraft.inside and not aircraft.hover then
-        if pilot_input_down(pitchforward_key) then pitch = -10 end
-        if pilot_input_down(pitchbackward_key) then pitch = 10 end
-        if pilot_input_down(rollleft_key) then roll = 10 end
-        if pilot_input_down(rollright_key) then roll = -10 end
+        if pilot_input_down(pitchforward_key) then pitch = -1 end
+        if pilot_input_down(pitchbackward_key) then pitch = 1 end
+        if pilot_input_down(rollleft_key) then roll = 1 end
+        if pilot_input_down(rollright_key) then roll = -1 end
     end
 
-    local target = QuatRotateQuat(GetBodyTransform(aircraft.body).rot, QuatEuler(pitch, 0, roll))
+    local frame = GetBodyTransform(aircraft.body).rot
     for _, stick in ipairs(control_sticks or {}) do
         if IsHandleValid(stick.body) then
+            local lean = QuatEuler(pitch * stick.tilt, 0, roll * stick.tilt)
+            local target = QuatRotateQuat(QuatRotateQuat(frame, lean), stick.rest)
             ConstrainOrientation(stick.body, 0, GetBodyTransform(stick.body).rot, target, 5)
         end
     end

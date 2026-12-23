@@ -2,7 +2,6 @@ local interior_hosts = {}
 local interior_check_wait = 0
 local interior_check_interval = 0.2
 local interior_keep_share = 0.5
-local instruments_lit = true
 
 local function holds_point(host, point)
     return GetShapeMaterialAtPosition(host, point) ~= ""
@@ -80,19 +79,6 @@ local function check_detail(detail)
         Delete(shape)
     elseif best ~= GetShapeBody(shape) then
         SetShapeBody(shape, best, TransformToLocalTransform(GetBodyTransform(best), world))
-    end
-end
-
-function restore_instrument_glow()
-    instruments_lit = nil
-end
-
-function update_instrument_glow()
-    local lit = not aircraft.crashed
-    if lit == instruments_lit then return end
-    instruments_lit = lit
-    for _, shape in ipairs(FindShapes("interior")) do
-        SetShapeEmissiveScale(shape, lit and 1 or 0)
     end
 end
 

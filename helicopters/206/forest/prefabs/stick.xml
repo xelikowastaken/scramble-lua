@@ -2,7 +2,7 @@
 	<group name="instance=MOD/helicopters/206/forest/prefabs/stick.xml" pos="1.7 0.3 0.45" rot="0.0 -90.0 0.0">
 		<body pos="0.0 0.0 0.0" dynamic="true">
 			<vox pos="-0.05 0.0 -0.05" file="MOD/helicopters/206/forest/vox/heli.vox" object="stick">
-				<joint tags="cockpit=stick" pos="0.05 0.0 0.05" size="0.15"/>
+				<joint tags="cockpit=stick tilt=4" pos="0.05 0.0 0.05" size="0.15"/>
 			</vox>
 		</body>
 	</group>

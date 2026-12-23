@@ -19,30 +19,60 @@ local function vehicle_threat(vehicle)
     end
 end
 
-function draw_flare_effects()
+local flare_scan_interval = 0.05
+local flare_flame_rate = 60
+local flare_smoke_rate = 45
+local flare_smoke_budget = 600
+local flare_scan_wait = 0
+local flare_flame_clock = 0
+local flare_smoke_clock = 0
+local flare_bodies = {}
+
+function draw_flare_effects(dt)
+    flare_scan_wait = flare_scan_wait - dt
+    if flare_scan_wait <= 0 then
+        flare_scan_wait = flare_scan_interval
+        flare_bodies = FindBodies("ava_flare", true)
+    end
+    if #flare_bodies == 0 then return end
+
+    flare_flame_clock = flare_flame_clock + dt * flare_flame_rate
+    local flame = flare_flame_clock >= 1
+    flare_flame_clock = flare_flame_clock % 1
+    flare_smoke_clock = flare_smoke_clock + dt * math.min(flare_smoke_rate, flare_smoke_budget / #flare_bodies)
+    local puffs = math.floor(flare_smoke_clock)
+    flare_smoke_clock = flare_smoke_clock - puffs
+
     local lights = 0
-    for _, flare in ipairs(FindBodies("ava_flare", true)) do
+    for _, flare in ipairs(flare_bodies) do
         if IsHandleValid(flare) then
             local position = GetBodyTransform(flare).pos
             local velocity = GetBodyVelocity(flare)
 
-            ParticleReset()
-            ParticleTile(5)
-            ParticleColor(1, 0.95, 0.8, 1, 0.55, 0.15)
-            ParticleRadius(0.35, 0.1)
-            ParticleAlpha(1, 0)
-            ParticleEmissive(12, 2)
-            ParticleCollide(0)
-            SpawnParticle(position, VecScale(velocity, 0.2), 0.25)
+            if flame then
+                ParticleReset()
+                ParticleTile(5)
+                ParticleColor(1, 0.95, 0.8, 1, 0.55, 0.15)
+                ParticleRadius(0.35, 0.1)
+                ParticleAlpha(1, 0)
+                ParticleEmissive(12, 2)
+                ParticleCollide(0)
+                SpawnParticle(position, VecScale(velocity, 0.2), 0.25)
+            end
 
-            ParticleReset()
-            ParticleType("smoke")
-            ParticleColor(0.85, 0.85, 0.85, 0.6, 0.6, 0.6)
-            ParticleRadius(0.25, 1.2)
-            ParticleAlpha(0.45, 0)
-            ParticleGravity(0.5)
-            ParticleCollide(0)
-            SpawnParticle(position, VecScale(velocity, 0.05), 3.5)
+            if puffs > 0 then
+                ParticleReset()
+                ParticleType("smoke")
+                ParticleColor(0.85, 0.85, 0.85, 0.6, 0.6, 0.6)
+                ParticleRadius(0.3, 1.3)
+                ParticleAlpha(0.55, 0)
+                ParticleGravity(0.5)
+                ParticleCollide(0)
+                for puff = 1, puffs do
+                    local trail = VecScale(velocity, -dt * (puff - 1) / puffs)
+                    SpawnParticle(VecAdd(position, trail), VecScale(velocity, 0.05), 3.5)
+                end
+            end
 
             if lights < 10 then
                 lights = lights + 1

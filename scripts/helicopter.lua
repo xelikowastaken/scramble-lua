@@ -18,6 +18,8 @@ local level_gain = 0.9
 local level_speed = 0.3
 local level_capture = 0.2
 local level_leash = 1.5
+local flight_step = 1 / 60
+local level_damping = 0.001
 
 function helicopter_flight_init()
     rollAdd1 = 0
@@ -92,7 +94,7 @@ end
 local function stabilise_hover()
     if aircraft.hover_target then return end
 
-    local step = clamp(math.max(delta, 1 / 60) * aircraft.engines.working * vtolTransitionHelicopter, 0, 0.05)
+    local step = clamp(flight_step * aircraft.engines.working * vtolTransitionHelicopter, 0, 0.05)
     local up = TransformToParentVec(aircraft.transform, Vec(0, 1, 0))
     local correction = VecCross(up, Vec(0, 1, 0))
     aircraft.angular = VecLerp(aircraft.angular, VecScale(correction, 0.7), step * 2.8)
@@ -415,91 +417,64 @@ function velocityConstraintFUNC()
 end
 
 function stabilisationFUNC()
-    local stabilisationVelocityTrigger = 1
-    local stabilisationVelocityStrength = 0.001
-
-    local assistStrengthPitch = 0.1
-    local assistAnglePitch = 1
-
-    local rollIncreaseMultiplier = 4
-    local rollDecreaseMultiplier = 10
+    local rollIncrease = 4 * delta * 60
+    local rollDecrease = 10 * delta * 60
 
     local pitch = {angle = param.max_pitch_angle, strength = 0.00045}
     local roll = {angle = param.max_roll_angle, strength = 0.0004}
 
     if pilot_input_down(rollleft_key) then
-        if rollAdd1 < roll.angle then
-            rollAdd1 = rollAdd1 + rollIncreaseMultiplier
-        else
-            rollAdd1 = roll.angle
-        end
+        rollAdd1 = math.min(roll.angle, rollAdd1 + rollIncrease)
         roll.strength = 0.0002
     else
-        if rollAdd1 > 0 then
-            rollAdd1 = rollAdd1 - rollDecreaseMultiplier
-        else
-            rollAdd1 = 0
-        end
+        rollAdd1 = math.max(0, rollAdd1 - rollDecrease)
     end
 
     if pilot_input_down(rollright_key) then
-        if rollAdd2 < roll.angle then
-            rollAdd2 = rollAdd2 + rollIncreaseMultiplier
-        else
-            rollAdd2 = roll.angle
-        end
+        rollAdd2 = math.min(roll.angle, rollAdd2 + rollIncrease)
         roll.strength = 0.0002
     else
-        if rollAdd2 > 0 then
-            rollAdd2 = rollAdd2 - rollDecreaseMultiplier
-        else
-            rollAdd2 = 0
-        end
+        rollAdd2 = math.max(0, rollAdd2 - rollDecrease)
     end
 
     if (aircraft.euler[3] > rollAdd1) or (aircraft.euler[3] < -rollAdd2) then
         aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, 0, -roll.strength * aircraft.euler[3] * vtolTransitionHelicopter)))
     end
     
-    if (aircraft.euler[3] < 0.5 and aircraft.euler[3] > -0.5) then
-        if (aircraft.angular[1] > stabilisationVelocityTrigger or aircraft.angular[1] < -stabilisationVelocityTrigger) then
-            if (aircraft.angular[1] > stabilisationVelocityTrigger) then
-                aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, 0, -0.001 * vtolTransitionHelicopter)))
-            end
-            if (aircraft.angular[1] < -stabilisationVelocityTrigger) then
-                aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, 0, 0.001 * vtolTransitionHelicopter)))
-            end
-        else
-            if (aircraft.angular[1] > 0) then
-                aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, 0, -stabilisationVelocityStrength * vtolTransitionHelicopter)))
-            end
-            if (aircraft.angular[1] < 0) then
-                aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, 0, stabilisationVelocityStrength * vtolTransitionHelicopter)))
-            end
-        end
+    local damping = level_damping * vtolTransitionHelicopter
+    if math.abs(aircraft.euler[3]) < 0.5 then
+        aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(0, 0, -clamp(local_angular[3], -damping, damping))))
     end
 
     if (aircraft.euler[1] > pitch.angle) or (aircraft.euler[1] < -pitch.angle)then
         aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(-pitch.strength * (aircraft.euler[1] / pitch.angle) * vtolTransitionHelicopter, 0, 0)))
     end
 
-    if (aircraft.euler[1] < assistAnglePitch and aircraft.euler[1] > -assistAnglePitch) then
-        if (aircraft.angular[3] > stabilisationVelocityTrigger or aircraft.angular[3] < -stabilisationVelocityTrigger) then
-            if (aircraft.angular[3] > stabilisationVelocityTrigger) then
-                aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(assistStrengthPitch * vtolTransitionHelicopter, 0, 0)))
-            end
+    if math.abs(aircraft.euler[1]) < 1 then
+        aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(-clamp(local_angular[1], -damping, damping), 0, 0)))
+    end
+end
 
-            if (aircraft.angular[3] < -stabilisationVelocityTrigger) then
-                aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(-assistStrengthPitch * vtolTransitionHelicopter, 0, 0)))
-            end
-        else
-            if (aircraft.angular[3] > 0) then
-                aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(stabilisationVelocityStrength * vtolTransitionHelicopter, 0, 0)))
-            end
-            if (aircraft.angular[3] < 0) then
-                aircraft.angular = VecAdd(aircraft.angular, TransformToParentVec(aircraft.transform, Vec(-stabilisationVelocityStrength * vtolTransitionHelicopter, 0, 0)))
+function helicopter_flight_step()
+    velocityConstraintFUNC()
+    verticalThrust()
+
+    if not aircraft.hover then
+        if aircraft.inside and heli_vtol_base > 0 then
+            controlsFUNC()
+
+            stabilisationFUNC()
+            if not aircraft.damaged then
+                passiveBrake()
             end
         end
+    elseif aircraft.grounded then
+        stabilisationFUNC()
+        if not aircraft.damaged then
+            passiveBrake()
+        end
+    else
+        stabilise_hover()
     end
 end
 
@@ -519,24 +494,5 @@ function helicopter_flight_tick(vtol)
 
     if aircraft.hover or not aircraft.inside or vtol <= 0 then aircraft.collective = 0 end
 
-    velocityConstraintFUNC()
-    verticalThrust()
-    
-    if not aircraft.hover then
-        if aircraft.inside and vtol > 0 then
-            controlsFUNC()
-
-            stabilisationFUNC()
-            if not aircraft.damaged then
-                passiveBrake()
-            end
-        end
-    elseif aircraft.grounded then
-        stabilisationFUNC()
-        if not aircraft.damaged then
-            passiveBrake()
-        end
-    else
-        stabilise_hover()
-    end
+    helicopter_flight_step()
 end

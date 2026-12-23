@@ -41,7 +41,7 @@ function client.tick(dt)
         end
     end
 
-    draw_flare_effects()
+    draw_flare_effects(dt)
     threat_tick(dt)
     local player = GetLocalPlayer()
     local interactive = GetBool("game.player.interactive") and IsPlayerValid(player) and GetPlayerHealth(player) > 0

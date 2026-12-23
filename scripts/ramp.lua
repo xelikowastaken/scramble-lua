@@ -25,14 +25,6 @@ local function initialise_ramp_parts(ramp)
     end
 end
 
-local function attached_ramp_bodies()
-    local attached = {}
-    for _, body in ipairs(GetJointedBodies(aircraft.body)) do
-        attached[body] = true
-    end
-    return attached
-end
-
 local function refresh_ramp_controls(ramp, attached)
     local selected
     local priority = 0
@@ -103,7 +95,7 @@ function ramp_init()
         for _, shape in ipairs(FindShapes("ramp_clear")) do
             set_collision_filter(shape, 2, 255 - 2)
         end
-        local attached = attached_ramp_bodies()
+        local attached = attached_bodies()
         for _, ramp in ipairs(ramp_list) do
             initialise_ramp_parts(ramp)
             refresh_ramp_controls(ramp, attached)
@@ -133,7 +125,7 @@ function ramp_tick()
         return
     end
 
-    local attached = attached_ramp_bodies()
+    local attached = attached_bodies()
     local pilot_pressed = aircraft.startup and aircraft.inside and pilot_input_pressed(ramp_key)
     for _, ramp in ipairs(ramp_list) do
         if not ramp.parts then initialise_ramp_parts(ramp) end

@@ -52,6 +52,8 @@ local parked_hull_slack_max = 1
 local parked_part_attempts = 8
 local parked_part_slack = 0.05
 
+local flight_step_done = false
+
 local crash_glide_authority = 0.6
 local crash_glide_steer = 5
 local crash_glide_max_time = 20
@@ -129,6 +131,11 @@ function server.init()
     initialised = true
 end
 
+local function leave_parked_quiet()
+    parked_quiet = nil
+    parked_sample = nil
+end
+
 function server.handleCommand(cmd)
     if cmd ~= "quickload" or not aircraft or not param or not engine_list or not propeller_list then return end
 
@@ -137,7 +144,6 @@ function server.handleCommand(cmd)
     idle_awake_until = GetTime() + idle_wake_time
     idle_vehicle_health = nil
     leave_parked_quiet()
-    restore_instrument_glow()
     crash_controls_released = aircraft.crashed == true
     if aircraft.hull_exploded == nil then
         aircraft.hull_exploded = aircraft.crashed and (aircraft.critical_damage or aircraft.health < 0.6)
@@ -250,11 +256,6 @@ local function parked_calm(before, now, attempts)
     return true
 end
 
-local function leave_parked_quiet()
-    parked_quiet = nil
-    parked_sample = nil
-end
-
 local function parked_mass()
     local mass = 0
     for _, body in ipairs(GetJointedBodies(aircraft.body)) do
@@ -345,12 +346,13 @@ end
 
 function server.tick(dt)
     if not initialised then return end
+    advance_part_checks(dt)
+    nozzle_active = false
     update_aircraft_wreck_scatter(dt)
     update_aircraft_wreck_wake(dt)
     if aircraft.crashed and aircraft.transform then start_aircraft_debris_cleanup(aircraft.transform.pos) end
     update_aircraft_debris_cleanup(dt)
     update_interior_details(dt)
-    update_instrument_glow()
     if not IsHandleValid(aircraft.vehicle) or not IsHandleValid(aircraft.body) then
         if not aircraft.crashed and aircraft.transform then start_aircraft_wreck_wake(aircraft.transform.pos) end
         aircraft.crashed = true
@@ -437,9 +439,24 @@ function server.tick(dt)
         plane_flight_tick(1 - vtolDone)
         helicopter_flight_tick(vtolDone)
     end
+    flight_step_done = false
 
     finish_flight_frame()
     update_aircraft_damage_blasts(dt)
+end
+
+local function repeat_flight_step()
+    local frame = delta
+    delta = 0
+    update_variables()
+    if param.type == "helicopter" then
+        helicopter_flight_step()
+        if hasVTOL then plane_flight_step() end
+    else
+        plane_flight_step()
+        if hasVTOL then helicopter_flight_step() end
+    end
+    delta = frame
 end
 
 function server.update()
@@ -448,6 +465,7 @@ function server.update()
         return
     end
 
+    if nozzle_active then nozzle_vectoring() end
     if not aircraft.inside and not aircraft.startup and aircraft.engines.working <= 0 then
         if IsBodyActive(aircraft.body) then
             cockpit_update()
@@ -457,6 +475,8 @@ function server.update()
         return
     end
 
+    if flight_step_done then repeat_flight_step() end
+    flight_step_done = true
     helicopter_hover_update()
     SetBodyAngularVelocity(aircraft.body, aircraft.angular)
     SetBodyVelocity(aircraft.body, aircraft.velocity)
@@ -564,7 +584,7 @@ function client.tick(dt)
 
     client_active = local_pilot and shared.pilot == GetLocalPlayer() and shared.flight ~= nil
     if client_active then
-        draw_hook_target()
+        draw_hook_target(client_vehicle)
         aircraft_hud_tick()
         controls_ui_tick()
     end
@@ -614,29 +634,21 @@ function client.draw()
                 control_hints_armed = hasWeapons
                 control_hints_pad = pad
             end
-            controls_ui(control_hints)
+            aircraft_hints_ui(control_hints)
         else
             local label = features.engineCount > 1 and "Start Engines" or "Start Engine"
             local start_controls = {{control_label("start_key"), label}}
-            controls_ui({start_controls})
+            aircraft_hints_ui({start_controls})
         end
     end
 
     if aircraft.startup and GetBool("savegame.mod.ava.keys.ui_flight_display") then
-        instruments_ui()
+        emergency_handler()
     end
 
-    if hasWeapons then
-        if aircraft_hud_enabled() then
-            aircraft_weapon_ui()
-        else
-            weapons_ui()
-        end
-    end
     if aircraft_hud_visible() then
+        if hasWeapons then aircraft_weapon_ui() end
         aircraft_hud_ui()
-    elseif hasWeapons then
-        weapon_reticle_ui()
     end
     UiPop()
 end

@@ -315,7 +315,7 @@ local function draw_systems(x, y, gear_x, gear_y)
         if flare_hud then x, y = x + gear_x, y + gear_y end
         draw_reading(x, y, gear_up and "UP" or "DOWN", "GEAR")
     end
-    if param.type == "plane" then
+    if param.type == "plane" or hasVTOL and vtolDone ~= 0 then
         draw_reading(-throttle_x, throttle_y, math.ceil((accelerationDelta or 0) * 100) .. "%", "THROTTLE")
     end
 end
@@ -408,17 +408,12 @@ end
 function aircraft_hud_tick()
     if not hud_key or hud_key == "" or not InputPressed(hud_key) then return end
     if GetBool("level.mod.ava.settings_open") then return end
-    local armed = shared.weaponHud and not shared.weaponHud.flares_only
-    if not shared.flight.startup or not armed and param.type ~= "plane" then return end
+    if not shared.flight.startup then return end
     SetBool(hud_setting, not GetBool(hud_setting))
 end
 
-function aircraft_hud_enabled()
-    return (hasWeapons or param.type == "plane") and GetBool(hud_setting)
-end
-
 function aircraft_hud_visible()
-    return aircraft_hud_enabled() and aircraft.startup
+    return aircraft.startup and GetBool(hud_setting)
 end
 
 local function hint_width(text)
@@ -519,11 +514,9 @@ function aircraft_warnings_ui(warnings)
     UiPush()
         UiTranslate(UiCenter(), 116)
         for _, warning in ipairs(warnings) do
-            if warning.text ~= "hovering" then
-                local lit = warning.text == "autopilot" or GetTime() % 0.5 < 0.3
-                draw_digits(string.upper(warning.text), 0.9, lit and warning.colour or white)
-                UiTranslate(0, 28)
-            end
+            local lit = warning.text == "autopilot" or GetTime() % 0.5 < 0.3
+            draw_digits(string.upper(warning.text), 0.9, lit and warning.colour or white)
+            UiTranslate(0, 28)
         end
     UiPop()
 end

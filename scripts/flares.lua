@@ -230,11 +230,20 @@ function flares_tick(dt)
         aircraft_play_sound(flare_sound, aircraft.transform.pos, 0.8)
     end
 
+    if #active_flares == 0 then return end
+    local bodies = {}
+    for _, flare in ipairs(active_flares) do
+        if IsHandleValid(flare.body) then bodies[#bodies + 1] = flare.body end
+    end
+
     for i = #active_flares, 1, -1 do
         local flare = active_flares[i]
         flare.time = flare.time + dt
         local position = IsHandleValid(flare.body) and GetBodyTransform(flare.body).pos
         if flare.time >= flare_ttl or not position or IsPointInWater(position) then
+            for index = #bodies, 1, -1 do
+                if bodies[index] == flare.body then table.remove(bodies, index) end
+            end
             if IsHandleValid(flare.body) then Delete(flare.body) end
             table.remove(active_flares, i)
         elseif not flare.landed then
@@ -250,9 +259,7 @@ function flares_tick(dt)
             local hit, dist, normal = false, 0, Vec(0, 1, 0)
             if length > 0 then
                 if IsHandleValid(aircraft.vehicle) then QueryRejectVehicle(aircraft.vehicle) end
-                for _, other in ipairs(active_flares) do
-                    if IsHandleValid(other.body) then QueryRejectBody(other.body) end
-                end
+                QueryRejectBodies(bodies)
                 QueryRequire("physical")
                 hit, dist, normal = QueryRaycast(position, VecScale(step, 1 / length), length + 0.1)
             end

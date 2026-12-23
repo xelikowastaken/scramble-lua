@@ -993,7 +993,7 @@
 									<group name="yoke" pos="0.025 0.7 0.2">
 										<body tags="cockpit=yoke" pos="-0.1 -0.1 -0.1" dynamic="true">
 											<vox pos="-0.025 -0.0004 -0.0451" file="MOD/planes/lancaster/tundra/vox/plane.vox" object="yoke" rot="10 0 0" tags="cockpit">
-												<joint tags="cockpit=yoke" pos="0.075 0.1516 -0.0063" rot="90 90 80" type="hinge" size="0.115" limits="-45 45"/>
+												<joint tags="cockpit=yoke" pos="0.075 0.1351 -0.0999" rot="90 90 80" type="hinge" size="0.115" limits="-45 45"/>
 											</vox>
 										</body>
 									</group>

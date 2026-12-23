@@ -82,9 +82,9 @@
 										<joint pos="0.05 0.6251 1.3922" rot="0 90 -4" type="hinge" size="0.3" limits="0 45"/>
 									</vox>
 								</body>
-								<body pos="0 -0.85 -5.2" dynamic="true" rot="20 0 0">
+								<body pos="0 -0.85 -5.25" dynamic="true" rot="20 0 0">
 									<vox pos="0 -0.1743 0.0791" file="MOD/planes/su27/vox/plane.vox" object="stick" rot="-16 0 0" tags="cockpit" strength="5">
-										<joint tags="cockpit=stick" pos="0.05 0.1756 0.0201" rot="-16 -180 0"/>
+										<joint tags="cockpit=stick tilt=6" pos="0.05 -0.0044 0.0501" rot="-16 -180 0"/>
 									</vox>
 								</body>
 								<group name="cockpit" pos="0 -3.4859 8.277" rot="4 0 0">

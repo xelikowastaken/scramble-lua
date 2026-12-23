@@ -100,9 +100,9 @@
 								<vox tags="cockpit" pos="0.5 0.7 -4.6" strength="5" file="MOD/helicopters/ka50/tundra/vox/heli.vox" object="console_r"/>
 								<vox tags="cockpit" pos="0.0 2.2 -4.6" strength="5" file="MOD/helicopters/ka50/tundra/vox/heli.vox" object="overhead"/>
 								<vox tags="cockpit seat" pos="0.0 0.7 -4.3" strength="5" file="MOD/helicopters/ka50/tundra/vox/heli.vox" object="seat"/>
-								<body pos="0.05 0.7 -5.05" dynamic="true">
+								<body pos="0.05 0.7 -5.0" dynamic="true">
 									<vox tags="cockpit" pos="-0.05 0.0 0.05" strength="5" file="MOD/helicopters/ka50/tundra/vox/heli.vox" object="stick">
-										<joint tags="cockpit=stick" pos="0.05 0.0 -0.05"/>
+										<joint tags="cockpit=stick tilt=4" pos="0.05 0.0 -0.05"/>
 									</vox>
 								</body>
 								<body tags="openable open=1.5 close=1.5 enter" pos="-0.45 1.2 -4.7" rot="0.0 0.0 0.0" dynamic="true">

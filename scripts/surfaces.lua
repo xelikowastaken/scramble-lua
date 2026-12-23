@@ -65,7 +65,7 @@ function calculateHealth(shapes, count)
     local sum = 0
     for i=1, #shapes do
         local s = shapes[i]
-        sum = sum + GetShapeVoxelCount(s)
+        sum = sum + part_voxels(s)
     end
     return count > 0 and sum / count or 0
 end

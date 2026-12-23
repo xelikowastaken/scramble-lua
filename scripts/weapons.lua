@@ -67,7 +67,6 @@ hasPylons = false
 
 weapons_spawned = false
 
-local lockon_cords = {0, 0}
 
 
 local function load_pod(pylon, spec)
@@ -338,6 +337,7 @@ local projectile_physics = {
 }
 local default_lock = {range = 800, min = 5, cone = 15}
 local default_bullet_speed = 400
+local projectile_floor = -250
 
 local function weapon_physics(name, kind)
     local spec = projectile_list[name] or {}
@@ -426,6 +426,21 @@ local function own_bodies()
         return GetJointedBodies(aircraft.body)
     end
     return {}
+end
+
+local function shot_reject_bodies()
+    local bodies = {}
+    for _, body in ipairs(own_bodies()) do bodies[#bodies + 1] = body end
+    for _, projectile in ipairs(active_projectiles) do
+        if IsHandleValid(projectile.body) then bodies[#bodies + 1] = projectile.body end
+    end
+    return bodies
+end
+
+local function forget_rejected(bodies, body)
+    for index = #bodies, 1, -1 do
+        if bodies[index] == body then table.remove(bodies, index) end
+    end
 end
 
 local function reject_own(bodies)
@@ -562,7 +577,7 @@ local function predict_impact(position, name, kind, delay)
             end
         end
         pos = VecAdd(pos, travel)
-        if pos[2] < 0 or IsPointInWater(pos) then
+        if pos[2] < projectile_floor or IsPointInWater(pos) then
             return pos
         end
     end
@@ -659,7 +674,7 @@ function attachment_tick()
 
         for k=1, #shapes do
             local s = shapes[k]
-            if not IsHandleValid(s) or GetShapeVoxelCount(s) < door.voxels[k] * 0.5 then
+            if part_voxels(s) < math.max(1, door.voxels[k] * 0.5) then
                 door.destroyed = true
             end
         end
@@ -701,14 +716,10 @@ function attachment_tick()
 
             for k=1, #shapes do
                 local s = shapes[k]
-                if not IsHandleValid(s) then
+                local count = part_voxels(s)
+                pylon.shape_voxels[s] = pylon.shape_voxels[s] or count
+                if count == 0 or count < pylon.shape_voxels[s] * 0.5 then
                     pylon.destroyed = true
-                else
-                    local count = GetShapeVoxelCount(s)
-                    pylon.shape_voxels[s] = pylon.shape_voxels[s] or count
-                    if count < pylon.shape_voxels[s] * 0.5 then
-                        pylon.destroyed = true
-                    end
                 end
             end
 
@@ -779,9 +790,6 @@ end
 
 local function in_line_of_sight(bodies, origin, vehicle, point, distance)
     reject_own(bodies)
-    for _, projectile in ipairs(active_projectiles) do
-        QueryRejectBody(projectile.body)
-    end
     QueryRequire("physical")
     local hit, dist, _, shape = QueryRaycast(origin, VecScale(VecSub(point, origin), 1 / distance), distance)
     return not hit or dist > distance - 6 or GetBodyVehicle(GetShapeBody(shape)) == vehicle
@@ -800,7 +808,7 @@ local function find_missile_lock()
     local haze = missile_haze(spec)
     local range = lock.range * (1 - weather_range * haze)
     local best_angle = lock.cone
-    local bodies = own_bodies()
+    local bodies = shot_reject_bodies()
     for _, vehicle in ipairs(FindVehicles("", true)) do
         if vehicle ~= aircraft.vehicle and GetVehicleHealth(vehicle) > 0 then
             local point = target_point(vehicle)
@@ -820,6 +828,24 @@ local function find_missile_lock()
     return best_vehicle, best_difficulty
 end
 
+local seek_scan_interval = 1 / 15
+local seek_scan_time
+local seek_scan_target
+local seek_scan_difficulty
+
+local function scan_missile_lock()
+    local now = GetTime()
+    local fresh = seek_scan_time and now >= seek_scan_time and now - seek_scan_time < seek_scan_interval
+    if fresh and seek_scan_target then
+        fresh = IsHandleValid(seek_scan_target) and GetVehicleHealth(seek_scan_target) > 0
+    end
+    if not fresh then
+        seek_scan_time = now
+        seek_scan_target, seek_scan_difficulty = find_missile_lock()
+    end
+    return seek_scan_target, seek_scan_difficulty
+end
+
 local function reset_missile_seek()
     missile_seek_target = nil
     missile_seek_progress = 0
@@ -829,11 +855,12 @@ end
 local function update_missile_seek()
     if weapon_type ~= "missile" or pilot == nil or seek_weapon ~= weapon_selected then
         seek_weapon = weapon_selected
+        seek_scan_time = nil
         reset_missile_seek()
     end
     if weapon_type ~= "missile" then return nil end
 
-    local target, difficulty = find_missile_lock()
+    local target, difficulty = scan_missile_lock()
     if not target then
         seek_lost = seek_lost + delta
         if not missile_seek_target or seek_lost > seek_hold or not IsHandleValid(missile_seek_target)
@@ -855,6 +882,18 @@ end
 local lock_warning_target
 local flare_decoy_radius = 80
 local flare_decoy_chance = 0.12
+local flare_scan_interval = 0.05
+local flare_scan_time
+local flare_bodies = {}
+
+local function flying_flares()
+    local now = GetTime()
+    if not flare_scan_time or now < flare_scan_time or now - flare_scan_time >= flare_scan_interval then
+        flare_scan_time = now
+        flare_bodies = FindBodies("ava_flare", true)
+    end
+    return flare_bodies
+end
 
 local function owns_tag(handle, tag, value)
     return handle and IsHandleValid(handle) and HasTag(handle, tag) and GetTagValue(handle, tag) == value
@@ -898,8 +937,8 @@ end
 local function try_flare_decoy(projectile)
     local target = target_point(projectile.lock)
     projectile.flares_seen = projectile.flares_seen or {}
-    for _, flare in ipairs(FindBodies("ava_flare", true)) do
-        if not projectile.flares_seen[flare] then
+    for _, flare in ipairs(flying_flares()) do
+        if not projectile.flares_seen[flare] and IsHandleValid(flare) then
             projectile.flares_seen[flare] = true
             if GetTagValue(flare, "ava_flare") ~= projectile.owner
                 and VecLength(VecSub(GetBodyTransform(flare).pos, target)) < flare_decoy_radius
@@ -940,9 +979,6 @@ end
 
 local function missile_ray(projectile, bodies, origin, direction, length)
     reject_own(bodies)
-    for j=1, #active_projectiles do
-        QueryRejectBody(active_projectiles[j].body)
-    end
     QueryRequire("physical")
     local hit, dist, _, shape = QueryRaycast(origin, direction, length)
     return hit, dist, shape
@@ -1021,7 +1057,7 @@ function fire_projectile_attachment(pylon)
             table.insert(lights, h)
         end
         if (t == "shape") then
-            set_collision_filter(h, 8, 0)
+            SetShapeCollisionFilter(h, 8, 0)
         end
     end
 
@@ -1083,24 +1119,34 @@ function fire_projectile_attachment(pylon)
 end
 
 local trail_last = {}
+local trail_max_puffs = 40
+local trail_max_lights = 4
 
-local function render_projectile_trail(from, to, burning)
-    if not burning then return end
-
+local function render_projectile_trail(trail, to, crowd, lit)
+    local from = trail.position
     local distance = VecLength(VecSub(to, from))
-    local steps = math.max(1, math.min(40, math.ceil(distance / 0.5)))
+    local spacing = 0.6 + crowd
+    local along = math.max(0, spacing - trail.carry)
 
-    ParticleReset()
-    ParticleType("smoke")
-    ParticleColor(0.9, 0.9, 0.88, 0.65, 0.65, 0.65)
-    ParticleRadius(0.18, 1.4)
-    ParticleAlpha(0.55, 0)
-    ParticleGravity(0.4)
-    ParticleCollide(0)
-    for i=1, steps do
-        local position = VecLerp(from, to, i / steps)
-        local drift = Vec((math.random() - 0.5) * 0.4, (math.random() - 0.5) * 0.4, (math.random() - 0.5) * 0.4)
-        SpawnParticle(position, drift, 2.5 + math.random() * 1.5)
+    if along <= distance then
+        ParticleReset()
+        ParticleType("smoke")
+        ParticleColor(0.9, 0.9, 0.88, 0.65, 0.65, 0.65)
+        ParticleRadius(0.18 + 0.17 * crowd, 1.4)
+        ParticleAlpha(0.55, 0)
+        ParticleGravity(0.4)
+        ParticleCollide(0)
+        local puffs = 0
+        while along <= distance and puffs < trail_max_puffs do
+            local position = distance > 0 and VecLerp(from, to, along / distance) or to
+            local drift = Vec((math.random() - 0.5) * 0.4, (math.random() - 0.5) * 0.4, (math.random() - 0.5) * 0.4)
+            SpawnParticle(position, drift, (2.5 + math.random() * 1.5) * (1 - 0.5 * crowd))
+            along = along + spacing
+            puffs = puffs + 1
+        end
+        trail.carry = clamp(distance - along + spacing, 0, spacing)
+    else
+        trail.carry = trail.carry + distance
     end
 
     ParticleReset()
@@ -1111,17 +1157,34 @@ local function render_projectile_trail(from, to, burning)
     ParticleEmissive(8, 0)
     ParticleCollide(0)
     SpawnParticle(to, Vec(), 0.06)
-    PointLight(to, 1, 0.6, 0.25, 2 + math.random() * 2)
+    if lit then PointLight(to, 1, 0.6, 0.25, 2 + math.random() * 2) end
 end
 
 function play_weapon_projectile_trails()
+    local entries = shared.projectileTrails
+    if not entries and not next(trail_last) then return end
+    entries = entries or {}
     local seen = {}
-    for _, entry in ipairs(shared.projectileTrails or {}) do
+    local burning_count = 0
+    for _, entry in ipairs(entries) do
+        if entry[2] then burning_count = burning_count + 1 end
+    end
+    local crowd = clamp((burning_count - 2) / 6, 0, 1)
+    local lights = 0
+    for _, entry in ipairs(entries) do
         local light, burning = entry[1], entry[2]
         if light and IsHandleValid(light) then
             local position = GetLightTransform(light).pos
-            render_projectile_trail(trail_last[light] or position, position, burning)
-            trail_last[light] = position
+            local trail = trail_last[light]
+            if not trail then
+                trail = {position = position, carry = 2}
+                trail_last[light] = trail
+            end
+            if burning then
+                lights = lights + 1
+                render_projectile_trail(trail, position, crowd, lights <= trail_max_lights)
+            end
+            trail.position = position
             seen[light] = true
         end
     end
@@ -1152,8 +1215,12 @@ end
 
 function fire_projectile_post()
     detonate_pending_blast()
+    if #active_projectiles == 0 then
+        projectile_trails_frame = nil
+        return
+    end
     local trails = {}
-    local bodies = own_bodies()
+    local bodies = shot_reject_bodies()
     for i=#active_projectiles, 1, -1 do
         local projectile = active_projectiles[i]
         local projectile_body = projectile.body
@@ -1179,9 +1246,6 @@ function fire_projectile_post()
                 local direction = VecScale(projectile.vel, 1 / speed)
                 local range = speed * math.max(delta, 1 / 60) * 1.5 + 1
                 reject_own(bodies)
-                for j=1, #active_projectiles do
-                    QueryRejectBody(active_projectiles[j].body)
-                end
                 local hit, dist = QueryRaycast(position, direction, range)
                 if hit then
                     detonate = true
@@ -1193,8 +1257,9 @@ function fire_projectile_post()
                 end
             end
 
-            if detonate or projectile.time >= phys.ttl or IsPointInWater(position) or position[2] < 0 then
+            if detonate or projectile.time >= phys.ttl or IsPointInWater(position) or position[2] < projectile_floor then
                 clear_missile_warning(projectile)
+                forget_rejected(bodies, projectile_body)
                 Delete(projectile_body)
                 Explosion(blast, projectile.explosion)
                 if projectile.blast then queue_blast_ring(blast, projectile.blast) end
@@ -1625,78 +1690,6 @@ function spawn_bullet(transform, ejections, gun)
     return true
 end
 
-function weapon_reticle_ui()
-    local x, y, dist = UiWorldToPixel(weapon_reticle_positions)
-
-    UiPush()
-        UiTranslate(x, y)
-        UiColor(1, 1, 1, 0.3)
-        UiAlign("center middle")
-
-        if (weapon_type == "cannon" or weapon_type == "turret") then
-            UiImageBox('MOD/ui/reticles/cannon.png',30,30,0,0)
-        end
-
-        if (weapon_type == "rocket" or weapon_type == "bomb") then
-            UiImageBox('MOD/ui/reticles/rocket.png',30,30,0,0)
-        end
-    UiPop()
-
-    if (weapon_type == "missile") then
-        missile_lock_on()
-    end
-end
-
-function missile_lock_on()
-    local x, y = UiWorldToPixel(weapon_reticle_positions)
-    local locked = false
-    local seeking = false
-
-    if missile_lock_hud and IsHandleValid(missile_lock_hud) then
-        local tx, ty, dist = UiWorldToPixel(target_point(missile_lock_hud))
-        if dist > 0 then
-            x, y = tx, ty
-            locked = true
-        end
-    elseif missile_seek_hud and IsHandleValid(missile_seek_hud) then
-        local tx, ty, dist = UiWorldToPixel(target_point(missile_seek_hud))
-        if dist > 0 then
-            x, y = tx, ty
-            seeking = true
-        end
-    end
-
-    local lerp_t = (locked or seeking) and 0.35 or 0.15
-    lockon_cords[1] = lerp_animate(lockon_cords[1], x, lerp_t)
-    lockon_cords[2] = lerp_animate(lockon_cords[2], y, lerp_t)
-
-    UiPush()
-        UiTranslate(lockon_cords[1], lockon_cords[2])
-        UiAlign("center middle")
-        if locked then
-            UiColor(1, 0, 0)
-
-            if missile_lock_distance then
-                UiPush()
-                    UiFont("regular.ttf", 15)
-                    UiTranslate(0, -25)
-                    if metric then
-                        UiText(math.floor(missile_lock_distance) .. " m")
-                    else
-                        UiText(math.floor(missile_lock_distance / 0.3048) .. " feet")
-                    end
-                UiPop()
-            end
-        elseif seeking then
-            UiColor(1, 0.72, 0.2)
-        else
-            UiColor(1, 1, 1, 0.4)
-        end
-        local size = seeking and 30 + 40 * (1 - missile_seek_progress) or 30
-        UiImageBox('MOD/ui/reticles/rocket.png',size,size,0,0)
-    UiPop()
-end
-
 function bullet_handler()
     local bullet_ttl = 3
     local own_bodies
@@ -1826,37 +1819,6 @@ function apply_aircraft_weapon_hud_state(state)
     missile_lock_distance = state.lock_distance
     missile_seek_hud = state.seek
     missile_seek_progress = state.seek_progress or 0
-end
-
-function weapons_ui()
-    local weapon = weapons_data[weapon_selected]
-    if weapon ~= nil then
-		UiPush()
-			UiTranslate(UiCenter(), UiMiddle() + 520)
-			UiFont("bold.ttf", 25)
-            UiAlign("center bottom")
-
-            UiText(string.upper(weapon.title))
-
-            UiTranslate(0, -35)
-            UiPush()
-                if infinite_ammo then
-                   UiText(string.upper("infinite"))
-                else
-                    UiText(tostring(weapon.ammo))
-                end
-            UiPop()
-
-		UiPop()
-    elseif aircraft.startup and (weapon_selected == "none" or weapon_selected == "") then
-        UiPush()
-            UiTranslate(UiCenter(), UiMiddle() + 520)
-            UiFont("bold.ttf", 25)
-            UiAlign("center bottom")
-            UiColor(1, 1, 1, 0.6)
-            UiText("WEAPONS SAFE - " .. control_label("switch_weapon_key"))
-        UiPop()
-    end
 end
 
 function weapon_init()

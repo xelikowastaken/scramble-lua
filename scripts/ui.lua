@@ -1,10 +1,5 @@
 #include "keybinds.lua"
 
-local compass_right = {"N", "NE", "E", "SE", "S", "SW"}
-local compass_left = {"N", "NW", "W", "SW", "S", "SE"}
-local instrument_lerp = 0
-local lerp_finish = 0
-local blink_t = 0
 local warning_loop
 
 emergency_states = {}
@@ -63,7 +58,7 @@ function create_controls_ui_groups()
 	if hasLandingLights then
 		table.insert(systems, {control_label("landinglight_key"), "Landing Lights"})
 	end
-	if (hasWeapons or param.type == "plane") and not gamepad_active() then
+	if not gamepad_active() then
 		table.insert(systems, {control_label("hud_key"), "HUD"})
 	end
 	if hasVTOL then
@@ -172,194 +167,6 @@ function spawn_direction(yaw)
 	return (math.deg(math.atan2(dx, -dz)) + yaw + 180) % 360 - 180
 end
 
-local function draw_spawn_marker(width, multiplier, yaw)
-	local angle = spawn_direction(yaw)
-	if not angle then return end
-	local center = width / 2
-	local margin = 30
-	local edge_band = 30
-	local tape_radius = center - margin - edge_band
-	local tape_angle = tape_radius / multiplier
-	local distance = math.abs(angle)
-	local offset = distance * multiplier
-	local label = "SPAWN"
-	if distance > tape_angle then
-		local edge_progress = (distance - tape_angle) / (180 - tape_angle)
-		offset = tape_radius + edge_progress * edge_band
-		label = angle < 0 and "< SPAWN" or "SPAWN >"
-	end
-	local x = center + (angle < 0 and -offset or offset)
-
-	UiPush()
-	UiTranslate(x, 7)
-	UiAlign("center middle")
-	UiColor(1, 0.81, 0.43)
-	UiImageBox("ui/common/box-solid-6.png", 58, 12, 6, 6)
-	UiColor(0.12, 0.10, 0.07)
-	UiFont("bold.ttf", 10)
-	UiText(label)
-	UiPop()
-end
-
-local function draw_instrument_card(x, width, height, label, value, warning)
-	UiPush()
-	UiTranslate(x, 0)
-	UiAlign("left top")
-	UiColor(0, 0, 0, 0.3)
-	UiImageBox("ui/common/box-solid-6.png", width, height, 6, 6)
-
-	UiAlign("center middle")
-	UiTranslate(width / 2, 9)
-	UiFont("regular.ttf", 12)
-	UiColor(1, 1, 1, 0.72)
-	UiText(label)
-
-	UiTranslate(0, 14)
-	UiFont("bold.ttf", 19)
-	if warning then
-		UiColor(1, 0.35, 0.25)
-	else
-		UiColor(1, 1, 1)
-	end
-	UiText(value)
-	UiPop()
-end
-
-function instruments_ui()
-	UiPush()
-		local w = 300
-		local h = 36
-		local top_margin = 14
-		local spacing = 20
-		local index = 1
-		local multiplier = 4
-		local yaw = (aircraft.euler[2] + 180) % 360 - 180
-
-		if aircraft.inside and aircraft.startup and not aircraft_hud_visible() then
-			instrument_lerp = lerp_animate(instrument_lerp, h + top_margin, 0.1)
-		else
-			instrument_lerp = lerp_animate(instrument_lerp, 0, 0.1)
-		end
-
-		lerp_finish = (instrument_lerp / (h + top_margin))
-
-		UiPush()
-			UiTranslate(UiCenter() - w / 2, -h + instrument_lerp)
-
-			UiPush()
-				UiPush()
-					UiColor(0, 0, 0, 0.3)
-					UiImageBox("ui/common/box-solid-6.png", w, h, 6, 6)
-				UiPop()
-				UiWindow(w, h, true)
-				draw_spawn_marker(w, multiplier, yaw)
-
-				UiPush()
-					UiTranslate(w / 2, h - 2)
-					UiAlign("center middle")
-					UiColor(1, 1, 1)
-					UiRect(2, 4)
-				UiPop()
-
-				UiPush()
-					UiTranslate(w / 2, 0)
-					UiTranslate(yaw * multiplier, 16)
-					UiColor(1, 1, 1)
-
-					UiPush()
-						for i=0, 225 do
-							if (i ~= 0 or i ~= 180) and (i % 45) == 0 then
-								UiAlign("center middle")
-								UiRect(4, 6)
-								
-								UiPush()
-									UiTranslate(0, 10)
-									UiFont("bold.ttf", 15)
-									UiColor(1, 1, 1)
-									UiText(compass_right[index])
-									index = index + 1
-								UiPop()
-
-								UiTranslate(spacing, 0)
-							end
-
-							if ((i % 5) == 0) and (i % 45) ~= 0 then
-								UiRect(3, 5)
-								UiTranslate(spacing, 0)
-							end
-						end
-					UiPop()
-
-					index = 1
-
-					UiPush()
-						for i=0, 225 do
-							if (i ~= 0 or i ~= 180) and (i % 45) == 0 then
-								UiAlign("center middle")
-								UiRect(4, 6)
-								UiPush()
-									UiTranslate(0, 10)
-									UiFont("bold.ttf", 15)
-									UiColor(1, 1, 1)
-									UiText(compass_left[index])
-									index = index + 1
-								UiPop()
-								UiTranslate(-spacing, 0)
-							end
-
-							if ((i % 5) == 0) and (i % 45) ~= 0 then
-								UiRect(3, 5)
-								UiTranslate(-spacing, 0)
-							end
-						end
-					UiPop()
-				UiPop()
-			UiPop()
-
-			local card_width = 96
-			local card_gap = 8
-			local compass_gap = 18
-			local step = card_width + card_gap
-			local round_speed = aircraft.grounded and math.floor or math.ceil
-			local speed = round_speed(aircraft.speed * (metric and 3.6 or 2.237))
-			local altitude = math.floor(aircraft.altitude / (metric and 1 or 0.3048))
-			local climb = math.ceil(aircraft.velocity[2] / (metric and 1 or 0.3048))
-			local fuel = aircraft.fuel or 1
-
-			local flight_cards = {
-				{"VERT SPEED", string.format("%d %s", climb, metric and "m/s" or "ft/s")},
-				{"ALTITUDE", string.format("%d %s", altitude, metric and "m" or "ft")},
-				{"SPEED", string.format("%d %s", speed, metric and "km/h" or "mph")},
-			}
-			if param.type == "plane" or (hasVTOL and param.type == "helicopter" and vtolDone ~= 0) then
-				table.insert(flight_cards, {"THROTTLE", math.ceil(accelerationDelta * 100) .. "%"})
-			end
-
-			local system_cards = {
-				{"CONDITION", math.ceil(aircraft.health * 100) .. "%", aircraft.health < 0.75},
-				{"FUEL", math.ceil(fuel * 100) .. "%", fuel < 0.15},
-			}
-			if flare_hud then
-				table.insert(system_cards, {"FLARES", flare_hud < 0 and "INF" or tostring(flare_hud), flare_hud == 0})
-			end
-			if hasLandingGear then
-				table.insert(system_cards, {"GEAR", gear_up and "UP" or "DOWN"})
-			end
-
-			for index, card in ipairs(flight_cards) do
-				draw_instrument_card(-compass_gap - card_width - step * (index - 1), card_width, h, card[1], card[2], card[3])
-			end
-			for index, card in ipairs(system_cards) do
-				draw_instrument_card(w + compass_gap + step * (index - 1), card_width, h, card[1], card[2], card[3])
-			end
-
-		UiPop()
-		
-		emergency_handler()
-
-	UiPop()
-end		
-
 local function ground_clearance(origin, direction, distance)
 	QueryRejectVehicle(aircraft.vehicle)
 	local hit, dist = QueryRaycast(origin, direction, distance)
@@ -385,22 +192,11 @@ function flight_warnings()
 end
 
 function emergency_handler()
-	local w = 150
-	local h = 50
-	local on_t = 0.17
-	local off_t = 0.17
-	local offset = 10
-
 	if aircraft.inside then
-		blink_t = blink_t + delta
 		if aircraft.autopilot then
 			table.insert(emergency_states, {text = "autopilot", colour = Vec(0.25, 0.9, 0.55)})
 		end
 
-		if param.type == "helicopter" and aircraft.hover then
-			table.insert(emergency_states, {text = "hovering", colour = Vec(1, 0, 0)})
-		end
-		
 		if shared.vtolLow then
 			table.insert(emergency_states, {text = "too low", colour = Vec(1, 0.6, 0.1)})
 		end
@@ -417,43 +213,7 @@ function emergency_handler()
 		end
 	end
 
-	if aircraft_hud_visible() then
-		aircraft_warnings_ui(emergency_states)
-		emergency_states = {}
-		return
-	end
-
-	UiPush()
-		UiTranslate(UiCenter() - (w / 2), 68)
-		UiFont("bold.ttf", 20)
-		for i=1, #emergency_states do
-			local emer = emergency_states[i]
-
-			UiPush()
-				UiPush()
-					UiColor(0, 0, 0, 0.3 * lerp_finish)
-					UiImageBox("/ui/common/box-solid-6.png", w, h, 6, 6)
-				UiPop()
-					
-				UiColor(0, 0, 0, 0.3 * lerp_finish)
-
-				if blink_t > on_t then
-					if blink_t < on_t + off_t then
-						UiColor(emer.colour[1], emer.colour[2], emer.colour[3], lerp_finish)
-						UiImageBox("/ui/common/box-outline-7.png", w, h, 6, 6)
-					else	
-						blink_t = 0
-					end
-				end
-
-				UiTranslate(w / 2, h / 2)
-				UiAlign("center middle")
-				UiText(string.upper(emer.text))	
-			UiPop()
-			UiTranslate(0, h + offset)
-		end	
-	UiPop()
-
+	if aircraft_hud_visible() then aircraft_warnings_ui(emergency_states) end
 	emergency_states = {}
 end
 
@@ -461,70 +221,4 @@ function controls_ui_tick()
 	if not hide_controls_key or hide_controls_key == "" or not InputPressed(hide_controls_key) then return end
 	if GetBool("level.mod.ava.settings_open") then return end
 	SetBool("savegame.mod.ava.keys.ui_controls", not GetBool("savegame.mod.ava.keys.ui_controls"))
-end
-
-function controls_ui(groups)
-	if aircraft_hud_enabled() then
-		aircraft_hints_ui(groups)
-		return
-	end
-
-	local row_height = 21
-	local padding_x = 12
-	local padding_y = 6
-	local column_gap = 12
-	local panel_gap = 6
-	local margin = 20
-	local key_width = 0
-	local label_width = 0
-
-	UiPush()
-	UiFont("bold.ttf", 17)
-	for _, group in ipairs(groups) do
-		for _, row in ipairs(group) do
-			local text_width = UiGetTextSize(row[1])
-			key_width = math.max(key_width, text_width)
-		end
-	end
-
-	UiFont("regular.ttf", 17)
-	for _, group in ipairs(groups) do
-		for _, row in ipairs(group) do
-			local text_width = UiGetTextSize(row[2])
-			label_width = math.max(label_width, text_width)
-		end
-	end
-
-	local width = padding_x * 2 + key_width + column_gap + label_width
-	UiTranslate(UiWidth() - width - margin, UiHeight() - margin)
-
-	for index = #groups, 1, -1 do
-		local group = groups[index]
-		if #group > 0 then
-			local height = #group * row_height + padding_y * 2
-			UiTranslate(0, -height)
-			UiAlign("left top")
-			UiColor(0, 0, 0, 0.3)
-			UiImageBox("ui/common/box-solid-6.png", width, height, 6, 6)
-
-			UiPush()
-			UiTranslate(padding_x + key_width, padding_y + row_height / 2)
-			UiColor(1, 1, 1)
-			for _, row in ipairs(group) do
-				UiAlign("right middle")
-				UiFont("bold.ttf", 17)
-				UiText(row[1])
-
-				UiTranslate(column_gap, 0)
-				UiAlign("left middle")
-				UiFont("regular.ttf", 17)
-				UiText(row[2])
-				UiTranslate(-column_gap, row_height)
-			end
-			UiPop()
-
-			UiTranslate(0, -panel_gap)
-		end
-	end
-	UiPop()
 end

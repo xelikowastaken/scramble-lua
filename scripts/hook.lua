@@ -4,6 +4,8 @@ local heavy_load_ratio = 0.02
 local max_carried_ratio = 0.2
 local max_assist_speed = 0.5
 local reticle1, reticle2, reticle3
+local hook_view
+local hook_view_interval = 1 / 60
 
 function hook_init()
     hook_joints = FindJoints("hook")
@@ -11,7 +13,6 @@ function hook_init()
     hook_cast = FindLight("hook_cast")
 
     hook_active = false
-    valid_lift_target = false
 
     hasHook = (#hook_joints > 0) or (#hook_lights > 0)
     hook_bodies = {}
@@ -76,21 +77,9 @@ local function hook_sight(pos)
 	DrawSprite(reticle3, t, size, size, .5, 0, 0, 1, true, false)
 end
 
-function draw_hook_target()
-    local target = shared.hookTarget
-    if not target then return end
-    hook_sight(target.position)
-    if target.body and IsHandleValid(target.body) then
-        DrawBodyOutline(target.body, 0, 1, 0, 1)
-    end
-    for _, line in ipairs(target.lines or {}) do
-        DrawLine(line[1], line[2], 0, 1, 0)
-    end
-end
-
 function release_hook()
     hook_active = false
-    share("hookTarget", nil)
+    share("hookReady", nil)
     for _, handle in ipairs(hook_handles) do
         if IsHandleValid(handle) then Delete(handle) end
     end
@@ -138,6 +127,71 @@ local function lift_target(shape)
     end
 end
 
+local function hook_target(vehicle, lights, cast)
+    QueryRejectVehicle(vehicle)
+    local origin = GetLightTransform(cast).pos
+    local hit, dist, _, hit_shape = QueryRaycast(origin, Vec(0, -1, 0), max_hook_detect_dist)
+    if not hit then return end
+    local target = {position = VecAdd(origin, Vec(0, -dist, 0)), lines = {}}
+    local body, shape = lift_target(hit_shape)
+    if not body then return target end
+    target.body = body
+
+    local transform = GetShapeWorldTransform(shape)
+    local x, y, z, scale = GetShapeSize(shape)
+    local corners = {
+        Vec(-1, -1, z * scale + 1),
+        Vec(x * scale + 1, -1, z * scale + 1),
+        Vec(x * scale + 1, y * scale + 1, z * scale + 1),
+        Vec(-1, y * scale + 1, z * scale + 1),
+    }
+    for i = 1, 4 do
+        local _, point = GetShapeClosestPoint(shape, TransformToParentPoint(transform, corners[i]))
+        corners[i] = point
+    end
+
+    for i, light in ipairs(lights) do
+        if not IsShapeBroken(GetLightShape(light)) then
+            local position = GetLightTransform(light).pos
+            local first, last = 1, 4
+            if #lights == 2 then
+                local index = tonumber(GetTagValue(light, "hook")) or i
+                first, last = index * 2 - 1, index * 2
+            end
+            for k = first, last do
+                if corners[k] then target.lines[#target.lines + 1] = {position, corners[k]} end
+            end
+        end
+    end
+    return target
+end
+
+function draw_hook_target(vehicle)
+    if not shared.hookReady then
+        hook_view = nil
+        return
+    end
+    if not hook_view or not IsHandleValid(hook_view.cast) then
+        hook_view = {lights = FindLights("hook"), cast = FindLight("hook_cast"), time = -1}
+        if hook_view.cast == 0 then return end
+    end
+
+    local now = GetTime()
+    if now < hook_view.time or now - hook_view.time >= hook_view_interval then
+        hook_view.time = now
+        hook_view.target = hook_target(vehicle, hook_view.lights, hook_view.cast)
+    end
+    local target = hook_view.target
+    if not target then return end
+    hook_sight(target.position)
+    if target.body and IsHandleValid(target.body) then
+        DrawBodyOutline(target.body, 0, 1, 0, 1)
+    end
+    for _, line in ipairs(target.lines) do
+        DrawLine(line[1], line[2], 0, 1, 0)
+    end
+end
+
 local function update_hook()
     for i=1, #hook_joints do
         local joint = hook_joints[i]
@@ -157,112 +211,26 @@ local function update_hook()
         end
     end
 
-    if aircraft.inside and aircraft.startup and hook_cast ~= 0 and #hook_lights > 0 then
-        if pilot_input_pressed(hook_key) then
-            hook_active = not hook_active
-        end
-        if not hook_active and #hook_handles > 0 then
-            release_hook()
-        end
-
-        QueryRejectVehicle(aircraft.vehicle)
-        local trans = GetLightTransform(hook_cast)
-        local middle_hook_pos = trans.pos
-        local hit, dist, normal, shape = QueryRaycast(middle_hook_pos, Vec(0, -1, 0), max_hook_detect_dist)
-        local pos = VecAdd(middle_hook_pos, VecScale(Vec(0, -1, 0), dist))
-        if not hit then return end
-        if #hook_handles > 0 then return end
-        local body, shape = lift_target(shape)
-        valid_lift_target = body or 0
-        if not body then return {position = pos} end
-        local trans = GetShapeWorldTransform(shape)
-
-        local x, y, z, scale = GetShapeSize(shape)
-        local p1 = TransformToParentPoint(trans, Vec(-1, -1, z * scale + 1))
-        local p2 = TransformToParentPoint(trans, Vec(x * scale + 1, -1, z * scale + 1))
-        local p3 = TransformToParentPoint(trans, Vec(x * scale + 1, y * scale + 1, z * scale + 1))
-        local p4 = TransformToParentPoint(trans, Vec(-1, y * scale + 1, z * scale + 1))
-
-        local hit1, c1 = GetShapeClosestPoint(shape, p1)
-        local hit2, c2 = GetShapeClosestPoint(shape, p2)
-        local hit3, c3 = GetShapeClosestPoint(shape, p3)
-        local hit4, c4 = GetShapeClosestPoint(shape, p4)
-
-        local lines = {}
-        if #hook_lights == 2 then
-            for i=1, #hook_lights do
-                local light = hook_lights[i]
-                local shape = GetLightShape(light)
-
-                if not IsShapeBroken(shape) then
-                    local pos = GetLightTransform(light).pos
-                    local tag = tonumber(GetTagValue(light, "hook"))
-
-                    if tag == 1 then
-                        table.insert(lines, {pos, c1})
-                        table.insert(lines, {pos, c2})
-                    end
-
-                    if tag == 2 then
-                        table.insert(lines, {pos, c3})
-                        table.insert(lines, {pos, c4})
-                    end
-                end
-            end
-        else
-            local light = hook_lights[1]
-            local pos = GetLightTransform(light).pos
-            local shape = GetLightShape(light)
-
-            if not IsShapeBroken(shape) then
-                table.insert(lines, {pos, c1})
-                table.insert(lines, {pos, c2})
-                table.insert(lines, {pos, c3})
-                table.insert(lines, {pos, c4})
-            end
-        end
-        local target = {position = pos, body = body, lines = lines}
-        if hook_active then
-            if valid_lift_target ~= 0 and #hook_handles == 0 then
-                capture_heavy_load(body)
-                if #hook_lights == 2 then
-                    for i=1, #hook_lights do
-                        local light = hook_lights[i]
-                        local shape = GetLightShape(light)
-    
-                        if not IsShapeBroken(shape) then
-                            local pos = GetLightTransform(light).pos
-                            local tag = tonumber(GetTagValue(light, "hook"))
-                        
-                            if tag == 1 then
-                                unionList(hook_handles, spawn_rope(pos, c1))
-                                unionList(hook_handles, spawn_rope(pos, c2))
-                            end
-                
-                            if tag == 2 then
-                                unionList(hook_handles, spawn_rope(pos, c3))
-                                unionList(hook_handles, spawn_rope(pos, c4))
-                            end
-                        end
-                    end
-                else
-                    local light = hook_lights[1]
-                    local pos = GetLightTransform(light).pos
-                    local shape = GetLightShape(light)
-
-                    if not IsShapeBroken(shape) then
-                        unionList(hook_handles, spawn_rope(pos, c1))
-                        unionList(hook_handles, spawn_rope(pos, c2))
-                        unionList(hook_handles, spawn_rope(pos, c3))
-                        unionList(hook_handles, spawn_rope(pos, c4))
-                    end
-                end
-            end
-        end
-        return target
+    if not (aircraft.inside and aircraft.startup and hook_cast ~= 0 and #hook_lights > 0) then return end
+    if pilot_input_pressed(hook_key) then
+        hook_active = not hook_active
     end
+    if not hook_active and #hook_handles > 0 then
+        release_hook()
+    end
+    if #hook_handles > 0 then return end
+    if not hook_active then return true end
+
+    local target = hook_target(aircraft.vehicle, hook_lights, hook_cast)
+    if target and target.body then
+        capture_heavy_load(target.body)
+        for _, line in ipairs(target.lines) do
+            unionList(hook_handles, spawn_rope(line[1], line[2]))
+        end
+    end
+    return #hook_handles == 0 or nil
 end
 
 function hook_tick()
-    share("hookTarget", update_hook())
+    share("hookReady", update_hook())
 end

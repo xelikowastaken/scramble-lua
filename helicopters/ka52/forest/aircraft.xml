@@ -378,14 +378,14 @@
 								<vox tags="cockpit" pos="0.0 2.2 -5.9" strength="5" file="MOD/helicopters/ka52/forest/vox/heli.vox" object="overhead"/>
 								<vox tags="cockpit seat" pos="-0.5 0.7 -5.3" strength="5" file="MOD/helicopters/ka52/forest/vox/heli.vox" object="seat_l"/>
 								<vox tags="cockpit" pos="0.5 0.7 -5.3" strength="5" file="MOD/helicopters/ka52/forest/vox/heli.vox" object="seat_r"/>
-								<body pos="-0.45 0.6 -6.05" dynamic="true">
+								<body pos="-0.45 0.6 -5.99" dynamic="true">
 									<vox tags="cockpit" pos="-0.05 0.0 0.05" strength="5" file="MOD/helicopters/ka52/forest/vox/heli.vox" object="stick_l">
-										<joint tags="cockpit=cyclic" pos="0.05 0.0 -0.05"/>
+										<joint tags="cockpit=cyclic tilt=3" pos="0.05 0.0 -0.05"/>
 									</vox>
 								</body>
-								<body pos="0.55 0.6 -6.05" dynamic="true">
+								<body pos="0.5 0.6 -5.99" dynamic="true">
 									<vox tags="cockpit" pos="-0.05 0.0 0.05" strength="5" file="MOD/helicopters/ka52/forest/vox/heli.vox" object="stick_r">
-										<joint tags="cockpit=cyclic" pos="0.05 0.0 -0.05"/>
+										<joint tags="cockpit=cyclic tilt=3" pos="0.05 0.0 -0.05"/>
 									</vox>
 								</body>
 							</group>
