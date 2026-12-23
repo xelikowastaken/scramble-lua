@@ -1019,23 +1019,20 @@
 								</group>
 							</group>
 							<group name="hatch" pos="0.1 0.3 0.2">
-								<body tags="openable open=2 close=2" pos="0.0 0.1 -13.1" dynamic="true">
+								<group pos="0.0 0.1 -13.1">
 									<vox pos="0.0 0.0 0.0" file="MOD/planes/lancaster/desert/vox/plane.vox" object="hatch1">
-										<joint pos="0.05 0.1 -0.5" rot="-180.0 -90.0 0.0" type="hinge" size="0.1" limits="0 90"/>
 										<vox pos="0.0 0.01 0.0" file="MOD/planes/lancaster/desert/vox/plane.vox" object="hatch1-1"/>
 									</vox>
-								</body>
-								<body tags="openable open=2 close=2" pos="0.0 3.0 -5.3" dynamic="true">
+								</group>
+								<group pos="0.0 3.0 -5.3">
 									<vox pos="0.0 0.0 0.0" file="MOD/planes/lancaster/desert/vox/plane.vox" object="hatch0">
 										<vox pos="0.0 -0.01 0.0" file="MOD/planes/lancaster/desert/vox/plane.vox" object="hatch0-1"/>
 									</vox>
-									<joint pos="0.05 0.1 0.4" rot="0.0 90.0 0.0" type="hinge" limits="0 175"/>
-								</body>
-								<body tags="openable open=2 close=2" pos="0.0 3.3 -10.2" dynamic="true">
+								</group>
+								<group pos="0.0 3.3 -10.2">
 									<vox pos="0.0 0.0 0.0" file="MOD/planes/lancaster/desert/vox/plane.vox" object="hatch2">
-										<joint pos="0.05 0.1 0.4" rot="0.0 90.0 0.0" type="hinge" limits="0 175"/>
 									</vox>
-								</body>
+								</group>
 							</group>
 							<group name="fuel" pos="0.1 1.55 -4.8" prop0="tags = fuel" prop1="color = 0.13 0.15 0.03">
 								<vox pos="-2.5 0.0 0.0" file="MOD/planes/lancaster/desert/vox/plane.vox" object="fuel1"/>

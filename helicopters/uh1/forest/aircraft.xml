@@ -326,32 +326,27 @@
 							</group>
 							<group name="panels" pos="0.0 0.8 -4.6">
 								<group pos="-0.6 0.9 3.0">
-									<body tags="panel" pos="0.5 0.6 -0.1" dynamic="true">
+									<group pos="0.5 0.6 -0.1">
 										<vox pos="-0.1 0.0 0.0" file="MOD/helicopters/uh1/forest/vox/heli.vox" object="panel0">
-											<joint pos="0.2 0.6 0.1" rot="0.0 180.0 -90.0" type="hinge" limits="0 90"/>
 										</vox>
-									</body>
-									<body tags="panel" pos="-0.3 0.0 0.0" dynamic="true">
+									</group>
+									<group pos="-0.3 0.0 0.0">
 										<vox pos="0.0 0.0 -0.1" file="MOD/helicopters/uh1/forest/vox/heli.vox" object="panel1">
-											<joint pos="0.2 0.4 0.6" rot="0.0 -360.0 -90.0" type="prismatic" limits="0 1.1"/>
 										</vox>
-									</body>
-									<body tags="panel" pos="0.9 0.6 -0.1" dynamic="true">
+									</group>
+									<group pos="0.9 0.6 -0.1">
 										<vox pos="0.0 0.0 0.0" file="MOD/helicopters/uh1/forest/vox/heli.vox" object="panel2">
-											<joint pos="-0.2 0.6 0.1" rot="0.0 -360.0 -90.0" type="hinge" limits="0 90"/>
 										</vox>
-									</body>
-									<body tags="panel" pos="1.5 0.0 0.0" dynamic="true">
+									</group>
+									<group pos="1.5 0.0 0.0">
 										<vox pos="0.0 0.0 -0.1" file="MOD/helicopters/uh1/forest/vox/heli.vox" object="panel3">
-											<joint pos="-0.1 0.4 0.6" rot="0.0 -360.0 -90.0" type="prismatic" limits="0 1.1"/>
 										</vox>
-									</body>
+									</group>
 								</group>
-								<body tags="panel trigger" pos="0.0 0.0 -3.3" dynamic="true">
+								<group pos="0.0 0.0 -3.3">
 									<vox pos="0.0 0.0 0.0" file="MOD/helicopters/uh1/forest/vox/heli.vox" object="panel-1">
-										<joint pos="0.1 0.6 0.2" rot="0.0 90.0 0.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
+								</group>
 								<vox pos="0.0 1.9 2.0" rot="0.0 0.0 0.0" file="MOD/helicopters/uh1/forest/vox/heli.vox" object="panel4">
 								</vox>
 							</group>

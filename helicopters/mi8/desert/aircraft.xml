@@ -301,7 +301,7 @@
 							<group name="fuel" pos="5.3 0.1 1.7">
 								<group pos="-0.3 0.0 -1.7">
 									<vox pos="-0.7 0.0 -1.8" rot="0.0 0.0 0.0" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="casingfuel1"/>
-									<vox pos="0.0 0.0 1.7" rot="0.0 0.0 0.0" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="casingfuel2"/>
+									<vox pos="0.0 0.0 1.8" rot="0.0 0.0 0.0" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="casingfuel2"/>
 								</group>
 								<group pos="-0.3 0.0 -1.7" prop0="tags = fuel" prop1="color = 0.13 0.15 0.03">
 									<vox pos="-0.4 0.1 -1.7" rot="0.0 0.0 0.0" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="fuel1"/>
@@ -458,36 +458,30 @@
 								</body>
 							</group>
 							<group name="panels">
-								<body tags="panel trigger" pos="6.5 2.6 -0.7" dynamic="true">
+								<group pos="6.5 2.6 -0.7">
 									<vox pos="0.0 -0.0 0.1" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="panel0">
-										<joint pos="0.0 0.0 -0.5" rot="0.0 270.0 90.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
-								<body tags="panel" pos="6.4 2.6 0.5" dynamic="true">
+								</group>
+								<group pos="6.4 2.6 0.5">
 									<vox pos="0.0 0.0 0.1" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="panel1">
-										<joint pos="-0.0 0.0 0.4" rot="0.0 -270.0 90.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
-								<body tags="panel" pos="3.9 2.6 0.7" dynamic="true">
+								</group>
+								<group pos="3.9 2.6 0.7">
 									<vox pos="0.0 0.0 0.1" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="panel3">
-										<joint pos="0.0 0.0 0.2" rot="0.0 -270.0 90.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
-								<body tags="panel" pos="3.9 2.6 -0.9" dynamic="true">
+								</group>
+								<group pos="3.9 2.6 -0.9">
 									<vox pos="0.0 0.0 0.1" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="panel2">
-										<joint pos="0.0 0.0 -0.3" rot="0.0 -90.0 90.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
-								<body tags="panel" pos="2.8 3.3 0.3" dynamic="true">
+								</group>
+								<group pos="2.8 3.3 0.3">
 									<vox pos="0.0 0.0 0.1" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="panel5">
-										<joint pos="-0.0 -0.0 0.3" rot="0.0 90.0 90.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
-								<body tags="panel" pos="2.8 3.3 -0.5" dynamic="true">
+								</group>
+								<group pos="2.8 3.3 -0.5">
 									<vox pos="0.0 0.0 0.1" file="MOD/helicopters/mi8/desert/vox/heli.vox" object="panel4">
-										<joint pos="0.0 -0.0 -0.4" rot="0.0 270.0 90.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
+								</group>
 							</group>
 							<group name="pylons" pos="0.0 0.0 0.0" prop0="tags = pylon">
 								<group name="trusses" pos="0.0 0.0 0.0" rot="0.0 -90.0 0.0">

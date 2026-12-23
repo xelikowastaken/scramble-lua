@@ -472,6 +472,7 @@ function server.update()
             hold_parked_turrets()
             hold_parking_spot()
         end
+        fit_gear_height(GetTimeStep())
         return
     end
 
@@ -481,6 +482,7 @@ function server.update()
     SetBodyAngularVelocity(aircraft.body, aircraft.angular)
     SetBodyVelocity(aircraft.body, aircraft.velocity)
     hold_parking_spot()
+    fit_gear_height(GetTimeStep())
     if hasHook then hook_update() end
     cockpit_update()
     if hasTurret then apply_turret_orientation() end
@@ -548,6 +550,7 @@ function client.tick(dt)
     aircraft_sound_tick(dt, client_body)
     play_weapon_projectile_trails()
     play_client_tracers(dt, client_vehicle)
+    draw_beacon_glow()
 
     local effect = exhaust_effects[param.exhaust.type]
     local exhausts = shared.exhausts

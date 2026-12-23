@@ -1434,6 +1434,126 @@ function hold_parking_spot()
     ConstrainAngularVelocity(body, 0, Vec(0, 1, 0), clamp(turn, -0.1, 0.1), -limit * parking_yaw_arm, limit * parking_yaw_arm)
 end
 
+local gear_fit_interval = 0.4
+local gear_fit_attempts = 16
+local gear_fit_tolerance = 0.012
+local gear_fit_step = 0.05
+local gear_fit_limit = 0.3
+local gear_fit_probe = 0.4
+local gear_fit_spread = 0.12
+local gear_solid_clearance = 0.02
+
+local function gear_contact_points(shape)
+    local x, y, z, scale = GetShapeSize(shape)
+    local half = {x * scale / 2, y * scale / 2, z * scale / 2}
+    local transform = GetShapeWorldTransform(shape)
+    local center = TransformToParentPoint(transform, Vec(half[1], half[2], half[3]))
+    local axes = {
+        TransformToParentVec(transform, Vec(1, 0, 0)),
+        TransformToParentVec(transform, Vec(0, 1, 0)),
+        TransformToParentVec(transform, Vec(0, 0, 1)),
+    }
+    local upright, longest = 1, nil
+    for i = 2, 3 do
+        if math.abs(axes[i][2]) > math.abs(axes[upright][2]) then upright = i end
+    end
+    for i = 1, 3 do
+        if i ~= upright and (not longest or half[i] > half[longest]) then longest = i end
+    end
+
+    local bottom = VecAdd(center, Vec(0, -half[upright], 0))
+    if half[longest] < 0.8 then return {bottom} end
+    local reach = VecScale(axes[longest], half[longest] * 0.6)
+    return {VecAdd(bottom, reach), VecSub(bottom, reach)}
+end
+
+local function gear_ground_gap()
+    local own_shapes = FindShapes()
+    local sum, count = 0, 0
+    local lowest, highest = math.huge, -math.huge
+    for _, shape in ipairs(wheel_shapes) do
+        if IsHandleValid(shape) then
+            for _, point in ipairs(gear_contact_points(shape)) do
+                QueryRejectVehicle(aircraft.vehicle)
+                QueryRejectShapes(own_shapes)
+                local hit, distance = QueryRaycast(VecAdd(point, Vec(0, gear_fit_probe, 0)), Vec(0, -1, 0), gear_fit_probe * 2)
+                if not hit or distance <= 0 then return nil end
+                local gap = distance - gear_fit_probe
+                sum = sum + gap
+                count = count + 1
+                lowest = math.min(lowest, gap)
+                highest = math.max(highest, gap)
+            end
+        end
+    end
+    if count == 0 or highest - lowest > gear_fit_spread then return nil end
+    return sum / count
+end
+
+local function start_gear_fit()
+    local fit = {wheels = {}, shift = 0, direction = 1, attempts = 0, wait = 0, settled = 0}
+    for _, wheel in ipairs(GetEntityChildren(aircraft.vehicle, "", true, "wheel")) do
+        local travel = GetProperty(wheel, "travel")
+        if type(travel) == "table" and travel[1] and travel[2] then
+            fit.wheels[#fit.wheels + 1] = {handle = wheel, low = travel[1], high = travel[2]}
+        end
+    end
+    fit.done = #fit.wheels == 0
+    return fit
+end
+
+local function apply_gear_shift(fit, shift)
+    fit.shift = clamp(shift, -gear_fit_limit, gear_fit_limit)
+    for _, wheel in ipairs(fit.wheels) do
+        if IsHandleValid(wheel.handle) then
+            SetProperty(wheel.handle, "travel", {wheel.low + fit.shift, wheel.high + fit.shift})
+        end
+    end
+    SetBodyActive(aircraft.body, true)
+end
+
+function fit_gear_height(dt)
+    if param.type ~= "helicopter" or aircraft.crashed or HasTag(aircraft.vehicle, "spawning") then return end
+    aircraft.gear_fit = aircraft.gear_fit or start_gear_fit()
+    local fit = aircraft.gear_fit
+    if fit.done then return end
+
+    local body = aircraft.body
+    local upright = TransformToParentVec(GetBodyTransform(body), Vec(0, 1, 0))[2]
+    if aircraft.engines.working > 0 or aircraft.startup or upright < 0.97
+        or VecLength(GetBodyVelocity(body)) > 0.1 then
+        fit.wait = 0
+        return
+    end
+    fit.wait = fit.wait + dt
+    if fit.wait < gear_fit_interval then return end
+    fit.wait = 0
+
+    local gap = gear_ground_gap()
+    if not gap then return end
+    local miss = gap - (solid_gear and gear_solid_clearance or 0)
+    if math.abs(miss) <= gear_fit_tolerance then
+        fit.settled = fit.settled + 1
+        fit.done = fit.settled >= 3
+        return
+    end
+
+    fit.settled = 0
+    fit.first_miss = fit.first_miss or math.abs(miss)
+    if fit.last_miss and not fit.turned and math.abs(miss) > fit.last_miss + 0.02 then
+        fit.direction = -fit.direction
+        fit.turned = true
+    end
+    fit.last_miss = math.abs(miss)
+    fit.attempts = fit.attempts + 1
+    if fit.attempts > gear_fit_attempts then
+        if math.abs(miss) > fit.first_miss - gear_fit_tolerance then apply_gear_shift(fit, 0) end
+        fit.done = true
+        return
+    end
+    apply_gear_shift(fit, fit.shift + fit.direction * clamp(miss, -gear_fit_step, gear_fit_step))
+end
+
 local wreck_gear_hull = 0.8
 
 local function release_wreck_gear()

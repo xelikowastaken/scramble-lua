@@ -1313,6 +1313,7 @@ function turret_init()
             explosion = turret_config.shell and explosion_size(turret_config.shell),
             speed = turret_config.speed,
             spread = turret_config.spread,
+            tracer = turret_config.tracer,
             spinup = turret_config.spinup or 0,
             idle_orientation = turret_config.idle, 
             destroyed = false,
@@ -1529,6 +1530,7 @@ function cannon_init()
             explosion = cannon_config.shell and explosion_size(cannon_config.shell),
             speed = cannon_config.speed,
             spread = cannon_config.spread,
+            tracer = cannon_config.tracer,
             spinup = cannon_config.spinup or 0,
             destroyed = false,
         }
@@ -1602,6 +1604,43 @@ function cannon_tick()
 end
 
 local client_tracers = {}
+local tracer_sprite
+local tracer_ttl = 3
+local tracer_length = 14
+local tracer_colours = {
+    red = {1, 0.36, 0.1},
+    green = {0.35, 1, 0.3},
+}
+
+local function draw_tracer(tail, head, colour, fade)
+    local span = VecSub(head, tail)
+    local length = VecLength(span)
+    if length < 0.1 then return end
+
+    local camera = GetCameraTransform().pos
+    local direction = VecScale(span, 1 / length)
+    local along = clamp(VecDot(VecSub(camera, tail), direction), 0, length)
+    local nearest = VecAdd(tail, VecScale(direction, along))
+    local facing = VecSub(camera, nearest)
+    local distance = VecLength(facing)
+
+    local width = clamp(distance * 0.0012, 0.05, 0.5)
+    if VecLength(VecCross(direction, facing)) > 0.01 then
+        tracer_sprite = tracer_sprite or LoadSprite("gfx/laser.png")
+        local transform = Transform(VecLerp(tail, head, 0.5), QuatAlignXZ(direction, VecNormalize(facing)))
+        DrawSprite(tracer_sprite, transform, length, width * 6, colour[1] * 2, colour[2] * 2, colour[3] * 2, fade, true, true)
+        DrawSprite(tracer_sprite, transform, length, width * 2, 6, 6, 5, fade, true, true)
+    end
+
+    ParticleReset()
+    ParticleTile(5)
+    ParticleColor(colour[1], colour[2], colour[3])
+    ParticleRadius(width * 1.5)
+    ParticleAlpha(fade, 0)
+    ParticleEmissive(10, 0)
+    ParticleCollide(0)
+    SpawnParticle(head, Vec(), 0.03)
+end
 
 local function draw_casing(transform)
     ParticleReset()
@@ -1613,9 +1652,9 @@ local function draw_casing(transform)
     SpawnParticle(transform.pos, VecScale(side, 2.5), 1.5)
 end
 
-function client.fire_tracer(transform, velocity, speed, ejections)
+function client.fire_tracer(transform, velocity, speed, ejections, tracer)
     cannon_fire_particle(transform, speed)
-    client_tracers[#client_tracers + 1] = {position = transform.pos, velocity = velocity, time = 0}
+    client_tracers[#client_tracers + 1] = {position = transform.pos, velocity = velocity, time = 0, travelled = 0, colour = tracer_colours[tracer] or tracer_colours.red}
     for _, ejection in ipairs(ejections or {}) do
         draw_casing(ejection)
     end
@@ -1626,7 +1665,7 @@ function play_client_tracers(dt, vehicle)
         local tracer = client_tracers[i]
         local travel = VecScale(tracer.velocity, dt)
         local distance = VecLength(travel)
-        local stop = tracer.time >= 3 or distance <= 0
+        local stop = tracer.time >= tracer_ttl or distance <= 0
         local target = VecAdd(tracer.position, travel)
         if not stop then
             if vehicle and vehicle ~= 0 and IsHandleValid(vehicle) then QueryRejectVehicle(vehicle) end
@@ -1634,19 +1673,14 @@ function play_client_tracers(dt, vehicle)
             local hit, dist = QueryRaycast(tracer.position, VecScale(travel, 1 / distance), distance)
             if hit then
                 target = VecAdd(tracer.position, VecScale(travel, dist / distance))
+                distance = dist
                 stop = true
             end
 
-            ParticleReset()
-            ParticleTile(5)
-            ParticleColor(1, 0.85, 0.5)
-            ParticleRadius(0.07, 0.03)
-            ParticleAlpha(1, 0)
-            ParticleEmissive(6, 0)
-            ParticleCollide(0)
-            for k=1, 3 do
-                SpawnParticle(VecLerp(tracer.position, target, k / 3), Vec(), 0.04)
-            end
+            tracer.travelled = tracer.travelled + distance
+            local length = math.min(tracer_length, tracer.travelled)
+            local tail = VecSub(target, VecScale(VecNormalize(travel), length))
+            draw_tracer(tail, target, tracer.colour, clamp((tracer_ttl - tracer.time) / 0.8, 0, 1))
         end
 
         if stop then
@@ -1686,7 +1720,7 @@ function spawn_bullet(transform, ejections, gun)
             casings[#casings + 1] = GetLightTransform(light)
         end
     end
-    ClientCall(0, "client.fire_tracer", transform, velocity, aircraft.speed, casings)
+    ClientCall(0, "client.fire_tracer", transform, velocity, aircraft.speed, casings, gun.tracer)
     return true
 end
 

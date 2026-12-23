@@ -3,7 +3,10 @@ local max_hook_detect_dist = 15
 local heavy_load_ratio = 0.02
 local max_carried_ratio = 0.2
 local max_assist_speed = 0.5
-local reticle1, reticle2, reticle3
+local hook_mark
+local hook_mark_size = 1.5
+local hook_idle_color = {1, 1, 1}
+local hook_ready_color = {1, 0.72, 0.2}
 local hook_view
 local hook_view_interval = 1 / 60
 
@@ -50,31 +53,13 @@ local function spawn_rope(pos1, pos2)
     return Spawn(string, Transform(), false, true)
 end
 
-local function hook_sight(pos)
-    if not reticle1 then
-        reticle1 = LoadSprite("gfx/reticle1.png")
-        reticle2 = LoadSprite("gfx/reticle2.png")
-        reticle3 = LoadSprite("gfx/reticle3.png")
-    end
-    local t = Transform(pos, QuatEuler(0, 0, GetTime() * 60))
-	local size = 1.2
-    
-    t.rot = QuatRotateQuat(QuatEuler(90, 0, 0), t.rot)
-
-	DrawSprite(reticle1, t, size, size, .5, 0, 0, 1, false, false)
-	DrawSprite(reticle1, t, size, size, .5, 0, 0, 1, true, false)
-
-	local tr = QuatEuler(0, 0, GetTime() * -80)
-	t.rot = QuatRotateQuat(t.rot, tr)
-	
-	DrawSprite(reticle2, t, size, size, .5, 0, 0, 1, false, false)
-	DrawSprite(reticle2, t, size, size, .5, 0, 0, 1, true, false)
-	
-	tr = QuatEuler(0, 0, GetTime() * 100)
-	t.rot = QuatRotateQuat(t.rot, tr)
-
-	DrawSprite(reticle3, t, size, size, .5, 0, 0, 1, false, false)
-	DrawSprite(reticle3, t, size, size, .5, 0, 0, 1, true, false)
+local function hook_sight(vehicle, target)
+    hook_mark = hook_mark or LoadSprite("MOD/ui/hook_mark.png")
+    local forward = TransformToParentVec(GetVehicleTransform(vehicle), Vec(0, 0, -1))
+    local heading = math.deg(math.atan2(-forward[1], -forward[3]))
+    local rotation = QuatRotateQuat(QuatEuler(0, heading, 0), QuatEuler(90, 0, 0))
+    local color = target.body and hook_ready_color or hook_idle_color
+    DrawSprite(hook_mark, Transform(target.position, rotation), hook_mark_size, hook_mark_size, color[1], color[2], color[3], 0.95, false, false)
 end
 
 function release_hook()
@@ -183,12 +168,12 @@ function draw_hook_target(vehicle)
     end
     local target = hook_view.target
     if not target then return end
-    hook_sight(target.position)
+    hook_sight(vehicle, target)
     if target.body and IsHandleValid(target.body) then
-        DrawBodyOutline(target.body, 0, 1, 0, 1)
+        DrawBodyOutline(target.body, hook_ready_color[1], hook_ready_color[2], hook_ready_color[3], 1)
     end
     for _, line in ipairs(target.lines) do
-        DrawLine(line[1], line[2], 0, 1, 0)
+        DrawLine(line[1], line[2], hook_ready_color[1], hook_ready_color[2], hook_ready_color[3])
     end
 end
 

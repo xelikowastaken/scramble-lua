@@ -7,6 +7,7 @@ local helicopters = {
     uh1 = {engine = "t53", rpm = 324, blade = "medium", beats = 2, slap = 0.32, tail = true},
     uh60 = {engine = "t700", rpm = 258, blade = "medium", beats = 4, slap = 0.1, tail = true},
     ah64 = {engine = "t700", rpm = 289, blade = "medium", beats = 4, slap = 0.12, tail = true},
+    ah1z = {engine = "t700", rpm = 303, blade = "medium", beats = 4, slap = 0.14, tail = true},
     ka50 = {engine = "tv3", rpm = 300, blade = "medium", beats = 3, slap = 0.1},
     ka52 = {engine = "tv3", rpm = 296, blade = "medium", beats = 3, slap = 0.1},
     mi24 = {engine = "tv3", rpm = 240, blade = "medium", beats = 5, slap = 0.12, tail = true},

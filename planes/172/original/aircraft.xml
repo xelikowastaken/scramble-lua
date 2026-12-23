@@ -288,16 +288,14 @@
 									</group>
 								</group>
 								<group pos="0.1 0.3 0.0">
-									<body tags="panel" pos="0.0 -0.0 -0.4" dynamic="true">
+									<group pos="0.0 -0.0 -0.4">
 										<vox pos="-0.1 0 -0.1" file="MOD/planes/172/original/vox/plane.vox" object="hood_l" rot="0 -90 0">
-											<joint pos="0.4 0.5 0" rot="5 180 0" type="hinge" limits="0 50"/>
 										</vox>
-									</body>
-									<body tags="panel trigger" pos="0.0 -0.0 0.5" dynamic="true">
+									</group>
+									<group pos="0.0 -0.0 0.5">
 										<vox pos="-0.1 0 0" file="MOD/planes/172/original/vox/plane.vox" object="hood_r" rot="0 -90 0">
-											<joint pos="-0.3 0.5 0" rot="-5 0 0" type="hinge" limits="0 50"/>
 										</vox>
-									</body>
+									</group>
 								</group>
 								<voxbox pos="-0.6 0.1 -0.5" size="2 3 3" brush="MOD/planes/172/original/vox/plane.vox" object="engine_colour"/>
 								<group pos="0.1 -0.2 0.1">

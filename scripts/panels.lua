@@ -72,10 +72,8 @@ function interact_init()
     wreck_parts = {}
     wreck_held = {}
     wreck_check_wait = 0
-    findPanels = FindBodies("panel")
     openableFound = FindBodies("openable")
 
-    nonOpenableArray = {}
     openableArray = {}
     
     openableGroupArray = {}
@@ -83,33 +81,10 @@ function interact_init()
 
     crash_cleanup_done = false
     initial_panel_voxels = {}
-    for _, panel in ipairs(findPanels) do
-        for _, shape in ipairs(GetBodyShapes(panel)) do panel_shape_ruined(shape) end
-    end
     for _, panel in ipairs(openableFound) do
         for _, shape in ipairs(GetBodyShapes(panel)) do panel_shape_ruined(shape) end
     end
     allOpened = true
-    
-    inspect = false
-    inspectShape = nil
-    panelOpenSpeed = 1
-
-    inspect = false
-
-    for i=1, #findPanels do
-        local panel = findPanels[i]
-        local shape = GetBodyShapes(panel)[1]
-        if valid_panel_handle(shape) then
-            local joint = GetShapeJoints(shape)[1]
-            SetTag(shape, "nocull")
-            if HasTag(panel, "trigger") then
-                inspectShape = shape
-                set_aircraft_interaction(shape, "Inspect")
-            end
-            nonOpenableArray[#nonOpenableArray+1] = {body = panel, shape = shape, joint = joint, destroyed = false}
-        end
-    end
 
     for i=1, #openableFound do
         local panel = openableFound[i]
@@ -258,45 +233,6 @@ function openingFUNC()
 end
 
 function panelsFUNC()
-    if not panel_shape_ruined(inspectShape) then
-        set_aircraft_interaction(inspectShape, "Inspect")
-    end
-    if player_interacted_with(inspectShape) ~= nil then
-        inspect = not inspect
-        for _, panel in ipairs(nonOpenableArray) do
-            panel.active = inspect
-        end
-        for _, group in ipairs(openableGroupArray) do
-            group.active = inspect
-        end
-        for _, panel in ipairs(openableArray) do
-            panel.active = inspect
-        end
-    end
-
-    for _, panel in ipairs(nonOpenableArray) do
-        if not panel.destroyed then
-            local shape = panel.shape
-            if panel_shape_ruined(shape) then
-                panel.destroyed = true
-                clear_aircraft_interaction(shape)
-                if shape == inspectShape then
-                    inspectShape = nil
-                end
-                release_panel_joint(panel)
-            else
-                set_collision_filter(shape, 2, 255-2)
-                if valid_panel_handle(panel.joint) then
-                    if panel.active then
-                        SetJointMotor(panel.joint, -panelOpenSpeed)
-                    else
-                        SetJointMotorTarget(panel.joint, 0, panelOpenSpeed)
-                    end
-                end
-            end
-        end
-    end
-
     for _, panel in ipairs(openableArray) do
         if not panel.destroyed then
             for _, shape in ipairs(panel.shape) do
@@ -343,10 +279,6 @@ function interact_tick()
         end
         for _, body in ipairs(FindBodies("interact")) do
             if valid_panel_handle(body) then RemoveTag(body, "interact") end
-        end
-
-        for _, panel in ipairs(nonOpenableArray) do
-            if not panel.destroyed then add_wreck_part({panel.shape}, panel.joint) end
         end
 
         for _, panel in ipairs(openableArray) do

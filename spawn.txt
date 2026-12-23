@@ -1,79 +1,79 @@
 #The content of this file has been replaced when making a local copy
 #List spawnable instances here in this format (path is relative to the mod folder):
 #path/to/prefab.xml : Category/Name
-planes/172/original/spawn.xml : Planes/Cessna 172 Skyhawk
-planes/f16/original/spawn.xml : Planes/F-16 Fighting Falcon
-planes/f4/original/spawn.xml : Planes/F-4 Phantom II
-planes/lancaster/original/spawn.xml : Planes/Avro Lancaster
-planes/su25/original/spawn.xml : Planes/Su-25 Frogfoot
-planes/su27/original/spawn.xml : Planes/Su-27 Flanker
-helicopters/206/original/spawn.xml : Helicopters/Bell 206 JetRanger
-helicopters/ah64/original/spawn.xml : Helicopters/AH-64 Apache
-helicopters/ch47/original/spawn.xml : Helicopters/CH-47 Chinook
-helicopters/ka50/original/spawn.xml : Helicopters/Ka-50 Black Shark
-helicopters/ka52/original/spawn.xml : Helicopters/Ka-52 Alligator
-helicopters/mh53/original/spawn.xml : Helicopters/MH-53 Pave Low
-helicopters/mh6/original/spawn.xml : Helicopters/MH-6 Little Bird
-helicopters/mi24/original/spawn.xml : Helicopters/Mi-24 Hind
-helicopters/mi26/original/spawn.xml : Helicopters/Mi-26 Halo
-helicopters/mi8/original/spawn.xml : Helicopters/Mi-8 Hip
-helicopters/uh1/original/spawn.xml : Helicopters/UH-1 Huey
-helicopters/uh60/original/spawn.xml : Helicopters/UH-60 Black Hawk
-helicopters/v22/original/spawn.xml : Helicopters/V-22 Osprey
-helicopters/206/forest/spawn.xml : Helicopters (Forest)/Bell 206 JetRanger (Forest)
-helicopters/ah64/forest/spawn.xml : Helicopters (Forest)/AH-64 Apache (Forest)
-helicopters/ch47/forest/spawn.xml : Helicopters (Forest)/CH-47 Chinook (Forest)
-helicopters/ka50/forest/spawn.xml : Helicopters (Forest)/Ka-50 Black Shark (Forest)
-helicopters/ka52/forest/spawn.xml : Helicopters (Forest)/Ka-52 Alligator (Forest)
-helicopters/mh53/forest/spawn.xml : Helicopters (Forest)/MH-53 Pave Low (Forest)
-helicopters/mh6/forest/spawn.xml : Helicopters (Forest)/MH-6 Little Bird (Forest)
-helicopters/mi24/forest/spawn.xml : Helicopters (Forest)/Mi-24 Hind (Forest)
-helicopters/mi26/forest/spawn.xml : Helicopters (Forest)/Mi-26 Halo (Forest)
-helicopters/mi8/forest/spawn.xml : Helicopters (Forest)/Mi-8 Hip (Forest)
-helicopters/uh1/forest/spawn.xml : Helicopters (Forest)/UH-1 Huey (Forest)
-helicopters/uh60/forest/spawn.xml : Helicopters (Forest)/UH-60 Black Hawk (Forest)
-helicopters/v22/forest/spawn.xml : Helicopters (Forest)/V-22 Osprey (Forest)
-helicopters/206/desert/spawn.xml : Helicopters (Desert)/Bell 206 JetRanger (Desert)
-helicopters/ah64/desert/spawn.xml : Helicopters (Desert)/AH-64 Apache (Desert)
-helicopters/ch47/desert/spawn.xml : Helicopters (Desert)/CH-47 Chinook (Desert)
-helicopters/ka50/desert/spawn.xml : Helicopters (Desert)/Ka-50 Black Shark (Desert)
-helicopters/ka52/desert/spawn.xml : Helicopters (Desert)/Ka-52 Alligator (Desert)
-helicopters/mh53/desert/spawn.xml : Helicopters (Desert)/MH-53 Pave Low (Desert)
-helicopters/mh6/desert/spawn.xml : Helicopters (Desert)/MH-6 Little Bird (Desert)
-helicopters/mi24/desert/spawn.xml : Helicopters (Desert)/Mi-24 Hind (Desert)
-helicopters/mi26/desert/spawn.xml : Helicopters (Desert)/Mi-26 Halo (Desert)
-helicopters/mi8/desert/spawn.xml : Helicopters (Desert)/Mi-8 Hip (Desert)
-helicopters/uh1/desert/spawn.xml : Helicopters (Desert)/UH-1 Huey (Desert)
-helicopters/uh60/desert/spawn.xml : Helicopters (Desert)/UH-60 Black Hawk (Desert)
-helicopters/v22/desert/spawn.xml : Helicopters (Desert)/V-22 Osprey (Desert)
-helicopters/206/tundra/spawn.xml : Helicopters (Tundra)/Bell 206 JetRanger (Tundra)
-helicopters/ah64/tundra/spawn.xml : Helicopters (Tundra)/AH-64 Apache (Tundra)
-helicopters/ch47/tundra/spawn.xml : Helicopters (Tundra)/CH-47 Chinook (Tundra)
-helicopters/ka50/tundra/spawn.xml : Helicopters (Tundra)/Ka-50 Black Shark (Tundra)
-helicopters/ka52/tundra/spawn.xml : Helicopters (Tundra)/Ka-52 Alligator (Tundra)
-helicopters/mh53/tundra/spawn.xml : Helicopters (Tundra)/MH-53 Pave Low (Tundra)
-helicopters/mh6/tundra/spawn.xml : Helicopters (Tundra)/MH-6 Little Bird (Tundra)
-helicopters/mi24/tundra/spawn.xml : Helicopters (Tundra)/Mi-24 Hind (Tundra)
-helicopters/mi26/tundra/spawn.xml : Helicopters (Tundra)/Mi-26 Halo (Tundra)
-helicopters/mi8/tundra/spawn.xml : Helicopters (Tundra)/Mi-8 Hip (Tundra)
-helicopters/uh1/tundra/spawn.xml : Helicopters (Tundra)/UH-1 Huey (Tundra)
-helicopters/uh60/tundra/spawn.xml : Helicopters (Tundra)/UH-60 Black Hawk (Tundra)
-helicopters/v22/tundra/spawn.xml : Helicopters (Tundra)/V-22 Osprey (Tundra)
-planes/f16/forest/spawn.xml : Planes (Forest)/F-16 Fighting Falcon (Forest)
-planes/f4/forest/spawn.xml : Planes (Forest)/F-4 Phantom II (Forest)
-planes/su25/forest/spawn.xml : Planes (Forest)/Su-25 Frogfoot (Forest)
-planes/su27/forest/spawn.xml : Planes (Forest)/Su-27 Flanker (Forest)
-planes/lancaster/forest/spawn.xml : Planes (Forest)/Avro Lancaster (Forest)
-planes/172/forest/spawn.xml : Planes (Forest)/Cessna 172 Skyhawk (Forest)
-planes/f16/desert/spawn.xml : Planes (Desert)/F-16 Fighting Falcon (Desert)
-planes/f4/desert/spawn.xml : Planes (Desert)/F-4 Phantom II (Desert)
-planes/su25/desert/spawn.xml : Planes (Desert)/Su-25 Frogfoot (Desert)
-planes/su27/desert/spawn.xml : Planes (Desert)/Su-27 Flanker (Desert)
-planes/lancaster/desert/spawn.xml : Planes (Desert)/Avro Lancaster (Desert)
-planes/172/desert/spawn.xml : Planes (Desert)/Cessna 172 Skyhawk (Desert)
-planes/f16/tundra/spawn.xml : Planes (Tundra)/F-16 Fighting Falcon (Tundra)
-planes/f4/tundra/spawn.xml : Planes (Tundra)/F-4 Phantom II (Tundra)
-planes/su25/tundra/spawn.xml : Planes (Tundra)/Su-25 Frogfoot (Tundra)
-planes/su27/tundra/spawn.xml : Planes (Tundra)/Su-27 Flanker (Tundra)
-planes/lancaster/tundra/spawn.xml : Planes (Tundra)/Avro Lancaster (Tundra)
-planes/172/tundra/spawn.xml : Planes (Tundra)/Cessna 172 Skyhawk (Tundra)
+helicopters/ah64/original/spawn.xml : 1. Original/01. AH-64 Apache
+helicopters/ah1z/original/spawn.xml : 1. Original/02. AH-1Z Viper (new)
+helicopters/mi24/original/spawn.xml : 1. Original/03. Mi-24 Hind
+helicopters/ka52/original/spawn.xml : 1. Original/04. Ka-52 Alligator
+helicopters/uh60/original/spawn.xml : 1. Original/05. UH-60 Black Hawk
+helicopters/uh1/original/spawn.xml : 1. Original/06. UH-1 Huey
+helicopters/mh6/original/spawn.xml : 1. Original/07. MH-6 Little Bird
+helicopters/206/original/spawn.xml : 1. Original/08. Bell 206 JetRanger
+helicopters/mi8/original/spawn.xml : 1. Original/09. Mi-8 Hip
+helicopters/mh53/original/spawn.xml : 1. Original/10. MH-53 Pave Low
+helicopters/ch47/original/spawn.xml : 1. Original/11. CH-47 Chinook
+helicopters/v22/original/spawn.xml : 1. Original/12. V-22 Osprey
+helicopters/mi26/original/spawn.xml : 1. Original/13. Mi-26 Halo
+planes/f16/original/spawn.xml : 1. Original/14. F-16 Fighting Falcon
+planes/f4/original/spawn.xml : 1. Original/15. F-4 Phantom II
+planes/su27/original/spawn.xml : 1. Original/16. Su-27 Flanker
+planes/su25/original/spawn.xml : 1. Original/17. Su-25 Frogfoot
+planes/lancaster/original/spawn.xml : 1. Original/18. Lancaster
+planes/172/original/spawn.xml : 1. Original/19. Cessna 172 Skyhawk
+helicopters/ah64/forest/spawn.xml : 2. Forest/01. AH-64 Apache
+helicopters/ah1z/forest/spawn.xml : 2. Forest/02. AH-1Z Viper (new)
+helicopters/mi24/forest/spawn.xml : 2. Forest/03. Mi-24 Hind
+helicopters/ka52/forest/spawn.xml : 2. Forest/04. Ka-52 Alligator
+helicopters/uh60/forest/spawn.xml : 2. Forest/05. UH-60 Black Hawk
+helicopters/uh1/forest/spawn.xml : 2. Forest/06. UH-1 Huey
+helicopters/mh6/forest/spawn.xml : 2. Forest/07. MH-6 Little Bird
+helicopters/206/forest/spawn.xml : 2. Forest/08. Bell 206 JetRanger
+helicopters/mi8/forest/spawn.xml : 2. Forest/09. Mi-8 Hip
+helicopters/mh53/forest/spawn.xml : 2. Forest/10. MH-53 Pave Low
+helicopters/ch47/forest/spawn.xml : 2. Forest/11. CH-47 Chinook
+helicopters/v22/forest/spawn.xml : 2. Forest/12. V-22 Osprey
+helicopters/mi26/forest/spawn.xml : 2. Forest/13. Mi-26 Halo
+planes/f16/forest/spawn.xml : 2. Forest/14. F-16 Fighting Falcon
+planes/f4/forest/spawn.xml : 2. Forest/15. F-4 Phantom II
+planes/su27/forest/spawn.xml : 2. Forest/16. Su-27 Flanker
+planes/su25/forest/spawn.xml : 2. Forest/17. Su-25 Frogfoot
+planes/lancaster/forest/spawn.xml : 2. Forest/18. Lancaster
+planes/172/forest/spawn.xml : 2. Forest/19. Cessna 172 Skyhawk
+helicopters/ah64/desert/spawn.xml : 3. Desert/01. AH-64 Apache
+helicopters/ah1z/desert/spawn.xml : 3. Desert/02. AH-1Z Viper (new)
+helicopters/mi24/desert/spawn.xml : 3. Desert/03. Mi-24 Hind
+helicopters/ka52/desert/spawn.xml : 3. Desert/04. Ka-52 Alligator
+helicopters/uh60/desert/spawn.xml : 3. Desert/05. UH-60 Black Hawk
+helicopters/uh1/desert/spawn.xml : 3. Desert/06. UH-1 Huey
+helicopters/mh6/desert/spawn.xml : 3. Desert/07. MH-6 Little Bird
+helicopters/206/desert/spawn.xml : 3. Desert/08. Bell 206 JetRanger
+helicopters/mi8/desert/spawn.xml : 3. Desert/09. Mi-8 Hip
+helicopters/mh53/desert/spawn.xml : 3. Desert/10. MH-53 Pave Low
+helicopters/ch47/desert/spawn.xml : 3. Desert/11. CH-47 Chinook
+helicopters/v22/desert/spawn.xml : 3. Desert/12. V-22 Osprey
+helicopters/mi26/desert/spawn.xml : 3. Desert/13. Mi-26 Halo
+planes/f16/desert/spawn.xml : 3. Desert/14. F-16 Fighting Falcon
+planes/f4/desert/spawn.xml : 3. Desert/15. F-4 Phantom II
+planes/su27/desert/spawn.xml : 3. Desert/16. Su-27 Flanker
+planes/su25/desert/spawn.xml : 3. Desert/17. Su-25 Frogfoot
+planes/lancaster/desert/spawn.xml : 3. Desert/18. Lancaster
+planes/172/desert/spawn.xml : 3. Desert/19. Cessna 172 Skyhawk
+helicopters/ah64/tundra/spawn.xml : 4. Tundra/01. AH-64 Apache
+helicopters/ah1z/tundra/spawn.xml : 4. Tundra/02. AH-1Z Viper (new)
+helicopters/mi24/tundra/spawn.xml : 4. Tundra/03. Mi-24 Hind
+helicopters/ka52/tundra/spawn.xml : 4. Tundra/04. Ka-52 Alligator
+helicopters/uh60/tundra/spawn.xml : 4. Tundra/05. UH-60 Black Hawk
+helicopters/uh1/tundra/spawn.xml : 4. Tundra/06. UH-1 Huey
+helicopters/mh6/tundra/spawn.xml : 4. Tundra/07. MH-6 Little Bird
+helicopters/206/tundra/spawn.xml : 4. Tundra/08. Bell 206 JetRanger
+helicopters/mi8/tundra/spawn.xml : 4. Tundra/09. Mi-8 Hip
+helicopters/mh53/tundra/spawn.xml : 4. Tundra/10. MH-53 Pave Low
+helicopters/ch47/tundra/spawn.xml : 4. Tundra/11. CH-47 Chinook
+helicopters/v22/tundra/spawn.xml : 4. Tundra/12. V-22 Osprey
+helicopters/mi26/tundra/spawn.xml : 4. Tundra/13. Mi-26 Halo
+planes/f16/tundra/spawn.xml : 4. Tundra/14. F-16 Fighting Falcon
+planes/f4/tundra/spawn.xml : 4. Tundra/15. F-4 Phantom II
+planes/su27/tundra/spawn.xml : 4. Tundra/16. Su-27 Flanker
+planes/su25/tundra/spawn.xml : 4. Tundra/17. Su-25 Frogfoot
+planes/lancaster/tundra/spawn.xml : 4. Tundra/18. Lancaster
+planes/172/tundra/spawn.xml : 4. Tundra/19. Cessna 172 Skyhawk

@@ -190,26 +190,22 @@
 								<light tags="exhaust=1" pos="-1.4 2.8 0.4" rot="-90.0 0.0 0.0" scale="0"/>
 							</group>
 							<group name="panels" pos="-1.5 1.9 -0.1">
-								<body tags="panel trigger" pos="0.0 -0.2 -0.4" dynamic="true">
+								<group pos="0.0 -0.2 -0.4">
 									<vox pos="0.0 0.2 0.0" file="MOD/helicopters/206/vox/heli.vox" object="panel0">
-										<joint pos="0.0 0.5 0.05" rot="0.0 90.0 -90.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
-								<body tags="panel" pos="0.0 -0.2 0.5" dynamic="true">
+								</group>
+								<group pos="0.0 -0.2 0.5">
 									<vox pos="0.0 0.2 0.0" file="MOD/helicopters/206/vox/heli.vox" object="panel1">
-										<joint pos="0.0 0.5 -0.05" rot="0.0 -90.0 -90.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
-								<body tags="openable open=2 close=2 trigger" pos="0.0 -1.6 -0.7" dynamic="true">
+								</group>
+								<group pos="0.0 -1.6 -0.7">
 									<vox pos="0.0 0.2 0.0" file="MOD/helicopters/206/vox/heli.vox" object="panel2">
-										<joint pos="0.8 0.35 -0.3" rot="80.0 -180.0 0.0" type="hinge" limits="0 90"/>
 									</vox>
-								</body>
-								<body tags="panel" pos="2.5 -0.2 0.1" dynamic="true">
+								</group>
+								<group pos="2.5 -0.2 0.1">
 									<vox pos="0.0 0.2 0.0" file="MOD/helicopters/206/vox/heli.vox" object="panel3">
-										<joint pos="0.4 0.0 -0.05" rot="0.0 -180.0 0.0" type="hinge" limits="0 45"/>
 									</vox>
-								</body>
+								</group>
 							</group>
 							<vox tags="engine=1" pos="-1.3 1.9 0.0" file="MOD/helicopters/206/vox/heli.vox" object="engine">
 								<voxbox pos="-0.9 0.2 -0.35" size="3 3 6" brush="MOD/helicopters/206/vox/heli.vox" object="engine0_brush">

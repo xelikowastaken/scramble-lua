@@ -20,7 +20,7 @@
 							<vox tags="interior=4920_5025_4515_4960_5015_4485_4950_5005_4515_4930_5035_4485_4930_5015_4495_4930_5035_4505_4950_5015_4495_4960_5005_4505" pos="-0.55 1.9 -3.65" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_12"/>
 							<vox tags="interior=5080_5025_4555_5070_4965_4585_5070_5015_4595_5070_4995_4575_5070_5035_4575_5070_4985_4595_5070_5015_4575_5080_5025_4585" pos="0.75 1.5 -2.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_13"/>
 							<vox tags="interior=4920_5025_4555_4970_5015_4575_4930_4995_4595_4930_5035_4585_4950_5005_4555_4940_5015_4575_4920_5015_4585_4930_4995_4575" pos="-0.5 1.75 -2.95" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_14"/>
-							<vox tags="interior=5070_5025_4475_5040_5005_4455_5050_5005_4475_5060_5015_4455_5060_5015_4475_5070_5025_4455_5040_5005_4465_5050_5005_4455" pos="0.55 1.9 -4.05" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_15"/>
+							<vox tags="interior=5070_5025_4475_5040_5005_4455_5050_5005_4485_5060_5015_4455_5050_5005_4465_5060_5015_4485_5070_5025_4455_5040_5005_4475" pos="0.55 1.9 -4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_15"/>
 							<vox tags="interior=5060_5045_4445_5030_5035_4415_5070_5035_4415_5050_5045_4425_5070_5035_4435_5050_5035_4415_5040_5045_4415_5060_5045_4415" pos="0.5 2.1 -4.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_16"/>
 							<vox tags="interior=4940_5055_4605_4920_5035_4645_4930_5035_4615_4940_5035_4595_4940_5045_4625_4930_5045_4645_4950_5045_4595_4930_5035_4605" pos="-0.55 2.1 -2.5" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_17"/>
 							<vox tags="interior=4930_5025_4475_4960_5015_4455_4960_5015_4485_4930_5025_4455_4940_5015_4465_4960_5025_4465_4920_5025_4485_4950_5015_4475" pos="-0.55 2 -4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_18"/>
@@ -63,7 +63,7 @@
 							<vox tags="interior=5000_4965_4435_5010_4995_4425_4990_4985_4425_5010_4975_4425_5010_4985_4425_4990_4975_4425_4990_4995_4425_5000_4975_4425" pos="0.05 1.5 -4.35" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_55"/>
 							<vox tags="interior=4960_5015_4485_4990_4995_4515_4990_5005_4475_4960_5005_4515_4960_5015_4455_4980_4995_4495_4970_5015_4525_4960_5025_4465" pos="-0.2 1.8 -3.85" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_56"/>
 							<vox tags="interior=5040_5015_4525_5030_5025_4565_5060_5015_4555_5040_5015_4545_5050_5015_4565_5050_5015_4535_5030_5025_4555_5040_5015_4555" pos="0.5 2 -3.25" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_57"/>
-							<vox tags="interior=5000_5005_4485_5030_5005_4515_5000_4995_4515_5030_5005_4485_5020_4995_4495_5000_4995_4495_5020_4995_4515_5020_5005_4475" pos="0.15 1.8 -3.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_58"/>
+							<vox tags="interior=5000_5005_4485_5030_5005_4515_5000_4995_4515_5020_5005_4475_5010_4995_4495_5020_4995_4515_5000_4995_4505_5020_4995_4505" pos="0.15 1.8 -3.75" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_58"/>
 							<vox tags="interior=5000_4995_4525_5030_5005_4535_5010_5005_4545_5020_4995_4525_5010_4995_4535_5030_5005_4525_5000_4995_4535_5000_5005_4545" pos="0.15 1.8 -3.4" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_59"/>
 							<vox tags="interior=5010_5065_4565_4990_5095_4565_4990_5045_4565_4990_5075_4565_5010_5095_4565_5010_5045_4565_5000_5055_4565_5010_5085_4565" pos="0.05 2.25 -3.1" rot="0.0 0.0 0.0" density="0.1" strength="1" scale="0.5" file="MOD/planes/f16/vox/interior.vox" object="interior_60"/>
 							<group name="surfaces" pos="0 -0.9 0.5">
@@ -91,24 +91,24 @@
 								</group>
 								<group name="ailerons" pos="3.3 2.5 4.1">
 									<body pos="-0.1 -0.1 0.1" dynamic="true">
-										<vox pos="0 0.1 0" file="MOD/planes/f16/original/vox/plane.vox" object="flaperon_r" strength="10">
+										<vox pos="0.2 0.1 0" file="MOD/planes/f16/original/vox/plane.vox" object="flaperon_r" strength="10">
 											<joint tags="surface=aileron" pos="0.05 0.1 -0.3" rot="0 -95 0" type="hinge" limits="-20 20"/>
 										</vox>
 									</body>
 									<body pos="-6.5 -0.1 0.1" dynamic="true">
-										<vox pos="0 0.1 0" file="MOD/planes/f16/original/vox/plane.vox" object="flaperon_l" strength="10">
+										<vox pos="-0.2 0.1 0" file="MOD/planes/f16/original/vox/plane.vox" object="flaperon_l" strength="10">
 											<joint tags="surface=aileron invert" pos="0.05 0.1 -0.3" rot="0 -85 0" type="hinge" limits="-20 20"/>
 										</vox>
 									</body>
 								</group>
 								<group pos="-3.8 2.5 2.1">
-									<vox tags="surface=left" pos="0.1 -0.2 0" file="MOD/planes/f16/original/vox/plane.vox" object="wing_l" strength="10">
-										<light tags="stream" pos="-2.2 0.35 2.8" scale="0"/>
+									<vox tags="surface=left" pos="-0.1 -0.2 0" file="MOD/planes/f16/original/vox/plane.vox" object="wing_l" strength="10">
+										<light tags="stream" pos="-2.5 0.35 2.8" scale="0"/>
 										<vox tags="fuel" pos="0.2 0.2 -0.1" file="MOD/planes/f16/original/vox/plane.vox" object="tank_l"/>
 									</vox>
-									<vox tags="surface=right" pos="7.5 -0.2 0" file="MOD/planes/f16/original/vox/plane.vox" object="wing_r" strength="10">
-										<light tags="stream" pos="2.3 0.35 2.8" scale="0"/>
-										<vox tags="fuel" pos="-0.1 0.2 -0.1" file="MOD/planes/f16/original/vox/plane.vox" object="tank_r"/>
+									<vox tags="surface=right" pos="7.8 -0.2 0" file="MOD/planes/f16/original/vox/plane.vox" object="wing_r" strength="10">
+										<light tags="stream" pos="2.5 0.35 2.8" scale="0"/>
+										<vox tags="fuel" pos="-0.2 0.2 -0.1" file="MOD/planes/f16/original/vox/plane.vox" object="tank_r"/>
 									</vox>
 								</group>
 								<body pos="1.0863 2.536 8.6" dynamic="true">
@@ -208,32 +208,32 @@
 								<location name="exit" tags="exit" pos="1.5 -0.9 -4.3"/>
 							</group>
 							<group name="weapons" pos="0 0.5 0.4">
-								<group name="pylon7" pos="5.2 0.5 2.8" prop0="tags = pylon=7">
+								<group name="pylon7" pos="5.6 0.5 2.8" prop0="tags = pylon=7">
 									<instance pos="-0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/f16/original/prefabs/hold0.xml"/>
 								</group>
-								<group name="pylon6" pos="4.0 0.5 2.1" prop0="tags = pylon=6">
+								<group name="pylon6" pos="4.3 0.5 2.1" prop0="tags = pylon=6">
 									<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/f16/original/prefabs/hold0.xml"/>
 								</group>
-								<group name="pylon2" pos="-5.1 0.5 2.8" prop0="tags = pylon=2">
+								<group name="pylon2" pos="-5.5 0.5 2.8" prop0="tags = pylon=2">
 									<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/f16/original/prefabs/hold0.xml"/>
 								</group>
-								<group name="pylon3" pos="-3.9 0.5 2.1" prop0="tags = pylon=3">
+								<group name="pylon3" pos="-4.2 0.5 2.1" prop0="tags = pylon=3">
 									<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/f16/original/prefabs/hold0.xml"/>
 								</group>
-								<group name="pylon1" pos="-5.8 1.05 3.2" rot="0.0 0.0 0.0" prop0="tags = pylon=1">
+								<group name="pylon1" pos="-6.3 1.05 3.2" rot="0.0 0.0 0.0" prop0="tags = pylon=1">
 									<vox pos="-0.1 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/f16/original/vox/plane.vox" object="end">
 										<light pos="0.0 0.2 0.0" rot="90.0 90.0 0.0" scale="0"/>
 									</vox>
 								</group>
-								<group name="pylon8" pos="6.1 1.05 3.2" rot="0.0 0.0 0.0" prop0="tags = pylon=8">
+								<group name="pylon8" pos="6.6 1.05 3.2" rot="0.0 0.0 0.0" prop0="tags = pylon=8">
 									<vox pos="-0.1 0.0 0.0" rot="0.0 0.0 0.0" file="MOD/planes/f16/original/vox/plane.vox" object="end">
 										<light pos="0.0 0.2 0.0" rot="-90.0 90.0 0.0" scale="0"/>
 									</vox>
 								</group>
-								<group name="pylon5" pos="2.5 0.5 1.0" prop0="tags = pylon=5">
+								<group name="pylon5" pos="2.6 0.5 1.0" prop0="tags = pylon=5">
 									<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/f16/original/prefabs/hold0.xml"/>
 								</group>
-								<group name="pylon4" pos="-2.4 0.5 1.0" prop0="tags = pylon=4">
+								<group name="pylon4" pos="-2.5 0.5 1.0" prop0="tags = pylon=4">
 									<instance pos="0.0 0.1 0.1" rot="0.0 0.0 0.0" file="MOD/planes/f16/original/prefabs/hold0.xml"/>
 								</group>
 							</group>

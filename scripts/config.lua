@@ -1,6 +1,6 @@
 
 param = nil
-heli_list = {"mh53", "ah64", "mi24", "ka52", "uh60", "v22", "uh1", "ch47", "mi8", "mh6", "mi26", "ka50", "206"}
+heli_list = {"mh53", "ah64", "mi24", "ka52", "uh60", "v22", "uh1", "ch47", "mi8", "mh6", "mi26", "ah1z", "206"}
 plane_list = {"172", "f4", "lancaster", "f16", "su27", "su25"}
 aircraft_order = {}
 
@@ -60,7 +60,7 @@ aircraft_config = {
         },
     },
     ["lancaster"] = {
-        info = {maker = "Avro", title = "Avro Lancaster", length = 21.1, year = 1941, wip = false},
+        info = {maker = "Avro", title = "Lancaster", length = 21.1, year = 1941, wip = false},
         flight = {terminal_velocity = 200, max_speed = 400, thrust = 0.4, stabilisation = 0.001},
         controls = {roll = 0.005, pitch = 0.003, yaw = 0.004, ground_yaw = 0.2},
         landing_order_index = {1, 2},
@@ -118,7 +118,7 @@ aircraft_config = {
         }},
         type = "plane",
         weapons = {
-            ["cannon1"] = {title = "GSh-30-1 autocannon", shell = 0.26, delay = 60 / 1800, sound = "cannon4", ammo = 300, speed = 650, spread = 3}
+            ["cannon1"] = {title = "GSh-30-1 autocannon", tracer = "green", shell = 0.26, delay = 60 / 1800, sound = "cannon4", ammo = 300, speed = 650, spread = 3}
         },
         loadout = {
             {"r73_1_0"}, 
@@ -155,7 +155,7 @@ aircraft_config = {
             {"s8_12_0", "fab500_1_0"}
         },
         weapons = {
-            ["cannon1"] = {title = "GSh-30-2 autocannon", shell = 0.16, delay = 60 / 3000, sound = "cannon4", ammo = 400, speed = 650, spread = 4}
+            ["cannon1"] = {title = "GSh-30-2 autocannon", tracer = "green", shell = 0.16, delay = 60 / 3000, sound = "cannon4", ammo = 400, speed = 650, spread = 4}
         },
     },
     ["mh53"] = {
@@ -210,7 +210,7 @@ aircraft_config = {
             {"at6_2_0"}
         },
         weapons = {
-            ["cannon1"] = {title = "GSh-30-2 autocannon", shell = 0.19, delay = 60 / 2400, sound = "cannon4", ammo = 750, speed = 650, spread = 4}
+            ["cannon1"] = {title = "GSh-30-2 autocannon", tracer = "green", shell = 0.19, delay = 60 / 2400, sound = "cannon4", ammo = 750, speed = 650, spread = 4}
         },
         path = "MOD/helicopters/mi24/",
         flares = {salvos = 6, size = 10, interval = 0.15, pause = 1.8, dispensers = {
@@ -235,7 +235,7 @@ aircraft_config = {
             {"igla_3_0"}
         },
         weapons = {
-            ["cannon1"] = {title = "2A42 autocannon", shell = 0.39, delay = 60 / 550, sound = "cannon5", ammo = 460, speed = 700, spread = 2.5}
+            ["cannon1"] = {title = "2A42 autocannon", tracer = "green", shell = 0.39, delay = 60 / 550, sound = "cannon5", ammo = 460, speed = 700, spread = 2.5}
         },
         path = "MOD/helicopters/ka52/",
         flares = {salvos = 6, size = 8, interval = 0.15, pause = 1.8, dispensers = {
@@ -359,6 +359,29 @@ aircraft_config = {
         }},
         type = "helicopter",
     },
+    ["ah1z"] = {
+        info = {maker = "Bell", title = "AH-1Z Viper", length = 13.87, year = 2000, wip = false},
+        controls = {roll = 0.0055, pitch = 0.0032, yaw = 0.0063},
+        flight = {terminal_velocity = 250, max_speed = 275, acceleration = 0.082, brake = 0.112},
+        max_roll_angle = 1,
+        exhaust = {type = "turbine", init = 0.15, final = 0.1, force = 20},
+        loadout = {
+            {"aim9_1_0"}, 
+            {"agm114_4_0", "hydra_12_0"}, 
+            {"hydra_12_0", "agm114_4_0"}, 
+            {"hydra_12_0", "agm114_4_0"}, 
+            {"agm114_4_0", "hydra_12_0"}, 
+            {"aim9_1_0"}
+        },
+        weapons = {
+            ["turret1"] = {title = "M197 rotary cannon", shell = 0.19, delay = 60 / 730, idle = {0, 0, 0}, sound = "cannon4", ammo = 750, speed = 600, spread = 4}
+        },
+        path = "MOD/helicopters/ah1z/",
+        flares = {salvos = 6, size = 8, interval = 0.15, pause = 1.8, dispensers = {
+            {from = "side", z = 0.62, y = 0.45, eject = {15, 3, 2}, pair = true},
+        }},
+        type = "helicopter",
+    },
     ["ka50"] = {
         info = {maker = "Kamov", title = "Ka-50 Black Shark", length = 13.5, year = 1990, wip = false},
         controls = {roll = 0.006, pitch = 0.003, yaw = 0.007},
@@ -374,7 +397,7 @@ aircraft_config = {
             {"s8_12_0", "vikhr_6_0", "igla_3_0"}
         },
         weapons = {
-            ["cannon1"] = {title = "2A42 autocannon", shell = 0.39, delay = 60 / 550, sound = "cannon5", ammo = 460, speed = 700, spread = 2.5}
+            ["cannon1"] = {title = "2A42 autocannon", tracer = "green", shell = 0.39, delay = 60 / 550, sound = "cannon5", ammo = 460, speed = 700, spread = 2.5}
         },
         path = "MOD/helicopters/ka50/",
         flares = {salvos = 6, size = 8, interval = 0.15, pause = 1.8, dispensers = {

@@ -1,3 +1,5 @@
+local beacon_intensity = 4
+
 function lighting_init()
     lightsFound = FindBodies("light")
     lightArray = {}
@@ -77,6 +79,9 @@ function lighting_init()
         end
         
         if (typ == "strobe") or (typ == "navigation") then
+            for j=1, #l do
+                set_light_intensity(l[j], beacon_intensity)
+            end
             SetTag(light, "blink")
             if HasTag(light, "blink") then
                 local tag =  GetTagValue(light, "blink")
@@ -94,6 +99,49 @@ function lighting_init()
             SetProperty(joi, "rotstrength", 1000)
         end
         lightArray[#lightArray+1] = {body = light, type = typ, handles = l, blinkDelay = blinkDelay, blinkTimer = 0, blinkOff = blinkOff, on = false, blinkAmount = 0, shapes = GetBodyShapes(light)}
+    end
+end
+
+local beacon_colours = {
+    red = {1, 0.08, 0.05},
+    green = {0.1, 1, 0.15},
+    white = {1, 1, 0.8},
+}
+local beacons
+
+local function find_beacons()
+    beacons = {}
+    for _, body in ipairs(FindBodies("light")) do
+        local kind = GetTagValue(body, "light")
+        if kind == "navigation" or kind == "strobe" then
+            local colour = HasTag(body, "red") and "red" or HasTag(body, "green") and "green" or "white"
+            for _, shape in ipairs(GetBodyShapes(body)) do
+                for _, light in ipairs(GetShapeLights(shape)) do
+                    beacons[#beacons + 1] = {light = light, colour = beacon_colours[colour]}
+                end
+            end
+        end
+    end
+end
+
+function draw_beacon_glow()
+    if not beacons then find_beacons() end
+    local camera = GetCameraTransform().pos
+    for i=1, #beacons do
+        local beacon = beacons[i]
+        if IsHandleValid(beacon.light) and IsLightActive(beacon.light) then
+            local position = GetLightTransform(beacon.light).pos
+            local radius = clamp(VecLength(VecSub(camera, position)) * 0.003, 0.08, 0.9)
+            local colour = beacon.colour
+            ParticleReset()
+            ParticleTile(5)
+            ParticleColor(colour[1], colour[2], colour[3])
+            ParticleRadius(radius)
+            ParticleAlpha(0.6, 0)
+            ParticleEmissive(4, 0)
+            ParticleCollide(0)
+            SpawnParticle(position, Vec(), 0.05)
+        end
     end
 end
 
