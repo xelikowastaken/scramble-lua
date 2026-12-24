@@ -305,5 +305,5 @@ function vtol_tick()
             moving_position = GetShapeWorldTransform(shapes[1]).pos
         end
     end
-    if moving_position then aircraft_play_loop(vtolPanelSound, moving_position, 1) end
+    if moving_position then aircraft_play_loop(vtolPanelSound, moving_position, 1, "mechanisms") end
 end

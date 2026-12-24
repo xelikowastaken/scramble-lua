@@ -261,7 +261,7 @@ local function aircraft_health_tick()
 
          if not successful_crash then
             local test = GetShapeWorldTransform(seat).pos
-            aircraft_play_loop(emergency_loop, test, 1)
+            aircraft_play_loop(emergency_loop, test, 1, "warnings")
         end
     end
 
@@ -1084,6 +1084,22 @@ end
 local engine_start_pilot
 local engine_start_armed = false
 
+local engine_stop_until = 0
+local engine_stop_window = 2
+
+local function engine_stop()
+    if not pilot_input_pressed(stop_key) then return end
+    if not aircraft.grounded and GetTime() >= engine_stop_until then
+        engine_stop_until = GetTime() + engine_stop_window
+        return
+    end
+    engine_stop_until = 0
+    engine_start_armed = false
+    auto_pilot_mode = false
+    aircraft.hover = false
+    aircraft.startup = false
+end
+
 local function engine_startup()
     aircraft.inside = pilot ~= nil
     if engine_start_pilot ~= pilot then
@@ -1094,7 +1110,9 @@ local function engine_startup()
     if aircraft.crashed then
         aircraft.startup = false
     elseif aircraft.inside then
-        if not aircraft.startup and not HasTag(aircraft.vehicle, "spawning") and pilot_flight_input_ready() then
+        if aircraft.startup then
+            engine_stop()
+        elseif not HasTag(aircraft.vehicle, "spawning") and pilot_flight_input_ready() then
             local pressed = pilot_input_pressed(start_key)
             if engine_start_armed and pressed then
                 aircraft.startup = true
@@ -1109,6 +1127,8 @@ local function engine_startup()
     elseif not auto_pilot_mode and not aircraft.hover then
         aircraft.startup = false
     end
+
+    share("engineStopAsked", aircraft.startup and GetTime() < engine_stop_until or nil)
 
     if aircraft.startup then 
         if not (param.engine_startup_sequence == nil) then
@@ -1490,33 +1510,43 @@ local function gear_ground_gap()
     return sum / count
 end
 
-local function start_gear_fit()
-    local fit = {wheels = {}, shift = 0, direction = 1, attempts = 0, wait = 0, settled = 0}
+local function wheel_travel()
+    if aircraft.wheel_travel then return aircraft.wheel_travel end
+    local wheels = {}
     for _, wheel in ipairs(GetEntityChildren(aircraft.vehicle, "", true, "wheel")) do
         local travel = GetProperty(wheel, "travel")
         if type(travel) == "table" and travel[1] and travel[2] then
-            fit.wheels[#fit.wheels + 1] = {handle = wheel, low = travel[1], high = travel[2]}
+            wheels[#wheels + 1] = {handle = wheel, low = travel[1], high = travel[2]}
         end
     end
-    fit.done = #fit.wheels == 0
-    return fit
+    aircraft.wheel_travel = wheels
+    return wheels
+end
+
+function apply_wheel_travel()
+    local shift = (aircraft.gear_fit and aircraft.gear_fit.shift or 0) + (aircraft.gear_lift or 0)
+    for _, wheel in ipairs(wheel_travel()) do
+        if IsHandleValid(wheel.handle) then
+            SetProperty(wheel.handle, "travel", {wheel.low + shift, wheel.high + shift})
+        end
+    end
+    SetBodyActive(aircraft.body, true)
+end
+
+local function start_gear_fit()
+    return {shift = 0, direction = 1, attempts = 0, wait = 0, settled = 0, done = #wheel_travel() == 0}
 end
 
 local function apply_gear_shift(fit, shift)
     fit.shift = clamp(shift, -gear_fit_limit, gear_fit_limit)
-    for _, wheel in ipairs(fit.wheels) do
-        if IsHandleValid(wheel.handle) then
-            SetProperty(wheel.handle, "travel", {wheel.low + fit.shift, wheel.high + fit.shift})
-        end
-    end
-    SetBodyActive(aircraft.body, true)
+    apply_wheel_travel()
 end
 
 function fit_gear_height(dt)
     if param.type ~= "helicopter" or aircraft.crashed or HasTag(aircraft.vehicle, "spawning") then return end
     aircraft.gear_fit = aircraft.gear_fit or start_gear_fit()
     local fit = aircraft.gear_fit
-    if fit.done then return end
+    if fit.done or gear_ghost or (aircraft.gear_lift or 0) > 0 then return end
 
     local body = aircraft.body
     local upright = TransformToParentVec(GetBodyTransform(body), Vec(0, 1, 0))[2]

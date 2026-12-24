@@ -103,7 +103,7 @@ function threat_tick(dt)
         local missile = threat.kind == "missile"
         lock_sound = lock_sound or LoadSound("MOD/sounds/system/rwr_lock.ogg")
         launch_sound = launch_sound or LoadSound("MOD/sounds/system/rwr_launch.ogg")
-        PlaySound(missile and launch_sound or lock_sound, GetCameraTransform().pos, sound_volume(), false)
+        PlaySound(missile and launch_sound or lock_sound, GetCameraTransform().pos, sound_volume("warnings"), false)
         if missile then
             beep_timer = math.max(0.07, math.min(0.25, threat.distance / 1500))
         else

@@ -40,8 +40,8 @@ local function loop_handle(path)
     return handles[path]
 end
 
-local function play_layer(path, position, volume, pitch, register)
-    volume = volume * sound_volume()
+local function play_layer(kind, path, position, volume, pitch, register)
+    volume = volume * sound_volume(kind)
     if volume < 0.01 then
         layers[path] = nil
         return false
@@ -150,13 +150,13 @@ local function helicopter_sound_tick(dt, spec, body, transform)
     local hub = TransformToParentPoint(transform, rotor_center("Y"))
 
     local exterior = 2.2 * (math.sqrt(near) + 1.9 * math.sqrt(1 - near)) * close
-    play_layer("chopper-loop.ogg", hub, strength * exterior, pitch, true)
+    play_layer("engines", "chopper-loop.ogg", hub, strength * exterior, pitch, true)
 end
 
 local function piston_sound_tick(transform)
     for index, rotor in ipairs(shared.rotors or {}) do
         local power = shared.rotorPowers and shared.rotorPowers[index] or 0
-        play_layer("propeller_plane", TransformToParentPoint(transform, rotor.position), 10 * power * state.alive, 1, true)
+        play_layer("engines", "propeller_plane", TransformToParentPoint(transform, rotor.position), 10 * power * state.alive, 1, true)
     end
 end
 
@@ -167,8 +167,8 @@ local function jet_sound_tick(dt)
         for _, light in ipairs(lights) do
             if IsHandleValid(light) then
                 local position = GetLightTransform(light).pos
-                play_layer("jet_loop", position, power, 1, true)
-                play_layer("afterburner", position, 3 * power * state.throttle, 1, true)
+                play_layer("engines", "jet_loop", position, power, 1, true)
+                play_layer("engines", "afterburner", position, 3 * power * state.throttle, 1, true)
             end
         end
     end
@@ -176,7 +176,7 @@ end
 
 local function gun_sound_tick(transform)
     local fire = shared.gunfire
-    if fire then play_layer("cannon/" .. fire.sound, TransformToParentPoint(transform, fire.position), 10, 1, true) end
+    if fire then play_layer("guns", "cannon/" .. fire.sound, TransformToParentPoint(transform, fire.position), 10, 1, true) end
 end
 
 local function target_seek_sound_tick(dt, hud)
@@ -188,7 +188,7 @@ local function target_seek_sound_tick(dt, hud)
     state.seek_wait = (state.seek_wait or 0) - dt
     if state.seek_wait <= 0 then
         state.seek_wait = 0.32 - 0.22 * (hud.seek_progress or 0)
-        PlaySound(handles.target_seek, GetCameraTransform().pos, sound_volume(), false)
+        PlaySound(handles.target_seek, GetCameraTransform().pos, sound_volume("warnings"), false)
     end
 end
 
@@ -208,9 +208,9 @@ function target_lock_sound_tick(dt, active)
     if state.lock_target ~= target then
         state.lock_target = target
         state.lock_time = 0
-        PlaySound(handles.target_lock, position, sound_volume(), false)
+        PlaySound(handles.target_lock, position, sound_volume("warnings"), false)
     elseif state.lock_time > lock_hold then
-        play_layer("system/target_tone", position, 1, 1)
+        play_layer("warnings", "system/target_tone", position, 1, 1)
     end
 end
 

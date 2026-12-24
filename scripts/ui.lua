@@ -7,7 +7,7 @@ emergency_states = {}
 metric = GetString("savegame.mod.ava.keys.ui_flight_unit") == "metric"
 
 local gamepad_labels = {
-	throttle_key = "RT", throttledown_key = "LT", brake_key = "A", start_key = "Y",
+	throttle_key = "RT", throttledown_key = "LT", brake_key = "A", start_key = "Y", stop_key = "Y",
 	fire_key = "B", switch_weapon_key = "DPAD LEFT", hover_key = "DPAD RIGHT",
 	landing_gear_key = "DPAD UP", ramp_key = "DPAD DOWN", auto_pilot_key = "R3+UP",
 	landinglight_key = "R3+LEFT", navigationlight_key = "R3+LEFT", interiorlight_key = "R3+LEFT",
@@ -46,6 +46,7 @@ function create_controls_ui_groups()
 	table.insert(flight_controls, {control_label("rollleft_key", "rollright_key"), "Roll"})
 	table.insert(flight_controls, {control_label("yawleft_key", "yawright_key"), "Yaw"})
 
+	table.insert(systems, {control_label("stop_key"), shared.features.engineCount > 1 and "Stop Engines" or "Stop Engine"})
 	if hasLandingGear then
 		table.insert(systems, {control_label("landing_gear_key"), "Landing Gear"})
 	end
@@ -114,6 +115,7 @@ function keys_init()
 	end
 
 	start_key = GetString("savegame.mod.ava.keys.start")
+	stop_key = GetString("savegame.mod.ava.keys.stop")
 	landing_gear_key = GetString("savegame.mod.ava.keys.gear")
 	ramp_key = GetString("savegame.mod.ava.keys.ramp")
 	hover_key = GetString("savegame.mod.ava.keys.hover")
@@ -197,6 +199,14 @@ function emergency_handler()
 			table.insert(emergency_states, {text = "autopilot", colour = Vec(0.25, 0.9, 0.55)})
 		end
 
+		if shared.engineStopAsked then
+			table.insert(emergency_states, {text = "press again to stop engine", colour = Vec(1, 0.6, 0.1)})
+		end
+
+		if shared.gearLocked then
+			table.insert(emergency_states, {text = "gear locked", colour = Vec(1, 0.6, 0.1)})
+		end
+
 		if shared.vtolLow then
 			table.insert(emergency_states, {text = "too low", colour = Vec(1, 0.6, 0.1)})
 		end
@@ -206,7 +216,7 @@ function emergency_handler()
 			if pull_up then
 				table.insert(emergency_states, {text = "pull up", colour = Vec(1, 0.15, 0.1)})
 				warning_loop = warning_loop or LoadLoop("MOD/sounds/system/pullup.ogg")
-				PlayLoop(warning_loop, GetCameraTransform().pos, sound_volume())
+				PlayLoop(warning_loop, GetCameraTransform().pos, sound_volume("warnings"))
 			elseif stalling then
 				table.insert(emergency_states, {text = "stall", colour = Vec(1, 0.6, 0.1)})
 			end

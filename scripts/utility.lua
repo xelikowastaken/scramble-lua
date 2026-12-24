@@ -142,7 +142,11 @@ function write_aircraft_loadout(aircraft, list)
     SetString(string.format("savegame.mod.ava.loadout.%s", aircraft), str)
 end
 
-function sound_volume()
-    local path = "savegame.mod.ava.keys.sound_volume"
+local function volume_setting(code)
+    local path = "savegame.mod.ava.keys." .. code
     return HasKey(path) and GetInt(path) / 100 or 1
+end
+
+function sound_volume(kind)
+    return volume_setting("sound_volume") * volume_setting("sound_" .. kind)
 end

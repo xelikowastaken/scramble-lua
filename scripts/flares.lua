@@ -218,6 +218,8 @@ function flares_tick(dt)
         flare_series = flare_program.size
         flare_next_dispenser = 1
         if not infinite_ammo then flare_count = flare_count - 1 end
+    elseif flare_series == 0 and not infinite_ammo and flare_count <= 0 and pilot_input_pressed(flare_key) then
+        pilot_play_sound("tools/dryfire0.ogg", 1, "flares")
     end
 
     if flare_series > 0 and flare_cooldown == 0 then
@@ -227,7 +229,7 @@ function flares_tick(dt)
             flare_series = flare_series - 1
         end
         flare_cooldown = flare_series > 0 and flare_program.interval or flare_program.pause
-        aircraft_play_sound(flare_sound, aircraft.transform.pos, 0.8)
+        aircraft_play_sound(flare_sound, aircraft.transform.pos, 0.8, "flares")
     end
 
     if #active_flares == 0 then return end

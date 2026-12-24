@@ -1,0 +1,9 @@
+<prefab version="1.5.4">
+	<group pos="0.0 0.1 0.0" prop0="texture = 16 0.9">
+		<script pos="0.0 0.0 0.0" file="MOD/scripts/crate.lua">
+			<body tags="ava_ammo_crate" pos="0.0 0.0 0.0" dynamic="true">
+				<vox pos="0.0 0.0 0.0" file="MOD/equipment/ammo_crate.vox"/>
+			</body>
+		</script>
+	</group>
+</prefab>

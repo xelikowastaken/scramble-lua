@@ -59,32 +59,12 @@
 								<vox pos="-1.6 1.1 0" strength="10" file="MOD/helicopters/mh6/vox/heli.vox" object="tail"/>
 							</group>
 							<group name="landing" pos="0.8 -0.7 0.0" rot="0.0 0.0 0.0" prop0="tags = landinggear">
-								<group pos="0.0 0.0 -1.2">
-									<group pos="0.4 0.05 -0.1" rot="30">
-										<voxbox pos="-1.9 0.0 0.0" rot="0 0 10" size="3 11 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary"/>
-										<voxbox pos="-0.3 0.0 0.0" rot="0 0 10" size="3 11 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary"/>
-									</group>
-									<voxbox tags="wheel" pos="1.4 0.0 0.0" rot="0.0 180.0 0.0" size="31 1 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary">
-										<voxbox pos="-0.0 0.0 0.1" rot="0.0 -180.0 20.0" size="2 1 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary">
-											<voxbox pos="0.2 0.0 0.0" rot="0.0 0.0 20.0" size="1 1 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary">
-												<voxbox pos="0.1 -0.0 0.0" rot="0.0 0.0 20.0" size="1 1 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary"/>
-											</voxbox>
-										</voxbox>
-									</voxbox>
-								</group>
-								<group pos="0.0 0.0 1.2">
-									<group pos="0.4 0.05 0.0" rot="-30">
-										<voxbox pos="-1.9 0.0 -0.1" rot="0 0 10" size="3 11 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary"/>
-										<voxbox pos="-0.3 0.0 -0.1" rot="0 0 10" size="3 11 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary"/>
-									</group>
-									<voxbox tags="wheel" pos="1.4 0.0 0.0" rot="0.0 180.0 0.0" size="31 1 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary">
-										<voxbox pos="-0.0 0.0 0.1" rot="0.0 -180.0 20.0" size="2 1 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary">
-											<voxbox pos="0.2 0.0 0.0" rot="0.0 0.0 20.0" size="1 1 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary">
-												<voxbox pos="0.1 -0.0 0.0" rot="0.0 0.0 20.0" size="1 1 1" brush="MOD/helicopters/mh6/vox/heli.vox" object="colour_primary"/>
-											</voxbox>
-										</voxbox>
-									</voxbox>
-								</group>
+								<vox tags="wheel" pos="0 0 -1.2" file="MOD/helicopters/mh6/vox/landing.vox" object="skid"/>
+								<vox tags="wheel" pos="0 0 1.2" file="MOD/helicopters/mh6/vox/landing.vox" object="skid"/>
+								<vox pos="0.1 0.1 -1" file="MOD/helicopters/mh6/vox/landing.vox" object="strut_l"/>
+								<vox pos="-1.5 0.1 -1" file="MOD/helicopters/mh6/vox/landing.vox" object="strut_l"/>
+								<vox pos="0.1 0.1 0.9" file="MOD/helicopters/mh6/vox/landing.vox" object="strut_r"/>
+								<vox pos="-1.5 0.1 0.9" file="MOD/helicopters/mh6/vox/landing.vox" object="strut_r"/>
 							</group>
 							<group name="propeller" pos="-1.0 0.5 0.0">
 								<body name="main" tags="propeller sound=main speed=30 axis=Y" pos="0.8 1.7 0.0" dynamic="true">

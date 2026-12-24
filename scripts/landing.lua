@@ -1,3 +1,7 @@
+local belly_lift = 1.5
+local belly_lift_speed = 0.5
+local gear_locked_until = 0
+
 function landing_init()
     local landingBodies = FindBodies("landing")
     gearSound = aircraft_load_loop("MOD/sounds/heavy_motor.ogg")
@@ -88,18 +92,37 @@ local function gear_stage_finished(entry)
     return finished or gear_step_time > timeout
 end
 
+local function toggle_landing_gear()
+    local count = #gear_sequence.up
+    local current = math.min(gear_step, count)
+    landingGearUP = not landingGearUP
+    gear_step = count + 1 - current
+    gear_step_time = 0
+end
+
+local function belly_lift_tick()
+    local lift = aircraft.gear_lift or 0
+    local target = gear_up and belly_lift or not landingGearUP and 0 or lift
+    if lift == target then return end
+    local step = belly_lift_speed * (delta or 0)
+    aircraft.gear_lift = target > lift and math.min(lift + step, target) or math.max(lift - step, target)
+    apply_wheel_travel()
+end
+
 function landing_tick()
     if not hasLandingGear then return end
     local sequence = gear_sequence[landingGearUP and "up" or "down"]
     local count = #sequence
 
     if (aircraft.startup and aircraft.inside or debug_mode) and pilot_input_pressed(landing_gear_key) then
-        local current = math.min(gear_step, count)
-        landingGearUP = not landingGearUP
-        sequence = gear_sequence[landingGearUP and "up" or "down"]
-        gear_step = count + 1 - current
-        gear_step_time = 0
+        if not landingGearUP and aircraft.grounded and not debug_mode then
+            gear_locked_until = GetTime() + 2
+        else
+            toggle_landing_gear()
+            sequence = gear_sequence[landingGearUP and "up" or "down"]
+        end
     end
+    share("gearLocked", GetTime() < gear_locked_until or nil)
 
     while gear_step <= count do
         local entry = sequence[gear_step]
@@ -114,6 +137,7 @@ function landing_tick()
     gear_animation_playing = gear_step <= count
     gear_up = landingGearUP and not gear_animation_playing
     gear_ghost = landingGearUP or gear_animation_playing
+    belly_lift_tick()
 
     for _, land in ipairs(gear_list) do
         for _, shape in ipairs(land.shapes) do
@@ -141,5 +165,5 @@ function landing_tick()
             end
         end
     end
-    if moving_position then aircraft_play_loop(gearSound, moving_position, 7) end
+    if moving_position then aircraft_play_loop(gearSound, moving_position, 7, "mechanisms") end
 end

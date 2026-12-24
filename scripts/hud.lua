@@ -463,6 +463,20 @@ function aircraft_weapon_ui()
     UiPop()
 end
 
+local rearm_labels = {full = "AMMO FULL", wait = "REARM - ENGINE STOPPING"}
+
+function aircraft_rearm_ui(state)
+    if not state or not GetBool(hud_setting) then return end
+    local text = rearm_labels[state]
+    if state == "engine" then text = "PRESS " .. control_label("stop_key") .. " TO STOP ENGINE AND REARM" end
+    text = text or string.format("REARM %d%%", state)
+    fade = 1
+    UiPush()
+        UiTranslate(UiCenter() - hint_width(text) / 2, UiHeight() - 108)
+        draw_hint(text, state == "full" and white or orange)
+    UiPop()
+end
+
 function aircraft_hints_ui(groups)
     local row_height, group_gap, column_gap, margin = 23, 12, 14, 24
     local label_width, rows, gaps = 0, 0, -1

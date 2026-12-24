@@ -1081,7 +1081,7 @@ function fire_projectile_attachment(pylon)
         if GetTime() - rocket_time < 0.4 then launch = launch_sounds.salvo end
         rocket_time = GetTime()
     end
-    aircraft_play_sound(launch.path, launch_position, launch.volume)
+    aircraft_play_sound(launch.path, launch_position, launch.volume, "missiles")
 
     local state = release_state(launch_position, pylon.type, pylon.type == "bomb" and 0 or pylon.delay)
     state.body = body
@@ -1785,6 +1785,22 @@ function bullet_handler()
     end
 end
 
+local function show_projectile(projectile)
+    for _, shape in ipairs(projectile.shapes) do
+        if IsHandleValid(shape) and HasTag(shape, "invisible") then
+            RemoveTag(shape, "invisible")
+            set_collision_filter(shape, 2, 255-2)
+        end
+    end
+end
+
+function restore_pylon_projectile(pylon)
+    local projectile = pylon.projectiles_save[#pylon.projectiles_save - #pylon.projectiles]
+    if not projectile then return end
+    table.insert(pylon.projectiles, 1, projectile)
+    show_projectile(projectile)
+end
+
 function reset_pylon(pylon)
     local new_list = {}
     local save = pylon.projectiles_save
@@ -1885,6 +1901,25 @@ function weapon_cycle()
     end
 end
 
+local dry_fire_weapon
+local dry_fire_ammo = 0
+
+local function dry_fire_tick()
+    local weapon = weapons_data[weapon_selected]
+    if not weapon or infinite_ammo or not aircraft.inside then
+        dry_fire_weapon = nil
+        return
+    end
+
+    local ran_out = dry_fire_weapon == weapon_selected and dry_fire_ammo > 0 and weapon.ammo <= 0
+        and (weapon.type == "cannon" or weapon.type == "turret") and pilot_input_down(fire_key)
+    if ran_out or weapon.ammo <= 0 and pilot_input_pressed(fire_key) then
+        pilot_play_sound("tools/dryfire0.ogg", 1, "guns")
+    end
+    dry_fire_weapon = weapon_selected
+    dry_fire_ammo = weapon.ammo
+end
+
 function weapons_tick()
     infinite_ammo = GetBool("savegame.mod.ava.keys.infinite_ammo")
     weapon_type = "none"
@@ -1924,6 +1959,7 @@ function weapons_tick()
     end
 
     if hasWeapons then
+        dry_fire_tick()
         fire_projectile_post()
         bullet_handler()
         weapon_cycle()

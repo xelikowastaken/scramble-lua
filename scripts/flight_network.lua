@@ -4,7 +4,7 @@ local control_names = {
     "brake_key", "start_key", "landing_gear_key", "ramp_key", "hover_key",
     "vtol_key", "hook_key", "auto_pilot_key", "landinglight_key",
     "interiorlight_key", "navigationlight_key", "switch_weapon_key",
-    "fire_key", "flare_key",
+    "fire_key", "flare_key", "stop_key",
 }
 
 local controls = {held = 0, pressed = 0}
@@ -28,7 +28,7 @@ local gamepad_actions = {
     throttle_key = "up", throttledown_key = "down",
     rollleft_key = "left", rollright_key = "right",
     yawleft_key = "vehiclelower", yawright_key = "vehicleraise",
-    brake_key = "handbrake", start_key = "vehicleaction", fire_key = "extra6",
+    brake_key = "handbrake", start_key = "vehicleaction", stop_key = "vehicleaction", fire_key = "extra6",
     switch_weapon_key = "extra4", hover_key = "extra5", auto_pilot_key = "extra0",
     landinglight_key = "extra1", navigationlight_key = "extra1", interiorlight_key = "extra1",
     vtol_key = "extra2", hook_key = "extra3", flare_key = "flashlight",
@@ -291,19 +291,27 @@ function aircraft_load_loop(path)
     return path
 end
 
-function aircraft_play_sound(path, position, volume)
-    if path then ClientCall(0, "client.play_aircraft_sound", path, position, volume) end
+function aircraft_play_sound(path, position, volume, kind)
+    if path then ClientCall(0, "client.play_aircraft_sound", path, position, volume, kind) end
 end
 
-function client.play_aircraft_sound(path, position, volume)
+function client.play_aircraft_sound(path, position, volume, kind)
     if not loaded_sounds[path] then loaded_sounds[path] = LoadSound(path) end
-    PlaySound(loaded_sounds[path], position, volume * sound_volume())
+    PlaySound(loaded_sounds[path], position, volume * sound_volume(kind))
 end
 
-function aircraft_play_loop(path, position, volume, pitch)
+function pilot_play_sound(path, volume, kind)
+    if pilot then ClientCall(pilot, "client.play_pilot_sound", path, volume, kind) end
+end
+
+function client.play_pilot_sound(path, volume, kind)
+    client.play_aircraft_sound(path, GetCameraTransform().pos, volume, kind)
+end
+
+function aircraft_play_loop(path, position, volume, kind)
     if path and volume > 0 then
         queued_loops = queued_loops or {}
-        queued_loops[#queued_loops + 1] = {path, position, volume, pitch}
+        queued_loops[#queued_loops + 1] = {path, position, volume, kind}
     end
 end
 
@@ -316,9 +324,9 @@ function play_aircraft_loops(transform)
     local loops = shared.loops
     if not loops or not transform then return end
     for index = 1, #loops do
-        local path, position, volume, pitch = unpack(loops[index])
+        local path, position, volume, kind = unpack(loops[index])
         if not loaded_loops[path] then loaded_loops[path] = LoadLoop(path) end
-        PlayLoop(loaded_loops[path], TransformToParentPoint(transform, position), volume * sound_volume(), true, pitch or 1)
+        PlayLoop(loaded_loops[path], TransformToParentPoint(transform, position), volume * sound_volume(kind), true, 1)
     end
 end
 
@@ -365,7 +373,7 @@ local function local_loops()
             loop[1],
             Vec(quantize(position[1], 0.25), quantize(position[2], 0.25), quantize(position[3], 0.25)),
             quantize(loop[3], 0.05),
-            loop[4] and quantize(loop[4], 0.02) or nil,
+            loop[4],
         }
     end
     return loops

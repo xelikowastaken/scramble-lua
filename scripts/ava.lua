@@ -20,6 +20,7 @@
 #include "flight_network.lua"
 #include "cabin.lua"
 #include "flares.lua"
+#include "rearm.lua"
 #include "sound.lua"
 #include "impact.lua"
 #include "interior.lua"
@@ -372,6 +373,7 @@ function server.tick(dt)
 
     delta = dt
     update_flight_controls()
+    rearm_tick(dt)
     if not aircraft.crashed and parked_quiet_tick(dt) then return end
     if not aircraft.crashed and skip_idle_tick() then return end
     if not aircraft.wreck_detached then impact_tick(dt) end
@@ -424,7 +426,11 @@ function server.tick(dt)
     if hasRamp then ramp_tick() end
     if hasVTOL then vtol_tick() end
     if hasFlaps then surfaces_tick() end
-    if param.loadout ~= nil or param.weapons ~= nil then weapons_tick() end
+    if param.loadout ~= nil or param.weapons ~= nil then
+        weapons_tick()
+    elseif HasTag(aircraft.vehicle, "weapon") then
+        RemoveTag(aircraft.vehicle, "weapon")
+    end
 
     if param.type == "helicopter" then
         if not hasVTOL then
@@ -649,6 +655,7 @@ function client.draw()
         emergency_handler()
     end
 
+    aircraft_rearm_ui(shared.rearm)
     if aircraft_hud_visible() then
         if hasWeapons then aircraft_weapon_ui() end
         aircraft_hud_ui()

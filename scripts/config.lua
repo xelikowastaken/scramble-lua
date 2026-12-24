@@ -1,6 +1,6 @@
 
 param = nil
-heli_list = {"mh53", "ah64", "mi24", "ka52", "uh60", "v22", "uh1", "ch47", "mi8", "mh6", "mi26", "ah1z", "206"}
+heli_list = {"mh53", "ah64", "mi24", "ka52", "ka50", "uh60", "v22", "uh1", "ch47", "mi8", "mh6", "mi26", "ah1z", "206"}
 plane_list = {"172", "f4", "lancaster", "f16", "su27", "su25"}
 aircraft_order = {}
 

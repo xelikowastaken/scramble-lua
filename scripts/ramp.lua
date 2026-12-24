@@ -1,3 +1,5 @@
+local ramp_sound_interval = 0.1
+
 local function valid_ramp_handle(handle)
     return handle and handle ~= 0 and IsHandleValid(handle)
 end
@@ -59,19 +61,31 @@ local function set_ramp_labels(ramp)
 end
 
 local function ramp_sound_tick(ramp, joint, entry)
-    local movement = GetJointMovement(joint)
-    local step = math.abs(movement - (entry.movement or movement))
-    entry.movement = movement
-    local moving = GetTime() < (ramp.sound_until or 0) and step > (GetJointType(joint) == "hinge" and 0.1 or 0.002)
+    local now = GetTime()
+    if now >= (ramp.sound_until or 0) then
+        entry.movement = nil
+        entry.moving = false
+        return nil
+    end
+    if not entry.movement or now < entry.movement_time then
+        entry.movement = GetJointMovement(joint)
+        entry.movement_time = now
+    elseif now - entry.movement_time >= ramp_sound_interval then
+        local movement = GetJointMovement(joint)
+        local speed = math.abs(movement - entry.movement) / (now - entry.movement_time)
+        entry.moving = speed > (GetJointType(joint) == "hinge" and 3 or 0.05)
+        entry.movement = movement
+        entry.movement_time = now
+    end
     local position = aircraft.transform.pos
     for _, body in ipairs(entry.bodies) do
         if body ~= aircraft.body and IsHandleValid(body) then position = GetBodyTransform(body).pos end
     end
-    return moving and position or nil
+    return entry.moving and position or nil
 end
 
 function ramp_init()
-    ramp_motor_sound = aircraft_load_loop("MOD/sounds/heavy_motor.ogg")
+    ramp_motor_sound = aircraft_load_loop("vehicle/hydraulic-loop.ogg")
     ramp_list = {}
     local by_id = {}
     for _, joint in ipairs(FindJoints("ramp")) do
@@ -156,6 +170,6 @@ function ramp_tick()
                 end
             end
         end
-        if moving_position then aircraft_play_loop(ramp_motor_sound, moving_position, 2) end
+        if moving_position then aircraft_play_loop(ramp_motor_sound, moving_position, 2, "mechanisms") end
     end
 end

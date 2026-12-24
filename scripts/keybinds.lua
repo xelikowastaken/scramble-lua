@@ -27,6 +27,7 @@ local plane_controls = {
 
 local function_controls = {
 	{title = "Start Engines", reset = "lmb", code = "start", type = "bind"},
+	{title = "Stop Engines", reset = "r", code = "stop", type = "bind"},
 	{title = "Navigation Lights", reset = "n", code = "navigation", type = "bind"},
 	{title = "Interior Lights", reset = "o", code = "interior", type = "bind"},
 	{title = "Landing Lights", reset = "m", code = "landing", type = "bind"},
@@ -52,14 +53,20 @@ local misc_controls = {
 	{title = "UI Flight Unit", reset = 1, code = "ui_flight_unit", type = "multi", choises = {"metric", "imperial"}, index = 1},
 }
 local sound_controls = {
-	{title = "Aircraft Volume", reset = 100, code = "sound_volume", type = "range", min = 0, max = 200, step = 10},
+	{title = "All Sounds", reset = 100, code = "sound_volume", type = "range", min = 0, max = 200, step = 10},
+	{title = "Engines and Rotors", reset = 100, code = "sound_engines", type = "range", min = 0, max = 200, step = 10},
+	{title = "Guns", reset = 100, code = "sound_guns", type = "range", min = 0, max = 200, step = 10},
+	{title = "Missiles, Rockets and Bombs", reset = 100, code = "sound_missiles", type = "range", min = 0, max = 200, step = 10},
+	{title = "Flares", reset = 100, code = "sound_flares", type = "range", min = 0, max = 200, step = 10},
+	{title = "Gear, Doors and Rearming", reset = 100, code = "sound_mechanisms", type = "range", min = 0, max = 200, step = 10},
+	{title = "Warnings and Lock Tones", reset = 100, code = "sound_warnings", type = "range", min = 0, max = 200, step = 10},
 }
 local controls_list = {
 	{title = "Helicopter", data = helicopter_controls},
 	{title = "Plane", data = plane_controls},
 	{title = "Functions", data = function_controls},
 	{title = "Weapons", data = weapon_controls},
-	{title = "Sound", data = sound_controls, hint = "Volume of engines, weapons and warnings. Only changes what you hear."},
+	{title = "Sound", data = sound_controls, hint = "Each volume is multiplied by All Sounds. Only changes what you hear. Explosions use the game volume."},
 	{title = "UI", data = misc_controls},
 }
 
